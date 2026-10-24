@@ -17,7 +17,8 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 ## Highlights
 
 - Discord-style window: server bar, channel list, chat and member list.
-- Read text channels without joining them, by following them.
+- Read text channels without joining them, by following them. Message notifications in-app or on the desktop.
+- Built for big servers: search with Ctrl+K, avatar stacks, tested with 1000 people.
 - AI noise suppression, echo cancellation and automatic gain, on by default.
 - Push-to-talk with keyboard keys and mouse buttons, including on Wayland.
 - Identity (client certificate) kept in your system's secure storage.

@@ -20,6 +20,20 @@ On X11, Windows and macOS push-to-talk works natively. On macOS, allow Mumcord u
 
 Mumcord's app id is `app.mumcord.client`. On Wayland, desktops match the window to a desktop entry of that name to show the icon and for the shortcut portal. The AppImage installs a matching desktop entry and icon on first start (`~/.local/share/applications/app.mumcord.client.desktop`). If you see a generic icon or the KDE shortcut dialog does not show Mumcord, start the AppImage once, then log out and in again so the desktop re-reads its entries.
 
+## Linux AppImage: tray icon missing or crash at start
+
+The tray needs the `libayatana-appindicator3` library. Current AppImages bundle it, so Mumcord starts even if your system lacks it. Older AppImages crashed without it: update, or install `libayatana-appindicator3-1` (Debian/Ubuntu; `libayatana-appindicator` on Arch). On GNOME the tray icon also needs the AppIndicator extension, otherwise it stays invisible.
+
+## What the status icons mean
+
+Hover an icon for its tooltip.
+
+- **Guest / registered:** whether the person is registered on this server.
+- **Self mute / self deafen:** they muted or deafened themselves.
+- **Server mute:** an admin muted them.
+- **Suppressed:** they may not speak in this channel.
+- **Muted for you:** you muted them locally (their name is red). Others still hear them.
+
 ## Keyring or "secure storage" errors
 
 Mumcord keeps your identity certificate and server passwords in the OS secure storage and refuses to fall back to plain files.
@@ -37,11 +51,11 @@ Mumcord remembers the certificate of each server you trusted. If it changes, the
 
 ## Unregistered users and avatars
 
-Mumble servers keep an avatar only for **registered** users. If you are not registered, the server forgets your avatar when you disconnect. Mumcord remembers your avatar per saved server and sends it again on every connect, so it should reappear. A hint in the avatar settings explains this when you are not registered. To keep it on the server, register from the user menu, "Register on this server" (back up your identity first). Servers also limit image size; Mumcord scales avatars to fit.
+Unregistered people (guests) get a guest icon. Mumble servers keep an avatar only for **registered** users. If you are not registered, the server forgets your avatar when you disconnect. Mumcord remembers your avatar per saved server and sends it again on every connect, so it should reappear. A hint in the avatar settings explains this when you are not registered. To keep it on the server, register from the user menu, "Register on this server" (back up your identity first). Servers also limit image size; Mumcord scales avatars to fit.
 
 ## Cannot join voice after connecting
 
-This is by design. A fresh connect is read-only: you land in the default channel, muted and deafened. Join a channel (double-click or "Join") and unmute. After joining, your last mute and deafen setting is restored. After an app restart, a prompt above the chat offers to rejoin your last voice channel.
+This is by design (the setting "Connect muted until I join a channel" is on by default; switch it off to connect unmuted). A fresh connect is read-only: you land in the default channel, muted and deafened. Join a channel (double-click or "Join") and unmute. After joining, your last mute and deafen setting is restored. After an app restart, a prompt above the chat offers to rejoin your last voice channel.
 
 ## Following a channel does not work
 

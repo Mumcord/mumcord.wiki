@@ -2,7 +2,7 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked **Planned** are not available yet.
+What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
 
 ## Servers and connection
 
@@ -11,22 +11,43 @@ What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked *
 - Open `mumble://` links from a browser or another app: Mumcord starts, offers to save the server and joins the channel from the link.
 - Certificate trust on first use: you see the server certificate's fingerprint and decide whether to trust it. If a trusted server's certificate changes later, a clear warning blocks the connection until you decide.
 - Automatic reconnect with a "reconnecting" bar. After an automatic reconnect Mumcord restores your channel, your mute/deafen state and your followed channels.
-- A fresh connect is **read-only**: you land in the default channel, muted and deafened. Chat works; you join voice by joining a channel on purpose. When you join, Mumcord restores your last mute and deafen setting.
+- A fresh connect is **read-only** by default: you land in the default channel, muted and deafened. Chat works; you join voice by joining a channel on purpose. When you join, Mumcord restores your last mute and deafen setting. The setting **"Connect muted until I join a channel"** (on by default) controls this.
 - After a restart, Mumcord offers a prompt above the chat to rejoin the voice channel you were in last on that server.
-- A Disconnect button in the user panel leaves the server.
+- The user panel has two rows: your name is never cut off, and the microphone button fills live with your input level. A Disconnect button leaves the server.
 - One server connected at a time. **Planned (Epic 2):** several servers at once to read along on all of them.
 
 ## Channels and chat
 
-- Collapsible channel tree with people under their channel. Each person has an avatar (or a colored circle with their initials) that gets a green ring while they talk, plus mute/deafen icons.
-- Single-click a channel to read its chat without joining. Double-click (or "Join") to enter its voice.
-- **Follow channels:** follow any channel to receive its messages without being in it. Followed channels show unread badges. This needs a server 1.4 or newer; on older servers the feature is hidden.
-- Member list with avatar, name, talking state and registered/unregistered marker. People who only listen to a channel appear in the member list, not in the channel tree.
-- Per-person volume (0-200 %) and local mute, remembered by the person's certificate and re-applied when they come back, even after a rename.
+- Collapsible channel tree with people under their channel. Each person has an avatar (or a colored circle with their initials) that gets a green ring while they talk.
+- Single-click a channel to read its chat without joining. Double-click (or "Join") to enter its voice. The channel you are in by voice is highlighted, distinct from the channel you are just reading.
+- **Avatar stacks:** collapsed channels, and expanded channels with more than 5 people, show a compact stack of avatars on their own line under the channel name (talking people in front, "+N" for the rest, with status badges). The stack adapts to the list width.
+- **Follow channels:** every channel row has a star (the "follow eye") to follow or unfollow it, and the server context menu offers **Follow all / Unfollow all channels** (respecting the server's listener limit). You receive followed channels' messages without being in them; they show unread badges. This needs a server 1.4 or newer; on older servers the feature is hidden.
+- **Unread counts** also appear for your own channel while its chat is not on screen.
+- **Status icons** next to people, each with a tooltip: guest (not registered) or registered, self-muted, self-deafened, server-muted, suppressed (cannot speak in this channel) and muted for you. People you muted locally have a red name.
+- **Hover a person** (channel list, member list, chat avatar or name) to see a profile preview next to them; click for the full profile card.
+- **Right-click a person** for a menu: view profile, mute for me, volume slider (0-200 %) and private message. The browser's own context menu is suppressed everywhere in the app.
+- Per-person volume and local mute are remembered by the person's certificate and re-applied when they come back, even after a rename.
+- **Resizable lists:** drag the edges of the channel list and member list (width is remembered).
+- Member list with avatar, name, talking state and status icons. People who only listen to a channel appear in the member list, not in the channel tree.
+- **Pinned info:** the top of each channel's chat shows a collapsible box with the channel description; the server welcome message is pinned in the root channel.
+- **Discord-style chat:** each message group has the sender's avatar, name and time, with consecutive messages grouped. Choose **Cozy** (default) or **Compact** display in Settings, Appearance.
 - Text chat in channels and private messages, with formatting, links and small inline images. Everything from the server is sanitized; links open in your system browser only after a click.
 - Write with Markdown shortcuts (bold, italic, code, links); paste or drop images, which are scaled to the server's size limit.
 - Local chat history, with "Clear history" and a per-server "Save history" switch.
 - Server registration from the user menu, with a plain-language explanation and an "Export identity" shortcut.
+
+![Avatar stack in a crowded channel](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/channel-avatar-stack.png)
+![Follow eye with unread badge](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/follow-unread-badge.png)
+![Compact chat](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/chat-compact.png)
+
+### Big servers
+
+Tested with 1000 people in 305 channels:
+
+- **Search** channels and people with **Ctrl+K**.
+- **Jump to my channel** scrolls the list to where you are.
+- Servers with more than about 50 channels start collapsed. Deep channel names stay readable.
+- Avatars load only for rows near the screen. Measured on a stress test (1000 people, 305 channels, fast machine): 60 fps under heavy movement and talking, about 4 ms of UI work when one person moves, no freeze after connecting (previously about 13 s), and 2 avatar requests on connect instead of 98-307. A slow-laptop profile reaches 34-41 fps; there the first render of the whole tree can still take a good fraction of a second.
 
 ## Voice and audio
 
@@ -36,7 +57,7 @@ What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked *
 - Automatic audio quality: the highest bitrate the server allows, lowered when packet loss rises and raised again when it recovers. Adaptive jitter buffer for low delay on stable connections.
 - Encrypted UDP voice with automatic fallback to TCP tunnelling.
 - Self mute and self deafen (deafen implies mute); others see these states.
-- Short, subtle notification sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat), toggled per event. No text-to-speech.
+- Short, subtle sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a hang-up sound when you disconnect), toggled per event. No text-to-speech.
 
 ### Push-to-talk
 
@@ -65,11 +86,16 @@ What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked *
 
 - Tray icon showing connection and talk state, with Show, Mute, Deafen and Quit.
 - Closing the window while connected asks once whether to minimize to tray or quit, with "Remember my choice".
-- **Planned (Epic 3):** full tray menu, desktop notifications, global hotkeys beyond push-to-talk.
+- **Message notifications** for new messages in channels you receive (your own and followed channels) and in private chats, except the chat on screen. In Settings, Sounds & notifications choose **In-app** (a toast at the bottom right while Mumcord is in front), **Desktop** (a system notification), **Both** or **Off**. Clicking a notification opens that chat. Bursts are grouped per channel. Message content is never written to logs.
+- **Start at login:** the first-start wizard asks, and Settings has the same switch (off by default) plus **Start minimized** (on by default), which goes straight to the tray.
+- **Planned (Epic 3):** full tray menu, global hotkeys beyond push-to-talk.
+
+![Notification toast](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/notification-toast.png)
 
 ## Look, languages and accessibility
 
 - Themes follow the system setting; dark is the default design and light is fully supported, with a manual override.
+- Design refreshed after mumcord.app: indigo, cream and violet, gradient only on highlights.
 - Languages: English, Spanish, German. Defaults to your OS language and switches without a restart.
 - Accessibility target is WCAG 2.2 AA: keyboard operation, screen-reader labels, system theme and scaling respected.
 
@@ -84,14 +110,10 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 
 ## Coming soon
 
-Specified and being built, not available yet:
+Specified, not built yet:
 
-- Star buttons to follow channels directly in the channel list, and a "follow all" action.
-- Avatar stack for collapsed and crowded channels.
-- Channel description and welcome message pinned in the chat.
-- In-app and desktop notifications for new messages.
-- Option to start Mumcord at login.
-- Highlight of the channel you are in by voice.
+- Epic 1, stage 1b: positional audio and the overlay (see the table below).
+- Later epics (see below).
 
 ## Planned
 
@@ -99,7 +121,7 @@ Specified and being built, not available yet:
 |---|---|
 | Epic 1, stage 1b | Positional audio via Mumble Link and the official Mumble game plugins; overlay as a floating, transparent on-top window |
 | Epic 2 | Multi-server read-along (connect to several servers at once) |
-| Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, desktop notifications, import from the official client, whisper/shout, public server browser |
+| Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
 | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
 | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports |
 
