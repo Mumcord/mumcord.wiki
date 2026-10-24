@@ -4,6 +4,8 @@ Mumcord is a modern, Discord-style desktop voice chat client for gaming groups a
 
 Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not affiliated with or endorsed by the Mumble project**.
 
+![Mumcord main window](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/main-dark.png)
+
 ## What it is
 
 - **A pure client.** It works with unmodified, standard Mumble servers (murmur / mumble-server). Nothing needs to be installed or changed on the server.
@@ -22,7 +24,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 
 ## Status
 
-**Early development (alpha, Epic 1).** Expect missing features and rough edges. Test builds are unsigned, so Windows and macOS show a security warning on first start. Epic 1 is delivered in two stages: stage 1a (everyday client) is what is built today; stage 1b (positional audio and an overlay) and later epics are planned. See [Features](Features) for the exact split.
+**Early development (alpha, Epic 1).** Expect missing features and rough edges. Builds are unsigned, so Windows and macOS show a security warning on first start. Epic 1 is delivered in two stages: stage 1a (everyday client) is what is built today; stage 1b (positional audio and an overlay) and later epics are planned. See [Features](Features) for the exact split.
 
 ## Where to go next
 

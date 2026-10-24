@@ -1,5 +1,7 @@
 # Features
 
+![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/main-dark.png)
+
 What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked **Planned** are not available yet.
 
 ## Servers and connection
@@ -9,12 +11,14 @@ What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked *
 - Open `mumble://` links from a browser or another app: Mumcord starts, offers to save the server and joins the channel from the link.
 - Certificate trust on first use: you see the server certificate's fingerprint and decide whether to trust it. If a trusted server's certificate changes later, a clear warning blocks the connection until you decide.
 - Automatic reconnect with a "reconnecting" bar. After an automatic reconnect Mumcord restores your channel, your mute/deafen state and your followed channels.
-- A fresh connect is **read-only**: you land in the default channel, muted and deafened. Chat works; you join voice by joining a channel on purpose.
+- A fresh connect is **read-only**: you land in the default channel, muted and deafened. Chat works; you join voice by joining a channel on purpose. When you join, Mumcord restores your last mute and deafen setting.
+- After a restart, Mumcord offers a prompt above the chat to rejoin the voice channel you were in last on that server.
+- A Disconnect button in the user panel leaves the server.
 - One server connected at a time. **Planned (Epic 2):** several servers at once to read along on all of them.
 
 ## Channels and chat
 
-- Collapsible channel tree with people under their channel, talking indicators and mute/deafen icons.
+- Collapsible channel tree with people under their channel. Each person has an avatar (or a colored circle with their initials) that gets a green ring while they talk, plus mute/deafen icons.
 - Single-click a channel to read its chat without joining. Double-click (or "Join") to enter its voice.
 - **Follow channels:** follow any channel to receive its messages without being in it. Followed channels show unread badges. This needs a server 1.4 or newer; on older servers the feature is hidden.
 - Member list with avatar, name, talking state and registered/unregistered marker. People who only listen to a channel appear in the member list, not in the channel tree.
@@ -55,7 +59,7 @@ What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked *
 
 - Show other people's avatars; set your own avatar and profile comment.
 - Optional default avatar that is sent once to new servers automatically.
-- Servers keep avatars only for registered users. For unregistered users Mumcord remembers your avatar per server and sends it again on each connect.
+- Servers keep avatars only for registered users. For unregistered users Mumcord remembers your avatar per server and sends it again on each connect, and shows a short hint explaining this.
 
 ## Window, tray and notifications
 
@@ -76,7 +80,18 @@ What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked *
 
 ## Platforms
 
-Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). Test builds are unsigned installers: AppImage, Windows installer and DMG. See [Installation](Installation).
+Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). Builds are unsigned: AppImage, Windows installer and a universal DMG (Apple Silicon and Intel). See [Installation](Installation).
+
+## Coming soon
+
+Specified and being built, not available yet:
+
+- Star buttons to follow channels directly in the channel list, and a "follow all" action.
+- Avatar stack for collapsed and crowded channels.
+- Channel description and welcome message pinned in the chat.
+- In-app and desktop notifications for new messages.
+- Option to start Mumcord at login.
+- Highlight of the channel you are in by voice.
 
 ## Planned
 

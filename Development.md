@@ -52,7 +52,12 @@ The project ships two Claude Code skills for this: `/spec` (brainstorming to spe
 
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:` and so on) with a clear English message.
 - Small and focused: one logical change per commit. Stage specific files, never `git add -A`.
-- Branch off the default branch; do not push to `main` directly.
+- Branch off the default branch. `main` is protected: changes go in through a pull request, and the required checks (CI and E2E) must pass before merging. Direct pushes to `main` are not possible.
+- Tags starting with `v` are protected too, so release tags cannot be moved or deleted casually.
+
+## Releasing
+
+Releases are built from tags. Bump the version (`package.json`, `package-lock.json`, `Cargo.toml`, `Cargo.lock`), merge that through a pull request into `main`, then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag against the versions, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, and creates a draft GitHub Release with the files and `SHA256SUMS`. Review and publish the draft by hand. The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
 
 ## Local test servers (testenv)
 

@@ -38,8 +38,8 @@ UI end-to-end tests drive the real app (real engine inside Tauri) through WebDri
 | Workflow | File | Runs on | What it does |
 |---|---|---|---|
 | CI | `.github/workflows/ci.yml` | every push and pull request | On Ubuntu, Windows and macOS: `cargo fmt`, `clippy`, `cargo test`, UI lint, typecheck, UI tests, and a Tauri debug build (`--debug --no-bundle`) |
-| E2E | `.github/workflows/e2e.yml` | pushes to `epic-1`, manual | Linux E2E suite via `npm run e2e`; uploads failure artifacts |
-| Test builds | `.github/workflows/release.yml` | pushes to `epic-1`, manual | Unsigned AppImage, NSIS installer and DMG as workflow artifacts, then install and smoke test on a fresh runner |
+| E2E | `.github/workflows/e2e.yml` | pull requests to `main`, manual | Linux E2E suite via `npm run e2e`; uploads failure artifacts |
+| Release | `.github/workflows/release.yml` | pushes of `v*` tags | Unsigned AppImage, Windows installer and universal DMG, installed and smoke-tested on fresh runners, then a draft GitHub Release with `SHA256SUMS` (see [Development](Development#releasing)) |
 
 ## Manual checks
 

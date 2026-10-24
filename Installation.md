@@ -1,22 +1,22 @@
 # Installation
 
-Mumcord is in early development. There are no signed releases yet; only **unsigned test builds**.
+Mumcord is in early development. Builds are **unsigned** until signing arrives (Epic 5).
 
-## Get a test build
+## Download a release
 
-Test builds are produced by the "Test builds" GitHub Actions workflow (`.github/workflows/release.yml`). It runs on pushes to the `epic-1` branch and can be started by hand ("Run workflow"). Nothing is published as a GitHub release.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>
 
-1. Open the repository's **Actions** tab: <https://github.com/ToBee94/mumcord/actions>
-2. Pick the latest successful "Test builds" run.
-3. Download the artifact for your system from the run page (you need to be logged in to GitHub):
+| System | File |
+|---|---|
+| Linux | `*.AppImage` |
+| Windows | `*.exe` (installer) |
+| macOS | `*.dmg`, universal (Apple Silicon and Intel) |
 
-| System | Artifact name | Contents |
-|---|---|---|
-| Linux | `mumcord-linux-unsigned-test-build` | `*.AppImage` |
-| Windows | `mumcord-windows-unsigned-test-build` | `*-setup.exe` (NSIS installer) |
-| macOS | `mumcord-macos-unsigned-test-build` | `*.dmg` |
+Each release also has a `SHA256SUMS` file. To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created.
 
-Each artifact also contains `UNSIGNED-TEST-BUILD.txt` with the commit and the workflow run. Artifacts are kept for 14 days. Each build is installed on a fresh runner and smoke-tested against a local Mumble server before you get it.
+### Test builds from branches
+
+The "Test builds" workflow no longer runs on branch pushes. If there is no published release yet, ask the maintainer for a build.
 
 ## Unsigned app warnings
 
@@ -46,7 +46,7 @@ Run the `*-setup.exe`. It needs the WebView2 runtime (preinstalled on Windows 11
 
 ## macOS
 
-Open the `.dmg` and drag Mumcord into Applications. Push-to-talk with a mouse button asks for the Accessibility permission.
+Open the universal `.dmg` (one file for Apple Silicon and Intel) and drag Mumcord into Applications. Push-to-talk with a mouse button asks for the Accessibility permission.
 
 ## Which server can I use?
 
