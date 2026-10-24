@@ -1,0 +1,66 @@
+# Troubleshooting
+
+## Push-to-talk on Linux Wayland
+
+Wayland does not let apps read keys globally. Mumcord uses the desktop's global-shortcuts portal for keyboard push-to-talk.
+
+- **KDE shows a dialog:** this is the portal asking you to confirm the shortcut. Accept it. Mumcord registers itself with the portal before binding shortcuts. Make sure you installed the app in a way that provides its desktop entry (the AppImage and packages do).
+- **"Push to talk isn't available":** your desktop offers no global-shortcuts portal. Voice activation works without a key. Alternatively, use Compatibility mode (below).
+- **Mouse buttons do not work:** the portal cannot capture mouse buttons. Turn on Settings, Voice, "Allow mouse buttons (requires input group)", then add yourself to the `input` group and log out and in again:
+
+      sudo usermod -aG input $USER
+
+  Mumcord shows this exact command when permission is missing. Be aware that `input` group membership lets any program you run read all input devices, including the keyboard. That is why the option is off by default. Mumcord opens only mouse devices and reacts only to the one configured button; it never logs input.
+- **Compatibility mode (like TeamSpeak):** the switch under Settings, Voice runs Mumcord through the desktop's X11 compatibility layer (XWayland). Push-to-talk then works without a portal dialog and without the `input` group. It takes effect after a restart (Mumcord offers "Restart now" and disconnects briefly). It is less isolated than the modern way.
+  - On KDE, your desktop decides what Mumcord may see under **System Settings, Legacy X11 App Support**. By default only key combinations and modifier keys work; mouse buttons only if you allow them there.
+
+On X11, Windows and macOS push-to-talk works natively. On macOS, allow Mumcord under System Settings, Privacy & Security, Accessibility when asked.
+
+## Keyring or "secure storage" errors
+
+Mumcord keeps your identity certificate and server passwords in the OS secure storage and refuses to fall back to plain files.
+
+- Message "Mumcord can't reach your system's secure storage": unlock your keyring or password manager and try again.
+- Linux: you need a Secret Service provider running and unlocked, such as GNOME Keyring or KWallet (with its Secret Service interface enabled). A keyring with an empty password may not create the default collection; create or unlock a normal `login` keyring.
+- Minimal desktops and containers often have no D-Bus session or keyring. Start one (for example `gnome-keyring-daemon --unlock --components=secrets` inside `dbus-run-session`) before starting Mumcord.
+
+## Certificate change warning
+
+Mumcord remembers the certificate of each server you trusted. If it changes, the connection is blocked with a clear warning until you decide.
+
+- A legitimate reason: the server was reinstalled or its certificate renewed. Check with the server's administrator, compare the fingerprint, then accept the new one.
+- Otherwise do not continue; someone may be intercepting the connection.
+
+## Unregistered users and avatars
+
+Mumble servers keep an avatar only for **registered** users. If you are not registered, the server forgets your avatar when you disconnect. Mumcord remembers your avatar per saved server and sends it again on every connect, so it should reappear. To keep it on the server, register from the user menu, "Register on this server" (back up your identity first). Servers also limit image size; Mumcord scales avatars to fit.
+
+## Cannot join voice after connecting
+
+This is by design. A fresh connect is read-only: you land in the default channel, muted and deafened. Join a channel (double-click or "Join") and unmute.
+
+## Following a channel does not work
+
+Following needs a server 1.4 or newer, and the server must allow listening. Older servers hide the feature. The test server `limit` mimics a server that refuses it.
+
+## Logs
+
+Mumcord writes rotating log files (7 kept) with a configurable level. Logs contain no chat contents, passwords, certificates or audio. The folder is the Tauri app log directory for the identifier `app.mumcord.client`:
+
+| OS | Location |
+|---|---|
+| Linux | `~/.local/share/app.mumcord.client/logs/` |
+| Windows | `%LOCALAPPDATA%\app.mumcord.client\logs\` |
+| macOS | `~/Library/Logs/app.mumcord.client/` |
+
+The Windows and macOS paths are the Tauri defaults for `app_log_dir`; they were not checked on those systems. The app data folder (with `mumcord.sqlite3`) sits next to the logs on Linux and Windows.
+
+For bug reports, use **Settings, Diagnostics, Save diagnostic file**. It contains app version, OS, audio devices, connection statistics and recent log lines, with no chat, passwords or certificates.
+
+## Windows and macOS security warnings
+
+Test builds are unsigned. See [Installation](Installation#unsigned-app-warnings).
+
+## Reporting a problem
+
+Open an issue at <https://github.com/ToBee94/mumcord/issues> with your OS, desktop (and Wayland/X11 on Linux), server version, and the diagnostic file. Never post passwords or your identity file.

@@ -1,1 +1,40 @@
-Welcome to the mumcord wiki!
+# Mumcord
+
+Mumcord is a modern, Discord-style desktop voice chat client for gaming groups and online communities. It is built with Rust, Tauri 2 and React/TypeScript.
+
+Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not affiliated with or endorsed by the Mumble project**.
+
+## What it is
+
+- **A pure client.** It works with unmodified, standard Mumble servers (murmur / mumble-server). Nothing needs to be installed or changed on the server.
+- **Server versions:** Mumble 1.4 and newer are fully supported. Older servers connect on a best-effort basis; features they lack (for example following channels) are hidden.
+- **Platforms:** Linux (X11 and Wayland), Windows 10/11 and macOS.
+
+## Highlights
+
+- Discord-style window: server bar, channel list, chat and member list.
+- Read text channels without joining them, by following them.
+- AI noise suppression, echo cancellation and automatic gain, on by default.
+- Push-to-talk with keyboard keys and mouse buttons, including on Wayland.
+- Identity (client certificate) kept in your system's secure storage.
+- English, Spanish and German interface; light and dark themes.
+- Built with accessibility in mind (WCAG 2.2 AA is the target).
+
+## Status
+
+**Early development (alpha, Epic 1).** Expect missing features and rough edges. Test builds are unsigned, so Windows and macOS show a security warning on first start. Epic 1 is delivered in two stages: stage 1a (everyday client) is what is built today; stage 1b (positional audio and an overlay) and later epics are planned. See [Features](Features) for the exact split.
+
+## Where to go next
+
+| I want to... | Page |
+|---|---|
+| See what Mumcord can do | [Features](Features) |
+| Try a test build | [Installation](Installation) |
+| Fix a problem (push-to-talk, keyring, certificates) | [Troubleshooting](Troubleshooting) |
+| Build it from source | [Building](Building) |
+| Contribute code | [Development](Development) |
+| Write a spec or build one with the project's Claude Code skills | [Spec and Dev Workflow](Spec-and-Dev-Workflow) |
+| Run the tests | [Testing](Testing) |
+| Understand how it works inside | [Architecture](Architecture) |
+
+Source code and issues: <https://github.com/ToBee94/mumcord>
