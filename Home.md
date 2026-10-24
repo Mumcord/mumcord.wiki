@@ -2,6 +2,8 @@
 
 Mumcord is a modern, Discord-style desktop voice chat client for gaming groups and online communities. It is built with Rust, Tauri 2 and React/TypeScript.
 
+Website: **[mumcord.app](https://mumcord.app)** (source: [mumcord-www](https://github.com/ToBee94/mumcord-www))
+
 Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not affiliated with or endorsed by the Mumble project**.
 
 ![Mumcord main window](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/main-dark.png)

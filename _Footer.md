@@ -1,1 +1,1 @@
-Mumcord is released under the [MIT License](https://github.com/ToBee94/mumcord/blob/main/LICENSE) · [Source code](https://github.com/ToBee94/mumcord)
+Mumcord is released under the [MIT License](https://github.com/ToBee94/mumcord/blob/main/LICENSE) · [Source code](https://github.com/ToBee94/mumcord) · [Website](https://mumcord.app) · [Website source](https://github.com/ToBee94/mumcord-www)
