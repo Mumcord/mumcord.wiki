@@ -27,13 +27,14 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 
 ## Status
 
-**Early development (alpha, Epic 1).** Expect missing features and rough edges. Builds are unsigned, so Windows and macOS show a security warning on first start. Epic 1 is delivered in two stages: stage 1a (everyday client) is what is built today; stage 1b (positional audio and an overlay) and later epics are planned. See [Features](Features) for the exact split.
+**Early development (alpha, Epic 1).** Expect missing features and rough edges. Builds are unsigned, so Windows and macOS show a security warning on first start. Epic 1 is delivered in two stages: stage 1a (everyday client) is what is built today; stage 1b (positional audio, an overlay and richer chat: link previews, YouTube/Twitch cards, @mentions, Tenor GIFs, code highlighting, formatting toolbar) is next; Epics 2 to 5 (multi-server read-along, comfort, admin, release and auto-update) come later. See [Roadmap](Roadmap) and [Features](Features).
 
 ## Where to go next
 
 | I want to... | Page |
 |---|---|
 | See what Mumcord can do | [Features](Features) |
+| See what is built, next and later | [Roadmap](Roadmap) |
 | Try a test build | [Installation](Installation) |
 | Fix a problem (push-to-talk, keyring, certificates) | [Troubleshooting](Troubleshooting) |
 | Build it from source | [Building](Building) |

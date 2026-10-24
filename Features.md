@@ -110,19 +110,18 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 
 ## Coming soon
 
-Specified, not built yet:
+Full details on the [Roadmap](Roadmap) page.
 
-- Epic 1, stage 1b: positional audio and the overlay (see the table below).
-- Later epics (see below).
+- **Next (Epic 1, stage 1b):** positional audio (Mumble Link and the official game plugins), an overlay window, and richer chat: link previews with "Open in browser" (on by default, switchable in the wizard and settings), YouTube/Twitch player cards that load only on click, @mentions with autocomplete, Tenor GIF search, code highlighting for ``` blocks, and a formatting toolbar with shortcuts.
+- **Later (Epics 2 to 5):** see the table below.
 
-## Planned
-
-| When | What |
-|---|---|
-| Epic 1, stage 1b | Positional audio via Mumble Link and the official Mumble game plugins; overlay as a floating, transparent on-top window |
-| Epic 2 | Multi-server read-along (connect to several servers at once) |
-| Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
-| Epic 4 | Admin features: ACL/permission editing, bans, channel management |
-| Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports |
+| Status | When | What |
+|---|---|---|
+| Built | Epic 1, stage 1a | Everything described above on this page |
+| Next | Epic 1, stage 1b | Positional audio via Mumble Link and the official Mumble game plugins; overlay as a floating, transparent on-top window; chat extras (link previews, YouTube/Twitch cards, @mentions, Tenor GIFs, code highlighting, formatting toolbar) |
+| Later | Epic 2 | Multi-server read-along (connect to several servers at once) |
+| Later | Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
+| Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
+| Later | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports, store/package listings |
 
 The roadmap is a proposal in `specs/01-foundation-specification.md` (section 14) and may change. Mobile apps and a web version are not planned for now. Nothing server-side will ever be required.

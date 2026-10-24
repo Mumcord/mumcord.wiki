@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Features](Features)
+- [Roadmap](Roadmap)
 - [Installation](Installation)
 - [Troubleshooting](Troubleshooting)
 
