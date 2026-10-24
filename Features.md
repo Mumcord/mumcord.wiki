@@ -1,6 +1,6 @@
 # Features
 
-![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/main-dark.png)
+![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/main-dark.png)
 
 What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
 
@@ -36,9 +36,9 @@ What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked *
 - Local chat history, with "Clear history" and a per-server "Save history" switch.
 - Server registration from the user menu, with a plain-language explanation and an "Export identity" shortcut.
 
-![Avatar stack in a crowded channel](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/channel-avatar-stack.png)
-![Follow eye with unread badge](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/follow-unread-badge.png)
-![Compact chat](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/chat-compact.png)
+![Avatar stack in a crowded channel](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/channel-avatar-stack.png)
+![Follow eye with unread badge](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/follow-unread-badge.png)
+![Compact chat](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/chat-compact.png)
 
 ### Big servers
 
@@ -90,7 +90,7 @@ Tested with 1000 people in 305 channels:
 - **Start at login:** the first-start wizard asks, and Settings has the same switch (off by default) plus **Start minimized** (on by default), which goes straight to the tray.
 - **Planned (Epic 3):** full tray menu, global hotkeys beyond push-to-talk.
 
-![Notification toast](https://raw.githubusercontent.com/ToBee94/mumcord/epic-1/docs/images/screenshots/notification-toast.png)
+![Notification toast](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/notification-toast.png)
 
 ## Look, languages and accessibility
 
