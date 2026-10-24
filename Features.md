@@ -2,7 +2,7 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
+What Mumcord can do today (Epic 1, stage 1a, released as v0.1.0 alpha) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
 
 ## Servers and connection
 
@@ -112,13 +112,15 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 
 Full details on the [Roadmap](Roadmap) page.
 
-- **Next (Epic 1, stage 1b):** positional audio (Mumble Link and the official game plugins), an overlay window, and richer chat: link previews with "Open in browser" (on by default, switchable in the wizard and settings), YouTube/Twitch player cards that load only on click, @mentions with autocomplete, Tenor GIF search, code highlighting for ``` blocks, and a formatting toolbar with shortcuts.
+- **In progress (Epic 1, stage 1b, chat features):** link previews with "Open in browser" (on by default, switchable in the wizard and settings), YouTube/Twitch player cards that load only on click, external images shown inline (same privacy switch), @mentions with autocomplete, Tenor GIF search, code highlighting for ``` blocks, and a formatting toolbar with shortcuts.
+- **Next (Epic 1, stage 1c, in-game features):** positional audio (Mumble Link and the official game plugins) and an overlay window.
 - **Later (Epics 2 to 5):** see the table below.
 
 | Status | When | What |
 |---|---|---|
-| Built | Epic 1, stage 1a | Everything described above on this page |
-| Next | Epic 1, stage 1b | Positional audio via Mumble Link and the official Mumble game plugins; overlay as a floating, transparent on-top window; chat extras (link previews, YouTube/Twitch cards, @mentions, Tenor GIFs, code highlighting, formatting toolbar) |
+| Built | Epic 1, stage 1a (v0.1.0 alpha) | Everything described above on this page |
+| In progress | Epic 1, stage 1b | Chat features: link previews, YouTube/Twitch cards, external images, @mentions, Tenor GIFs, code highlighting, formatting toolbar |
+| Next | Epic 1, stage 1c | In-game features: positional audio via Mumble Link and the official Mumble game plugins; overlay as a floating, transparent on-top window |
 | Later | Epic 2 | Multi-server read-along (connect to several servers at once) |
 | Later | Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
 | Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |

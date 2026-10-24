@@ -4,7 +4,7 @@ Mumcord is in early development. Builds are **unsigned** until signing arrives (
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. v0.1.0 is the first release there; it is an unsigned alpha.
 
 | System | File |
 |---|---|
