@@ -137,7 +137,7 @@ Full details on the [Roadmap](Roadmap) page.
 | In progress | Stage 1b | Spotify cards, image viewer with zoom, GIF favorites |
 | Next | Stage 1c | Positional audio, overlay, "Now gaming" status |
 | Next | Stage 1d | History sync, Mumcord badge, person card, profile redesign, friends |
-| Later | Epic 2 | Multi-server read-along (connect to several servers at once) |
+| Later | Epic 2 | Multi-server read-along (connect to several servers at once) and custom shareable themes |
 | Later | Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
 | Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
 | Later | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports, store/package listings |
