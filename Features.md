@@ -2,7 +2,7 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, and stage 1b chat features released as v0.2.0) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, and stage 1b chat features released as v0.2.0) and what is in development or planned. Sections marked **In development** are built on the development branch and will be released as v0.3.0. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
 
 ## Servers and connection
 
@@ -48,6 +48,23 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **Spotify cards:** like YouTube and Twitch, the player loads only after a click.
 - **Image viewer** with zoom for inline images.
 - **GIF links with favorites:** GIFs from links are shown inline, labeled "via GIPHY" or "via Tenor", and can be saved to a favorites list. There is no GIF search; that is Epic 6.
+
+### In development: stage 1c (planned release v0.3.0)
+
+- **Window overlay:** a transparent, click-through, always-on-top window showing who is talking. Choose a corner, use move mode to drag it, and set size and opacity. Switch it on or off from the tray, quick settings or the Overlay settings page. On KDE Wayland a helper offers a one-click KWin window rule, opens KDE's window rules, or suggests compatibility mode (see [Troubleshooting](Troubleshooting)). **Not available on macOS.**
+- **"Now gaming" status:** detects Steam and a list of known games and shows a controller icon, the Steam picture and play time. **Join game** works for Steam games that support `+connect`.
+- **Quick settings:** click the gear button for link previews, Now playing, Now gaming, overlay, theme, edit profile, register on server and all settings.
+- **@mention chips:** mentions are shown as chips with hover, click and right-click actions.
+- **Pinned person card** with icon buttons for private message and full profile.
+- **Design:** less rounded cards and panels; sent images are sharper.
+- **Drag and drop:** image drops attach reliably.
+- **In progress:** an in-game overlay (Linux: Vulkan layer in the style of MangoHud, with an OpenGL fallback; Windows: a graphics hook in the style of Discord; per game, global Off/On, optional auto start, first-start wizard choice with an example screenshot, anti-cheat blocklist off by default), settings search with a sticky sidebar and Accessibility switches, and finally positional audio (Mumble Link and game plugins). No overlay of any kind on macOS.
+
+### In development: stage 1d (planned release v0.3.0)
+
+- **Mumcord badge** next to people who use Mumcord, including your own entry.
+- **Double-click** a person to open a private chat; a click shows the pinned card.
+- **Several images** by drop or paste, with a preview tray before sending.
 
 ![Avatar stack in a crowded channel](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/channel-avatar-stack.png)
 ![Follow eye with unread badge](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/follow-unread-badge.png)
@@ -128,16 +145,16 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 
 Full details on the [Roadmap](Roadmap) page.
 
-- **Next (stage 1c, in-game):** positional audio (Mumble Link and the official game plugins), an overlay window, a "Now gaming" status with best-effort Join game (Steam), and quick settings on right-click of the gear button.
-- **Next (stage 1d, Mumcord to Mumcord and people):** chat history sync between Mumcord clients (availability summaries and content hashes, 7 days / 500 messages, channel messages only, marked "from X's history", on by default and switchable in the wizard), correct message ordering with stable scroll and a "Jump to newest" button, a Mumcord badge, double-click for a private chat, a pinned person card (Private message, Full profile), a profile redesign, friends by certificate hash with online state and kept private history, and reliable image drop/paste with preview, several images and compression.
-- **Later (Epics 2 to 6):** see the table below.
+- **Stage 1c and 1d together become v0.3.0** (in progress, partly built, see above). Still to come in 1c: in-game overlay, settings search, Accessibility switches and positional audio (Mumble Link and the official game plugins).
+- **Still to come in 1d:** chat history sync between Mumcord clients (availability summaries and content hashes, 7 days / 500 messages, channel messages only, marked "from X's history", on by default and switchable in the wizard), correct message ordering with stable scroll and a "Jump to newest" button, thumbnails with the full image on demand, a profile redesign, and friends by certificate hash with online state and kept private history.
+- **Later (Epics 2 to 6; Epic 2 includes shareable themes):** see the table below.
 
 | Status | When | What |
 |---|---|---|
 | Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1), stage 1b chat features (v0.2.0) | Everything described above |
-| Next | Stage 1c | Positional audio, overlay, "Now gaming" status with Join game, quick settings on the gear button |
-| Next | Stage 1d | History sync, Jump to newest, Mumcord badge, person card, profile redesign, friends, reliable image drop/paste |
-| Later | Epic 2 | Multi-server read-along (connect to several servers at once) and custom shareable themes |
+| In progress | Stage 1c (v0.3.0) | Built: window overlay, Now gaming, quick settings, @mention chips, person card, design polish, drop fixes. In progress: in-game overlay, settings search, positional audio |
+| In progress | Stage 1d (v0.3.0) | Built: Mumcord badge, double-click private chat, several images. Planned: history sync, thumbnails, profile redesign, friends |
+| Later | Epic 2 | Multi-server read-along (connect to several servers at once) and custom shareable themes (config string with a preview card in chat) |
 | Later | Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
 | Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
 | Later | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports, store/package listings |

@@ -16,6 +16,24 @@ Wayland does not let apps read keys globally. Mumcord uses the desktop's global-
 
 On X11, Windows and macOS push-to-talk works natively. On macOS, allow Mumcord under System Settings, Privacy & Security, Accessibility when asked.
 
+## Overlay on KDE Wayland
+
+Clicks already pass through the window overlay, but KDE on Wayland does not let an app keep its own window on top or place it, so the overlay may sit behind games or windows.
+
+- Open Settings, Overlay and use the helper button to create the **KWin window rule** in one click.
+- Prefer to set it up yourself? Use "Open KDE window rules" and add a rule for the Mumcord overlay window.
+- Alternative: switch on **Compatibility mode** (Settings, Voice; see above). Mumcord then runs through XWayland, where the overlay behaves normally. It takes effect after a restart.
+- Games in exclusive fullscreen hide any window overlay. Use borderless windowed mode, or the in-game overlay once it is released.
+- There is no overlay on macOS.
+
+## Dropping images
+
+Drop images onto the **message box** (the text input at the bottom of the chat), not onto the message list. A dropped image then appears in a preview tray above the input; you can drop or paste several, then send. If a drop does nothing, paste the image with Ctrl+V instead.
+
+## Ctrl+R does not reload the app
+
+Mumcord is a desktop app, not a web page: Ctrl+R (and F5) do not reload it. To recover from a problem, quit Mumcord and start it again.
+
 ## Linux: app icon and desktop entry
 
 Mumcord's app id is `app.mumcord.client`. On Wayland, desktops match the window to a desktop entry of that name to show the icon and for the shortcut portal. The AppImage installs a matching desktop entry and icon on first start (`~/.local/share/applications/app.mumcord.client.desktop`). If you see a generic icon or the KDE shortcut dialog does not show Mumcord, start the AppImage once, then log out and in again so the desktop re-reads its entries.
