@@ -2,7 +2,7 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, plus the stage 1b chat features built on the development branch) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, and stage 1b chat features released as v0.2.0) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
 
 ## Servers and connection
 
@@ -45,7 +45,9 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **External images** are shown inline. They share one privacy switch with link previews (default on; wizard and settings).
 - **Dismiss (x)** on any preview or card, remembered per message. Cached previews, thumbnails and images are deleted after a set number of days (default 7, Settings, Chat & history, with "Clear now"). Optionally, chat history older than a set number of days is deleted automatically (off by default).
 - **@mentions:** typing `@` autocompletes names. A message that mentions you is highlighted and notifies you, with a ping sound; each part has a switch. Other clients see plain `@Name`.
-- **In progress:** Spotify cards, an image viewer with zoom, and GIF links with favorites (no GIF search; that is Epic 6).
+- **Spotify cards:** like YouTube and Twitch, the player loads only after a click.
+- **Image viewer** with zoom for inline images.
+- **GIF links with favorites:** GIFs from links are shown inline, labeled "via GIPHY" or "via Tenor", and can be saved to a favorites list. There is no GIF search; that is Epic 6.
 
 ![Avatar stack in a crowded channel](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/channel-avatar-stack.png)
 ![Follow eye with unread badge](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/follow-unread-badge.png)
@@ -126,17 +128,15 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 
 Full details on the [Roadmap](Roadmap) page.
 
-- **Finishing (Epic 1, stage 1b):** Spotify cards, image viewer with zoom, GIF links with favorites.
-- **Next (stage 1c, in-game):** positional audio (Mumble Link and the official game plugins), an overlay window, and a "Now gaming" status with best-effort Join game (Steam).
-- **Next (stage 1d, Mumcord to Mumcord and people):** chat history sync between Mumcord clients (7 days / 500 messages, channel messages only, marked unverified, on by default and switchable in the wizard), a Mumcord badge, double-click for a private chat, a pinned person card (Private message, Full profile), a profile redesign, and friends by certificate hash with online state and kept private history.
+- **Next (stage 1c, in-game):** positional audio (Mumble Link and the official game plugins), an overlay window, a "Now gaming" status with best-effort Join game (Steam), and quick settings on right-click of the gear button.
+- **Next (stage 1d, Mumcord to Mumcord and people):** chat history sync between Mumcord clients (availability summaries and content hashes, 7 days / 500 messages, channel messages only, marked "from X's history", on by default and switchable in the wizard), correct message ordering with stable scroll and a "Jump to newest" button, a Mumcord badge, double-click for a private chat, a pinned person card (Private message, Full profile), a profile redesign, friends by certificate hash with online state and kept private history, and reliable image drop/paste with preview, several images and compression.
 - **Later (Epics 2 to 6):** see the table below.
 
 | Status | When | What |
 |---|---|---|
-| Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1) | Everything described above except the items marked in progress |
-| In progress | Stage 1b | Spotify cards, image viewer with zoom, GIF favorites |
-| Next | Stage 1c | Positional audio, overlay, "Now gaming" status |
-| Next | Stage 1d | History sync, Mumcord badge, person card, profile redesign, friends |
+| Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1), stage 1b chat features (v0.2.0) | Everything described above |
+| Next | Stage 1c | Positional audio, overlay, "Now gaming" status with Join game, quick settings on the gear button |
+| Next | Stage 1d | History sync, Jump to newest, Mumcord badge, person card, profile redesign, friends, reliable image drop/paste |
 | Later | Epic 2 | Multi-server read-along (connect to several servers at once) and custom shareable themes |
 | Later | Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
 | Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |

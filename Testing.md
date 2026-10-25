@@ -20,6 +20,7 @@ UI end-to-end tests drive the real app (real engine inside Tauri) through WebDri
 
     npm run e2e                                              # whole suite
     npm run e2e -- --spec e2e/specs/smoke/app.e2e.ts         # one spec (args go to `wdio run`)
+    MUMCORD_E2E_SHARD=2 npm run e2e                          # one of the four CI shards (e2e/shards.json)
 
 - Requires only Docker (your user in the `docker` group) and `npm ci` on the host. Everything else runs in the `mumcord-e2e` image (WebKitWebDriver, `tauri-driver`, Xvfb, gnome-keyring).
 - Cold run takes about 5 minutes (image build and first debug build), a warm run about 15 seconds without code changes. Build caches live in `~/.cache/mumcord-build/e2e/` (override with `MUMCORD_E2E_CACHE`).
@@ -28,6 +29,8 @@ UI end-to-end tests drive the real app (real engine inside Tauri) through WebDri
 - Every spec file gets a fresh profile and an empty keyring; spec files run one at a time.
 - Failures save a screenshot and page source to `e2e/artifacts/` (git-ignored); axe reports go there too.
 - Specs live in `e2e/specs/<area>/<name>.e2e.ts` (mocha + WebdriverIO) and use helpers from `e2e/helpers/index.ts` for starting servers, running the bot, using netsim and restarting the app. See `e2e/README.md`.
+
+In CI the suite runs on pull requests to `main`: one job builds the test image and app once, four shard jobs run the spec files listed in `e2e/shards.json` in parallel (each with its own test servers), and the "Linux E2E" job sums them up. A full run takes about 13–15 minutes. A new spec file must be added to `e2e/shards.json`, otherwise the run fails.
 
 ## Packaging smoke test
 

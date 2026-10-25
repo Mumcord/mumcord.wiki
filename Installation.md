@@ -4,7 +4,7 @@ Mumcord is in early development. Builds are **unsigned** until signing arrives (
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. v0.1.0 is the first release (an unsigned alpha) and v0.1.1 adds the music quality switch.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. **v0.2.0 is the current release** (stage 1b, chat features). It is licensed under AGPL-3.0; earlier versions (v0.1.0, the first unsigned alpha, and v0.1.1) were MIT.
 
 | System | File |
 |---|---|
