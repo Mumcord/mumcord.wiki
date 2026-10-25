@@ -2,7 +2,7 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a, released as v0.1.0 alpha) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, plus the stage 1b chat features built on the development branch) and what is planned. Items marked **Planned** are not available yet. The look follows [mumcord.app](https://mumcord.app): indigo, cream and violet, with a green ring and glow around people who talk.
 
 ## Servers and connection
 
@@ -36,6 +36,17 @@ What Mumcord can do today (Epic 1, stage 1a, released as v0.1.0 alpha) and what 
 - Local chat history, with "Clear history" and a per-server "Save history" switch.
 - Server registration from the user menu, with a plain-language explanation and an "Export identity" shortcut.
 
+### Chat features (stage 1b)
+
+- **Code:** fenced code blocks (optionally with a language) and inline code are highlighted. Other clients see plain text.
+- **Formatting toolbar** with shortcuts (Ctrl+B, Ctrl+I, Ctrl+Shift+X, Ctrl+E, Ctrl+K) that insert Markdown.
+- **Link previews:** links get a card with title, description, image and "Open in browser". Mumcord fetches the metadata itself; no previews for private or LAN addresses.
+- **YouTube and Twitch cards:** the player loads only after you click. How much plays inline depends on the platform.
+- **External images** are shown inline. They share one privacy switch with link previews (default on; wizard and settings).
+- **Dismiss (x)** on any preview or card, remembered per message. Cached previews, thumbnails and images are deleted after a set number of days (default 7, Settings, Chat & history, with "Clear now"). Optionally, chat history older than a set number of days is deleted automatically (off by default).
+- **@mentions:** typing `@` autocompletes names. A message that mentions you is highlighted and notifies you, with a ping sound; each part has a switch. Other clients see plain `@Name`.
+- **In progress:** Spotify cards, an image viewer with zoom, and GIF links with favorites (no GIF search; that is Epic 6).
+
 ![Avatar stack in a crowded channel](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/channel-avatar-stack.png)
 ![Follow eye with unread badge](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/follow-unread-badge.png)
 ![Compact chat](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/chat-compact.png)
@@ -57,6 +68,9 @@ Tested with 1000 people in 305 channels:
 - Automatic audio quality: the highest bitrate the server allows, lowered when packet loss rises and raised again when it recovers. Adaptive jitter buffer for low delay on stable connections.
 - Encrypted UDP voice with automatic fallback to TCP tunnelling.
 - Self mute and self deafen (deafen implies mute); others see these states.
+- **Music quality switch** (v0.1.1) allows higher bitrates for sharing music.
+- **Manual voice activation threshold** instead of the automatic one.
+- **"Now playing" status:** share what you are listening to (Linux and Windows; not macOS).
 - Short, subtle sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a hang-up sound when you disconnect), toggled per event. No text-to-speech.
 
 ### Push-to-talk
@@ -112,18 +126,21 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 
 Full details on the [Roadmap](Roadmap) page.
 
-- **In progress (Epic 1, stage 1b, chat features):** link previews with "Open in browser" (on by default, switchable in the wizard and settings), YouTube/Twitch player cards that load only on click, external images shown inline (same privacy switch), @mentions with autocomplete, Tenor GIF search, code highlighting for ``` blocks, and a formatting toolbar with shortcuts.
-- **Next (Epic 1, stage 1c, in-game features):** positional audio (Mumble Link and the official game plugins) and an overlay window.
-- **Later (Epics 2 to 5):** see the table below.
+- **Finishing (Epic 1, stage 1b):** Spotify cards, image viewer with zoom, GIF links with favorites.
+- **Next (stage 1c, in-game):** positional audio (Mumble Link and the official game plugins), an overlay window, and a "Now gaming" status with best-effort Join game (Steam).
+- **Next (stage 1d, Mumcord to Mumcord and people):** chat history sync between Mumcord clients (7 days / 500 messages, channel messages only, marked unverified, on by default and switchable in the wizard), a Mumcord badge, double-click for a private chat, a pinned person card (Private message, Full profile), a profile redesign, and friends by certificate hash with online state and kept private history.
+- **Later (Epics 2 to 6):** see the table below.
 
 | Status | When | What |
 |---|---|---|
-| Built | Epic 1, stage 1a (v0.1.0 alpha) | Everything described above on this page |
-| In progress | Epic 1, stage 1b | Chat features: link previews, YouTube/Twitch cards, external images, @mentions, Tenor GIFs, code highlighting, formatting toolbar |
-| Next | Epic 1, stage 1c | In-game features: positional audio via Mumble Link and the official Mumble game plugins; overlay as a floating, transparent on-top window |
+| Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1) | Everything described above except the items marked in progress |
+| In progress | Stage 1b | Spotify cards, image viewer with zoom, GIF favorites |
+| Next | Stage 1c | Positional audio, overlay, "Now gaming" status |
+| Next | Stage 1d | History sync, Mumcord badge, person card, profile redesign, friends |
 | Later | Epic 2 | Multi-server read-along (connect to several servers at once) |
 | Later | Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
 | Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
 | Later | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports, store/package listings |
+| Later | Epic 6 | GIF search |
 
 The roadmap is a proposal in `specs/01-foundation-specification.md` (section 14) and may change. Mobile apps and a web version are not planned for now. Nothing server-side will ever be required.
