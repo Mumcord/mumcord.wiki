@@ -4,7 +4,7 @@ Mumcord is in early development. Builds are **unsigned** until code signing is s
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. **v0.3.0 is the current release** (stages 1c and 1d: in-game and people). It is licensed under AGPL-3.0; earlier versions (v0.1.0, the first unsigned alpha, and v0.1.1) were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. **v0.3.1 is the current release**, a hotfix for v0.3.0 (stages 1c and 1d: in-game and people): Music quality packets fit Mumble's limit and chat links open again on Linux. It is licensed under AGPL-3.0; earlier versions (v0.1.0, the first unsigned alpha, and v0.1.1) were MIT.
 
 | System | File |
 |---|---|
