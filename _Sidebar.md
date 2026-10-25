@@ -5,6 +5,7 @@
 - [Roadmap](Roadmap)
 - [Installation](Installation)
 - [Troubleshooting](Troubleshooting)
+- [Privacy and code signing](Privacy-and-Code-Signing)
 
 **Contributing**
 

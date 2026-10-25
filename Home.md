@@ -22,13 +22,15 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 - AI noise suppression, echo cancellation and automatic gain, on by default.
 - Push-to-talk with keyboard keys and mouse buttons, including on Wayland.
 - Identity (client certificate) kept in your system's secure storage.
-- English, Spanish and German interface; light and dark themes.
-- Window overlay, in-game overlay (Linux Vulkan layer, Windows graphics hook) and "Now gaming" status (in development; Linux and Windows only – no overlay on macOS).
+- All 24 official EU languages; light and dark themes.
+- In-game overlay on Linux (including Steam/Proton), window overlay and "Now gaming" status. The Windows in-game overlay comes later; there is no overlay on macOS.
+- Friends, full profiles with a private note, chat history sync between Mumcord clients and full-size images.
+- Beta: positional audio, game plugins and full-size images.
 - Built with accessibility in mind (WCAG 2.2 AA is the target).
 
 ## Status
 
-**Early development (alpha, Epic 1).** Expect missing features and rough edges. Builds are unsigned, so Windows and macOS show a security warning on first start. Epic 1 is delivered in four stages: stage 1a (everyday client) is released as v0.1.0 (alpha), v0.1.1 adds the music quality switch, and stage 1b (chat features: code highlighting, formatting toolbar, link previews, YouTube/Twitch/Spotify cards, external images with an image viewer, GIF favorites, @mentions, music quality, Now playing) is released as v0.2.0. Stage 1c (in-game: window overlay, Now gaming status, quick settings built; in-game overlay and positional audio in progress) and stage 1d (Mumcord-to-Mumcord and people: Mumcord badge and multi-image drop built; history sync, friends and profile redesign planned) are being built and will be released together as v0.3.0. Epics 2 to 6 (multi-server read-along with shareable themes, comfort, admin, release and auto-update, GIF search) come later. See [Roadmap](Roadmap) and [Features](Features).
+**Early development (alpha, Epic 1).** Expect missing features and rough edges. Builds are unsigned until code signing is set up, so Windows and macOS show a security warning on first start (see [Privacy and code signing](Privacy-and-Code-Signing)). Epic 1 is delivered in four stages: stage 1a (everyday client) is released as v0.1.0 (alpha), v0.1.1 adds the music quality switch, stage 1b (chat features) is released as v0.2.0, and stages 1c (in-game: window overlay, in-game overlay on Linux, Now gaming, quick settings, positional audio, settings search, accessibility switches) and 1d (Mumcord-to-Mumcord and people: person menu, full profile, friends, history sync, full-size images, 24 languages, privacy step) are released as **v0.3.0**. Epics 2 to 6 (multi-server read-along with shareable themes, comfort, admin, release and auto-update, GIF search) come later. See [Roadmap](Roadmap) and [Features](Features).
 
 ## Where to go next
 
@@ -38,6 +40,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | See what is built, next and later | [Roadmap](Roadmap) |
 | Try a test build | [Installation](Installation) |
 | Fix a problem (push-to-talk, overlay, dropping images, keyring, certificates) | [Troubleshooting](Troubleshooting) |
+| Read about privacy and code signing | [Privacy and code signing](Privacy-and-Code-Signing) |
 | Build it from source | [Building](Building) |
 | Contribute code | [Development](Development) |
 | Write a spec or build one with the project's Claude Code skills | [Spec and Dev Workflow](Spec-and-Dev-Workflow) |
