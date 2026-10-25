@@ -49,7 +49,7 @@ All of this works with unmodified servers; nothing is installed on the server.
 
 | Epic | Title | Scope |
 |---|---|---|
-| 2 | Multi-server read-along | Connect to several servers at once and read along on all of them |
+| 2 | Multi-server read-along + themes | Connect to several servers at once and read along on all of them; custom themes with colour settings and presets, shareable as a config string that shows a theme preview card in the chat with one-click import |
 | 3 | Comfort and polish | Global hotkeys beyond push-to-talk, full tray menu, import from the official Mumble client, whisper/shout, public server browser |
 | 4 | Admin features | ACL/permission editing, bans, channel management |
 | 5 | Release and distribution | Signed installers, auto-update, opt-in crash reports, store/package listings |
