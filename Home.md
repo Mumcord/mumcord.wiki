@@ -23,7 +23,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 - Push-to-talk with keyboard keys and mouse buttons, including on Wayland.
 - Identity (client certificate) kept in your system's secure storage.
 - English, Spanish and German interface; light and dark themes.
-- Window overlay and "Now gaming" status (in development; Linux and Windows).
+- Window overlay, in-game overlay (Linux Vulkan layer, Windows graphics hook) and "Now gaming" status (in development; Linux and Windows only – no overlay on macOS).
 - Built with accessibility in mind (WCAG 2.2 AA is the target).
 
 ## Status
