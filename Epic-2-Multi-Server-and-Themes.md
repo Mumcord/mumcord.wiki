@@ -1,20 +1,95 @@
 # Epic 2: Multi-server, themes and polish
 
-**Status: In development, planned.** Nothing on this page is available in a released version yet. The plan may change. Epic 2 is intended to ship as one release (0.4.0) when all of it is done.
+**Status: In development.** Most features are built on the `epic-2` branch; the final quality checks and the remaining platform work are still open. Nothing on this page is available in a released version yet. Epic 2 is intended to ship as one release (0.4.0) when all of it is done. The plan may change.
 
-## Planned features
-
-- **Several servers at once:** stay connected to up to five servers (configurable), talk on one and read, write and get notifications on all of them. Friends on another server can be joined with one click.
-- **Themes:** colour presets and an editor in Settings, an optional theme per server, and sharing a theme as a text string that appears as a preview card in chat with one-click import.
-- **New look:** refreshed styling in line with the website, plus styled dropdowns and a consistent settings layout.
-- **Big servers:** calmer talking indicators, a "Syncing big server" state, and switches to hide empty channels and show talking people first.
-- **Connection quality:** ping, packet loss and bandwidth for yourself and others, with an optional signal icon for weak connections.
-- **Overlay:** in-game overlay on Windows, correct colours on HDR screens, better support for borderless-fullscreen games and Flatpak Steam, and a fix for games crashing when Mumcord closes. The window overlay is removed.
-- **Direct connections between Mumcord users:** encrypted peer-to-peer connections (asked once before first use), used for full-size images.
-- **Beta:** YouTube watch party (watch a video in sync in a channel) and screen sharing between Mumcord users.
-- **Linux installation:** .deb, .rpm, AUR and AppImage packages for x86_64 and ARM64, a one-line installer, and an opt-in "new version available" hint.
-- **Epic 1 leftovers:** open manual checks, known bugs, rich-text comment editor and Linux tray tooltips.
+Legend: **Done** = built, checked by automated tests, final manual check still to come. **In progress** = being worked on. **Planned** = not started.
 
 Like everything in Mumcord, this stays client-only and works with unmodified Mumble servers.
+
+## Servers and connections
+
+| Feature | Status |
+|---|---|
+| **Several servers at once:** up to five (configurable from 1 to 15); talk on one, read, write and get notifications on all. Friends on another server can be joined with one click. | Done |
+| **Password retry:** when a server or account password is wrong, a dialog opens on that server where you can type a new one, optionally save it, and connect again. | Done |
+| **Connection quality:** ping, packet loss and bandwidth for yourself and others, with an optional signal icon for weak connections. The details are collapsed by default and open from a "Connection" row in the person menu and profile card. | Done |
+| **Per-person settings:** volume, local mute and note for a person sit in a collapsible "Settings for (name)" section of the profile card. | Done |
+| **Big servers:** calmer talking indicators, a "Syncing big server" state, switches to hide empty channels and show talking people first. | Done |
+| **Listeners inline:** people who only listen to a channel are shown in the normal member list with a small ear icon instead of a separate group. | Done |
+
+## Themes and look
+
+| Feature | Status |
+|---|---|
+| **Dark and light version for every theme.** The Dark / Light / System switch picks which version is shown. | Done |
+| **Theme picker:** every theme is a round gradient swatch. Presets come first, your own themes follow under "Your themes", and a "+" circle starts a new one. | Done |
+| **Saved themes:** own and imported themes can be saved, renamed and deleted. | Done |
+| **Theme editor:** opens as a dialog with a Light and a Dark colour column and a Preview button to try the theme across the whole app before saving. | Done |
+| **Shareable themes:** a theme can be shared as a text string that appears as a preview card in chat with one-click import (both versions are included). | Done |
+| **New look:** styling in line with the website, styled dropdowns and a consistent settings layout. | Done |
+| **Translations** of all new texts in the other 23 languages. | Planned |
+
+## Chat
+
+| Feature | Status |
+|---|---|
+| **Replies:** a Reply action on every message. The sent message starts with a short quote, so official Mumble clients show it readably too. | Done |
+| **Reply = mention:** a reply to your own message counts as a mention (sound, notification, badge). | Done |
+| **Quote shortcut:** a line starting with "> " becomes a quote block; there is also a Quote button in the formatting toolbar. Emoticons like `>_>` stay plain text. | Done |
+| **Avatar at the top** of tall messages, plus a **sticky banner** that keeps the sender's avatar and name visible while you scroll through a long message. | Done |
+| **Link menu:** right-click a link for "Copy link" and "Open link". | Done |
+| **Instant send feedback:** the input clears at once and the message shows greyed out until confirmed; on failure it offers Retry / Delete and keeps your text. | Done |
+| **Dismissible welcome message and channel description,** remembered per server and channel; they return when the text changes. | Done |
+| **Apps menu** next to the image button in the composer: "Share screen" and "Watch together". | Done |
+
+## Audio
+
+| Feature | Status |
+|---|---|
+| **Bitrate slider** in Settings, Audio: from 16 kbit/s up to the highest value the server and protocol allow (shown next to the slider). | Done |
+| **Auto-ducking:** video and screen-share sound is lowered while people talk, with a switch and a level slider in Settings, Audio. | Planned (the setting is specified; the feature is not built yet) |
+
+## Overlay
+
+| Feature | Status |
+|---|---|
+| **Windows in-game overlay** as a separate click-through window over the game (no injection, works with anti-cheat games; exclusive fullscreen hides it). The old window overlay is removed. | In progress |
+| **OpenGL games on Linux:** a ready-to-copy Steam launch option with a stable library path, for games that do not use Vulkan. | Done |
+| HDR colours, borderless-fullscreen games, Flatpak Steam, fix for games crashing when Mumcord closes. | Done (manual checks open) |
+
+## Watch party and screen sharing (Beta)
+
+| Feature | Status |
+|---|---|
+| **Watch party:** watch a YouTube video in sync in a channel. It starts paused at 0:00, has a shared playlist everyone can add to, and newcomers are told about a running party within about two seconds. | Done |
+| **Loopback player:** YouTube blocks the app's internal address, so Mumcord plays videos from a tiny page served only on your own computer (127.0.0.1, random port and token). Twitch is untested. | Done; one AppImage playback issue is in progress |
+| **Floating widgets:** a watched screen share or a watch party opens in its own widget inside the app window. Drag it, resize it, collapse it or close it; position and size are remembered. | Done |
+| **Activity banners:** a slim banner at the top of the channel chat shows a running share or party with a "Watch" / "Join" button. | Done |
+| **Activity sounds:** short sounds when a party or share starts, someone joins or leaves, or someone watches your share, each with its own switch. | Done |
+| **Sharing warning:** a red bar "You are sharing your screen" with an End button above your user panel, and a red "Live" ring on your avatar. | Done |
+| **Screen sharing** between Mumcord users (VP9 video, optional sound). Linux X11 and Wayland capture work and were tested with several viewers. Windows and macOS capture are not built yet. | In progress |
+| **Direct connections** between Mumcord users: encrypted peer-to-peer, asked once before first use, also used for full-size images. | Done |
+
+**Known limit of screen sharing:** it needs a direct connection between the two people. Mumcord uses IPv6, router port mapping (UPnP, NAT-PMP, PCP) and the local network, and deliberately has no relay server, because Mumcord stays client-only. People behind carrier-grade NAT (common on mobile and some home connections) may not get a direct connection; "Watch" is then disabled and the reason is shown.
+
+## Installation and packaging
+
+| Feature | Status |
+|---|---|
+| **Linux packages:** .deb, .rpm, AUR and AppImage for x86_64 and ARM64, a one-line installer and an opt-in "new version available" hint. | Done |
+| **GStreamer packaging:** watch party video needs the GStreamer media plugins on Linux. The .deb, .rpm and AUR packages declare them as dependencies; the AppImage bundles them (about 190 MB). Package names on openSUSE are not verified yet. | Done |
+| **Desktop integration:** app-menu entry and `mumble://` handler; the AppImage asks before adding itself to the menu. | Done |
+| **Licence check** for new components (libvpx, GStreamer, PipeWire) before release. | Planned |
+
+## Epic 1 leftovers
+
+Rich-text comment editor, Linux tray tooltips, "Now gaming" join target, cancelling a running full-size image transfer: done. Checking the game plugins with real games so the Beta features can leave Beta: planned.
+
+## Still to do before release
+
+- Windows and macOS screen capture, and screen-share documentation.
+- Auto-ducking.
+- Manual quality checks of every feature on all platforms.
+- Translations, release notes and the implementation report.
 
 See [Roadmap](Roadmap) for later epics and [Epic 1](Epic-1-Foundation) for what is already built.
