@@ -16,3 +16,4 @@
 - [Spec and Dev Workflow](Spec-and-Dev-Workflow)
 - [Testing](Testing)
 - [Architecture](Architecture)
+- [Plugin data protocol](Plugin-Data-Protocol)

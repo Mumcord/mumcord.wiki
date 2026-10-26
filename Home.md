@@ -48,5 +48,6 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | Write a spec or build one with the project's Claude Code skills | [Spec and Dev Workflow](Spec-and-Dev-Workflow) |
 | Run the tests | [Testing](Testing) |
 | Understand how it works inside | [Architecture](Architecture) |
+| Write a bot or integration that talks to Mumcord clients | [Plugin data protocol](Plugin-Data-Protocol) |
 
 Source code and issues: <https://github.com/ToBee94/mumcord>
