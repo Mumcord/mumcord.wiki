@@ -89,7 +89,7 @@ Mumcord writes rotating log files (7 kept) with a configurable level. Logs conta
 | Windows | `%LOCALAPPDATA%\app.mumcord.client\logs\` |
 | macOS | `~/Library/Logs/app.mumcord.client/` |
 
-The Windows and macOS paths are the Tauri defaults for `app_log_dir`; they were not checked on those systems. The app data folder (with `mumcord.sqlite3`) sits next to the logs on Linux and Windows.
+The Windows path is the Tauri default for `app_log_dir` and was not checked. The app data folder (with `mumcord.sqlite3`) sits next to the logs on Linux and Windows.
 
 For bug reports, use **Settings, Diagnostics, Save diagnostic file**. It contains app version, OS, audio devices, connection statistics and recent log lines, with no chat, passwords or certificates.
 

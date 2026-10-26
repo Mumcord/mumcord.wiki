@@ -57,8 +57,8 @@ The server does not look into `data`. It only forwards it.
 
 A standard Mumble server (murmur / mumble-server) enforces these limits and **silently drops** anything above them:
 
-- **Size:** at most **1000 bytes** of `data` per message (and a short `dataID`). Mumcord's encoders always stay at or below 1000 bytes; longer content is chunked or shortened.
-- **Rate:** per user, about **4 plugin messages per second with a burst of 15** (server defaults `pluginmessagelimit` and `pluginmessageburst`). Mumcord paces its own bulk traffic (image chunks, history sync) below that, at about 3 per second with a burst of 10, so that small messages like playback commands still get through.
+- **Size:** at most **1000 bytes** of `data` per message and at most **100 bytes** for the `dataID`. Mumcord's encoders always stay at or below 1000 bytes; longer content is chunked or shortened.
+- **Rate:** plugin data has its own bucket per user: **4 messages per second with a burst of 15** (murmur defaults `pluginmessagelimit` and `pluginmessageburst`). Excess messages are dropped silently, and the bucket drains only in whole tokens. Mumcord has a central pacer for all plugin data: a burst of 12, then at least 300 ms between messages, which stays below the limit and leaves room for small messages like playback commands.
 
 A bot that sends faster than the limit loses messages without any error. Pace your sends.
 
@@ -81,7 +81,7 @@ Every plugin data message is at most **1000 bytes** of `data` (`PLUGIN_DATA_MAX`
 | Area | Limit | Value | Source |
 |---|---|---|---|
 | Any plugin data | Bytes per message | 1000 | `protocol/src/client.rs` |
-| Sending pace | Bulk packets | about 3 per second, burst 10 | see Server limits above |
+| Sending pace | Bulk packets | central pacer: burst 12, then 300 ms apart | see Server limits above |
 | Now playing | Title, artist, album | 120 characters each | `now_playing/payload.rs` |
 | Now playing | Cover link | 300 bytes | `now_playing/payload.rs` |
 | Now gaming | Game name | 100 characters | `now_gaming/payload.rs` |
@@ -128,7 +128,7 @@ Ideas:
 
 Rules for bots:
 
-- Stay below the server rate limit (about 4 messages per second, burst 15) and the 1000-byte size limit.
+- Stay below the server rate limit (4 messages per second, burst 15, whole tokens only) and the 1000-byte size limit.
 - Send Mumcord-only messages only to people who announced the matching feature.
 - Validate everything you receive: sizes, versions, ids, links, addresses and session lists.
 - Keep the user's privacy: do not log or forward chat contents, addresses or listening and gaming data beyond what your users expect.

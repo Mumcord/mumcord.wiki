@@ -39,7 +39,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | See what Mumcord can do | [Features](Features) |
 | See what is built, next and later | [Roadmap](Roadmap) |
 | See what Epic 1 (stages 1a to 1d) delivered | [Epic 1: Foundation](Epic-1-Foundation) |
-| See what is planned for Epic 2 (in development) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
+| See what is in Epic 2 (released as 0.4.0) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
 | Try a test build | [Installation](Installation) |
 | Fix a problem (push-to-talk, overlay, dropping images, keyring, certificates) | [Troubleshooting](Troubleshooting) |
 | Read about privacy and code signing | [Privacy and code signing](Privacy-and-Code-Signing) |

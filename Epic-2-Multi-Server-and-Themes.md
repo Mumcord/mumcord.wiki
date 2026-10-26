@@ -1,10 +1,10 @@
 # Epic 2: Multi-server, themes and polish
 
-**Status: In development.** Most features are built on the `epic-2` branch; the final quality checks and the remaining platform work are still open. Nothing on this page is available in a released version yet. Epic 2 is intended to ship as one release (0.4.0) when all of it is done. The plan may change.
-
-Legend: **Done** = built, checked by automated tests, final manual check still to come. **In progress** = being worked on. **Planned** = not started.
+**Status: Released in [0.4.0](https://github.com/ToBee94/mumcord/releases/tag/v0.4.0).** Everything marked Done below is in that release; see the [changelog](https://github.com/ToBee94/mumcord/blob/main/CHANGELOG.md) for the full list. Watch party and screen sharing are still **Beta**. A small follow-up, 0.4.1, is upcoming (see the end of this page).
 
 Like everything in Mumcord, this stays client-only and works with unmodified Mumble servers.
+
+![Several servers in the server bar](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/server-bar-multi.png)
 
 ## Servers and connections
 
@@ -27,7 +27,7 @@ Like everything in Mumcord, this stays client-only and works with unmodified Mum
 | **Theme editor:** opens as a dialog with a Light and a Dark colour column and a Preview button to try the theme across the whole app before saving. | Done |
 | **Shareable themes:** a theme can be shared as a text string that appears as a preview card in chat with one-click import (both versions are included). | Done |
 | **New look:** styling in line with the website, styled dropdowns and a consistent settings layout. | Done |
-| **Translations** of all new texts in the other 23 languages. | Planned |
+| **Translations** of all new texts in the other 23 languages. | Done |
 
 ## Chat
 
@@ -47,27 +47,27 @@ Like everything in Mumcord, this stays client-only and works with unmodified Mum
 | Feature | Status |
 |---|---|
 | **Bitrate slider** in Settings, Audio: from 16 kbit/s up to the highest value the server and protocol allow (shown next to the slider). | Done |
-| **Auto-ducking:** video and screen-share sound is lowered while people talk, with a switch and a level slider in Settings, Audio. | Planned (the setting is specified; the feature is not built yet) |
+| **Auto-ducking:** video and screen-share sound is lowered while people talk, with a switch and a level slider in Settings, Audio. | Done |
 
 ## Overlay
 
 | Feature | Status |
 |---|---|
-| **Windows in-game overlay** as a separate click-through window over the game (no injection, works with anti-cheat games; exclusive fullscreen hides it). The old window overlay is removed. | In progress |
+| **Windows in-game overlay** as a separate click-through window over the game (no injection, works with anti-cheat games; exclusive fullscreen hides it). The old window overlay is removed. | Done |
 | **OpenGL games on Linux:** a ready-to-copy Steam launch option with a stable library path, for games that do not use Vulkan. | Done |
-| HDR colours, borderless-fullscreen games, Flatpak Steam, fix for games crashing when Mumcord closes. | Done (manual checks open) |
+| HDR colours, borderless-fullscreen games, Flatpak Steam, fix for games crashing when Mumcord closes. | Done |
 
 ## Watch party and screen sharing (Beta)
 
 | Feature | Status |
 |---|---|
 | **Watch party:** watch a YouTube video in sync in a channel. It starts paused at 0:00, has a shared playlist everyone can add to, and newcomers are told about a running party within about two seconds. | Done |
-| **Loopback player:** YouTube blocks the app's internal address, so Mumcord plays videos from a tiny page served only on your own computer (127.0.0.1, random port and token). Twitch is untested. | Done; one AppImage playback issue is in progress |
+| **Loopback player:** YouTube blocks the app's internal address, so Mumcord plays videos from a tiny page served only on your own computer (127.0.0.1, random port and token). Twitch is untested. | Done |
 | **Floating widgets:** a watched screen share or a watch party opens in its own widget inside the app window. Drag it, resize it, collapse it or close it; position and size are remembered. | Done |
 | **Activity banners:** a slim banner at the top of the channel chat shows a running share or party with a "Watch" / "Join" button. | Done |
 | **Activity sounds:** short sounds when a party or share starts, someone joins or leaves, or someone watches your share, each with its own switch. | Done |
 | **Sharing warning:** a red bar "You are sharing your screen" with an End button above your user panel, and a red "Live" ring on your avatar. | Done |
-| **Screen sharing** between Mumcord users (VP9 video, optional sound). Linux X11 and Wayland capture work and were tested with several viewers. Windows and macOS capture are not built yet. | In progress |
+| **Screen sharing** between Mumcord users (VP9 video, optional sound). Linux X11 and Wayland capture work and were tested with several viewers. Windows and macOS capture are included, with sound of the shared window or app (Windows 10 version 2004 or newer, macOS 13 or newer). | Done |
 | **Direct connections** between Mumcord users: encrypted peer-to-peer, asked once before first use, also used for full-size images. | Done |
 
 **Known limit of screen sharing:** it needs a direct connection between the two people. Mumcord uses IPv6, router port mapping (UPnP, NAT-PMP, PCP) and the local network, and deliberately has no relay server, because Mumcord stays client-only. People behind carrier-grade NAT (common on mobile and some home connections) may not get a direct connection; "Watch" is then disabled and the reason is shown.
@@ -79,17 +79,20 @@ Like everything in Mumcord, this stays client-only and works with unmodified Mum
 | **Linux packages:** .deb, .rpm, AUR and AppImage for x86_64 and ARM64, a one-line installer and an opt-in "new version available" hint. | Done |
 | **GStreamer packaging:** watch party video needs the GStreamer media plugins on Linux. The .deb, .rpm and AUR packages declare them as dependencies; the AppImage bundles them (about 190 MB). Package names on openSUSE are not verified yet. | Done |
 | **Desktop integration:** app-menu entry and `mumble://` handler; the AppImage asks before adding itself to the menu. | Done |
-| **Licence check** for new components (libvpx, GStreamer, PipeWire) before release. | Planned |
 
 ## Epic 1 leftovers
 
-Rich-text comment editor, Linux tray tooltips, "Now gaming" join target, cancelling a running full-size image transfer: done. Checking the game plugins with real games so the Beta features can leave Beta: planned.
+Rich-text comment editor, Linux tray tooltips, "Now gaming" join target, cancelling a running full-size image transfer: done in 0.4.0. Checking the game plugins with real games so the Beta features can leave Beta: planned.
 
-## Still to do before release
+## 0.4.1 (upcoming)
 
-- Windows and macOS screen capture, and screen-share documentation.
-- Auto-ducking.
-- Manual quality checks of every feature on all platforms.
-- Translations, release notes and the implementation report.
+A fix release, mainly for macOS:
 
-See [Roadmap](Roadmap) for later epics and [Epic 1](Epic-1-Foundation) for what is already built.
+- **Local Network permission:** macOS asks for it, and Mumcord explains it, so direct connections and local servers work.
+- **Clearer failure reasons** when a connection cannot be made.
+- **Keychain and microphone prompts** happen at sensible moments instead of repeatedly; each keychain item is read once per session and the microphone is opened only when used.
+- **Audio device list** shows up even while no audio is running.
+- **Signed and notarized macOS builds**, so Gatekeeper no longer warns.
+- **Multi-server prompt fix:** a server's certificate-trust question is kept when another server fails to connect.
+
+The plan may change. See [Roadmap](Roadmap) for later epics and [Epic 1](Epic-1-Foundation) for the base.

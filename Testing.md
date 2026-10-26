@@ -22,6 +22,15 @@ UI end-to-end tests drive the real app (real engine inside Tauri) through WebDri
     npm run e2e -- --spec e2e/specs/smoke/app.e2e.ts         # one spec (args go to `wdio run`)
     MUMCORD_E2E_SHARD=2 npm run e2e                          # one of the four CI shards (e2e/shards.json)
 
+- **Parallel local runs:** build once, then start one run per shard, each with its own run id (`MUMCORD_E2E_RUN`, 1 to 9, needs `MUMCORD_E2E_STEP=test`):
+
+      MUMCORD_E2E_STEP=build npm run e2e
+      for n in 1 2 3; do
+        MUMCORD_E2E_STEP=test MUMCORD_E2E_RUN=$n MUMCORD_E2E_SHARD=$n npm run e2e > e2e-run-$n.log 2>&1 &
+      done
+      wait
+
+  Run n gets its own display, WebDriver ports, home directory, compose project and test server ports (`MUMCORD_PORT_BASE`, default `40000+1000n`; keep it in the 4xxxx range). `run.sh` takes care of locking, so builds wait for running tests. 2 to 3 parallel runs work on a 16-core machine; more cause timing flakes.
 - Requires only Docker (your user in the `docker` group) and `npm ci` on the host. Everything else runs in the `mumcord-e2e` image (WebKitWebDriver, `tauri-driver`, Xvfb, gnome-keyring).
 - Cold run takes about 5 minutes (image build and first debug build), a warm run about 15 seconds without code changes. Build caches live in `~/.cache/mumcord-build/e2e/` (override with `MUMCORD_E2E_CACHE`).
 - Extra `docker run` flags go into `MUMCORD_E2E_DOCKER_ARGS`, for example `MUMCORD_E2E_DOCKER_ARGS="--cpus=2" npm run e2e` to mimic a 2-core CI runner. `MUMCORD_E2E_IMAGE` changes the image name.
@@ -30,7 +39,7 @@ UI end-to-end tests drive the real app (real engine inside Tauri) through WebDri
 - Failures save a screenshot and page source to `e2e/artifacts/` (git-ignored); axe reports go there too.
 - Specs live in `e2e/specs/<area>/<name>.e2e.ts` (mocha + WebdriverIO) and use helpers from `e2e/helpers/index.ts` for starting servers, running the bot, using netsim and restarting the app. See `e2e/README.md`.
 
-In CI the suite runs on pull requests to `main`: one job builds the test image and app once, four shard jobs run the spec files listed in `e2e/shards.json` in parallel (each with its own test servers), and the "Linux E2E" job sums them up. A full run takes about 13–15 minutes. A new spec file must be added to `e2e/shards.json`, otherwise the run fails.
+In CI the suite runs on pull requests to `main`: one job builds the test image and app once, four shard jobs run the spec files listed in `e2e/shards.json` in parallel (each with its own test servers), and the "Linux E2E" job sums them up. CI is now faster (cached apt packages and parallel shards); check the Actions page for current times. A new spec file must be added to `e2e/shards.json`, otherwise the run fails.
 
 ## Packaging smoke test
 

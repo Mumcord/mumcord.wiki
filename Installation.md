@@ -1,14 +1,14 @@
 # Installation
 
-Mumcord is in early development. Builds are **unsigned** until code signing is set up. See [Privacy and code signing](Privacy-and-Code-Signing).
+Mumcord is in early development. Windows and macOS builds may be unsigned (macOS signing is arriving with 0.4.1); the release notes say which. See [Privacy and code signing](Privacy-and-Code-Signing).
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. **v0.3.1 is the current release**, a hotfix for v0.3.0 (stages 1c and 1d: in-game and people): Music quality packets fit Mumble's limit and chat links open again on Linux. It is licensed under AGPL-3.0; earlier versions (v0.1.0, the first unsigned alpha, and v0.1.1) were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. **[v0.4.0](https://github.com/ToBee94/mumcord/releases/tag/v0.4.0) is the current release** (multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|
-| Linux | `*.AppImage` |
+| Linux | `*.deb`, `*.rpm`, `*.AppImage` (x86_64 and ARM64), AUR `mumcord-bin` |
 | Windows | `*.exe` (installer) |
 | macOS | `*.dmg`, universal (Apple Silicon and Intel) |
 
@@ -20,6 +20,8 @@ The "Test builds" workflow no longer runs on branch pushes. If there is no publi
 
 ## Unsigned app warnings
 
+These apply to builds that are not signed (check the release notes for each platform).
+
 - **Windows:** SmartScreen warns about an unknown publisher. Choose "More info", then "Run anyway".
 - **macOS:** Gatekeeper blocks the app on first launch. Open it via right-click, "Open" in Finder, or allow it under System Settings, Privacy & Security.
 - **Linux:** no warning. Make the AppImage executable first.
@@ -27,6 +29,14 @@ The "Test builds" workflow no longer runs on branch pushes. If there is no publi
 Signed installers and auto-update are planned (Epic 5).
 
 ## Linux
+
+### One-line installer
+
+    curl -fsSL https://github.com/ToBee94/mumcord/releases/latest/download/install.sh | sh
+
+It installs the package for your distribution (`.deb`, `.rpm`, or the AUR package `mumcord-bin` on Arch when `paru` or `yay` is installed and the AUR has it). Anywhere else, or if the AUR package is not available, it falls back to the AppImage. Whenever the AppImage is installed, it prints a hint on how to add H.264 video support (see below). To remove Mumcord, add `-s -- --uninstall` after `sh`.
+
+### AppImage
 
     chmod +x Mumcord_*.AppImage
     ./Mumcord_*.AppImage
@@ -40,6 +50,17 @@ Requirements:
 - ALSA/PulseAudio/PipeWire audio.
 - For global push-to-talk on Wayland, see [Troubleshooting](Troubleshooting).
 
+### GStreamer and H.264 (watch party)
+
+Watch party video uses the GStreamer plugins on your system. The `.deb`, `.rpm` and AUR packages depend on them. The AppImage bundles the plugins it needs (about 190 MB) and plays YouTube via VP9, but does not bundle H.264 (gst-libav). Videos that YouTube only serves as H.264 may not play until you install gst-libav; the AppImage also loads system plugins, and the player shows a hint when a codec is missing:
+
+- Debian, Ubuntu: `sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav`
+- Fedora: `sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-libav` (`gstreamer1-libav` may need RPM Fusion)
+- Arch, CachyOS, Manjaro: `sudo pacman -S gst-plugins-good gst-plugins-bad gst-libav`
+- openSUSE: `sudo zypper install gstreamer-plugins-good gstreamer-plugins-bad gstreamer-plugins-libav`
+
+Logs are in `~/.local/share/app.mumcord.client/logs/` (see [Troubleshooting](Troubleshooting#logs)).
+
 ## Windows
 
 Run the `*-setup.exe`. It needs the WebView2 runtime (preinstalled on Windows 11).
@@ -47,6 +68,11 @@ Run the `*-setup.exe`. It needs the WebView2 runtime (preinstalled on Windows 11
 ## macOS
 
 Open the universal `.dmg` (one file for Apple Silicon and Intel) and drag Mumcord into Applications. Push-to-talk with a mouse button asks for the Accessibility permission.
+
+- **Local Network:** macOS asks whether Mumcord may find devices on your local network. Allow it, otherwise local servers and direct connections (screen sharing, full-size images) cannot work. You can change it later under System Settings, Privacy & Security, Local Network.
+- **Screen sharing** needs the "Screen & System Audio Recording" permission; the microphone asks for its own permission.
+- **Logs:** `~/Library/Logs/app.mumcord.client/`.
+- **Signing:** macOS builds from 0.4.1 on are signed and notarized, so Gatekeeper no longer warns (see [Privacy and code signing](Privacy-and-Code-Signing)).
 
 ## Which server can I use?
 
