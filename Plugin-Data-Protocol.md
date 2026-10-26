@@ -19,6 +19,8 @@ The source of truth is the code. Each section names the file that defines the fo
 - [`mumcord.watch`: watch party](#mumcordwatch-watch-party)
 - [`mumcord.screen`: screen share signalling](#mumcordscreen-screen-share-signalling)
 - [Direct connection streams](#direct-connection-streams)
+- [Flow diagrams](#flow-diagrams)
+- [Size limits](#size-limits)
 - [What is not plugin data](#what-is-not-plugin-data)
 - [What a bot can do](#what-a-bot-can-do)
 - [What official Mumble clients see](#what-official-mumble-clients-see)
@@ -400,6 +402,201 @@ Screen share frame header (20 bytes, big-endian), followed by the payload:
 | 4 | Payload size in bytes (not 0; video at most 4 MiB, audio at most 4 KiB) |
 
 Video is at most 7680 × 4320. See `crates/engine/src/screen_share/wire.rs`.
+
+## Flow diagrams
+
+In every diagram, messages marked `plugin data` are relayed by the Mumble server (which does not read them). Messages marked `direct` go straight between the two clients over QUIC and never touch the server.
+
+### 1. Hello and capability discovery
+
+```mermaid
+sequenceDiagram
+    participant A as Client A (joins)
+    participant S as Mumble server
+    participant B as Client B (already there)
+    A->>S: connect, sync finished
+    S-->>B: UserState (A joined)
+    A->>S: plugin data mumcord.hello (to everyone)
+    S-->>B: relayed hello
+    B->>S: plugin data mumcord.hello (one answer, direct to A)
+    S-->>A: relayed hello
+    Note over A,B: Both now know the other runs Mumcord and which features it has
+```
+
+### 2. Now playing / now gaming
+
+```mermaid
+sequenceDiagram
+    participant A as Client A
+    participant S as Mumble server
+    participant B as Client B (any Mumcord client)
+    A->>A: track or game changes
+    A->>S: plugin data mumcord.nowplaying / mumcord.nowgaming
+    S-->>B: relayed to everyone who announced the feature
+    loop every 30 s (music) / 60 s (game)
+        A->>S: same payload again
+        S-->>B: relayed
+    end
+    Note over B,S: A newcomer gets the current payload once, right after their hello
+```
+
+### 3. History sync
+
+```mermaid
+sequenceDiagram
+    participant R as Requester
+    participant S as Mumble server
+    participant H as Holders (up to 3 used)
+    R->>S: areq (channel, from, to) to everyone
+    S-->>H: relayed
+    H->>S: avail (count, oldest, newest)
+    S-->>R: relayed, collected for 1.5 s
+    R->>S: hreq to the largest holders
+    S-->>H: relayed
+    H->>S: hashes chunks (8-byte hashes, last=true on final)
+    S-->>R: relayed
+    R->>S: get (bitmap of missing hashes)
+    S-->>H: relayed
+    H->>S: part chunks (JSON array slices)
+    S-->>R: relayed, joined into one message stream
+    Note over R,H: deny if the holder refuses. At most 500 messages, 7 days, 256 KiB per answer
+```
+
+### 4. Direct connection setup
+
+```mermaid
+sequenceDiagram
+    participant A as Client A
+    participant S as Mumble server
+    participant B as Client B
+    A->>S: plugin data mumcord.p2p offer (session id, address candidates)
+    S-->>B: relayed
+    Note over B: User must allow direct connections, otherwise decline
+    B->>S: plugin data mumcord.p2p answer (candidates)
+    S-->>A: relayed
+    A-->>B: QUIC connect (direct), mutual TLS
+    Note over A,B: Each side accepts the other only if the certificate hash equals UserState.hash from the server
+    alt direct path works
+        A-->>B: feature streams (direct, server not involved)
+    else decline, no answer within 15 s or no path
+        Note over A,B: Feature falls back to plugin data, or is not available
+    end
+```
+
+### 5. Full-size image transfer
+
+```mermaid
+sequenceDiagram
+    participant R as Requester
+    participant S as Mumble server
+    participant O as Original sender
+    R->>R: open thumbnail with data-mumcord-full
+    opt direct connection allowed and possible
+        R-->>O: stream kind 1 with SHA-256 (direct)
+        O-->>R: 0 + size + image bytes (direct)
+    end
+    Note over R,O: If there is no direct path (or it fails), fall back to plugin data
+    R->>S: plugin data mumcord.image Get (SHA-256)
+    S-->>O: relayed
+    O->>S: Queued (optional, if busy)
+    O->>S: Start (size)
+    S-->>R: relayed
+    loop 960 bytes per chunk, paced
+        O->>S: Chunk (index, bytes)
+        S-->>R: relayed
+    end
+    R->>R: check size, SHA-256, real image format, full decode
+    Note over O,R: Unavailable if the image is gone or the sender is busy
+```
+
+### 6. Watch party
+
+```mermaid
+sequenceDiagram
+    participant A as Client A (starter)
+    participant S as Mumble server
+    participant B as Client B (same channel)
+    participant C as Client C (enters later)
+    A->>S: start (video), paused
+    S-->>B: relayed, B sees an invitation
+    B->>S: join (after clicking Join)
+    S-->>A: relayed
+    A->>S: cmd play / pause / seek
+    S-->>B: relayed, B plays the same position
+    B->>S: pl add (playlist entry)
+    S-->>A: relayed (edits bundled, at most 1 per second)
+    A->>S: next (from, id, video)
+    S-->>B: relayed
+    C->>S: enters the channel
+    Note over A,C: Exactly one participant answers (host, else lowest session)
+    A->>S: state (video, playing, position, members, playlist cursor)
+    S-->>C: relayed, C can click Join
+```
+
+### 7. Screen share
+
+```mermaid
+sequenceDiagram
+    participant A as Sharer
+    participant S as Mumble server
+    participant V as Viewer
+    A->>S: mumcord.screen share (live)
+    S-->>V: relayed to Mumcord users in the channel
+    V->>S: watch
+    S-->>A: relayed
+    alt fewer than 8 viewers
+        A->>S: accept
+        S-->>V: relayed
+        V-->>A: open QUIC stream kind 2 (direct)
+        loop while sharing
+            A-->>V: frames, video VP9 and Opus audio (direct)
+        end
+        V-->>A: keyframe request, byte 1 (direct)
+        A->>S: viewers (list of sessions)
+        S-->>V: relayed
+    else already 8 viewers
+        A->>S: full
+        S-->>V: relayed
+    end
+    V->>S: unwatch
+    S-->>A: relayed
+    A->>S: share (live: false) when stopping
+    S-->>V: relayed
+```
+
+## Size limits
+
+Every plugin data message is at most **1000 bytes** of `data` (`PLUGIN_DATA_MAX`, `crates/protocol/src/client.rs`). Bulk features cut their content into packets of about 900 body bytes (`BODY_BUDGET` = 1000 - 100 for the header) or less. The server drops anything larger.
+
+| Area | Limit | Value | Source |
+|---|---|---|---|
+| Any plugin data | Bytes per message | 1000 | `protocol/src/client.rs` |
+| Sending pace | Bulk packets | about 3 per second, burst 10 | see Server limits above |
+| Now playing | Title, artist, album | 120 characters each | `now_playing/payload.rs` |
+| Now playing | Cover link | 300 bytes | `now_playing/payload.rs` |
+| Now gaming | Game name | 100 characters | `now_gaming/payload.rs` |
+| Hello | Features | 16 names, 32 characters each | `mumcord.rs` |
+| History sync | Messages per request | 500 (`MAX_MESSAGES`) | `history_sync/wire.rs` |
+| History sync | Body per stored message | 8 KiB (`MAX_BODY`); larger ones such as inline images are not synced | `history_sync/core.rs` |
+| History sync | Message stream per answer | 256 KiB (`MAX_STREAM`) | `history_sync/core.rs` |
+| History sync | Hash length | 8 bytes (`HASH_LEN`) | `history_sync/wire.rs` |
+| History sync | Hashes per chunk | 112 (900 / 8) | `history_sync/wire.rs` |
+| History sync | Holders asked | 3 (`MAX_HOLDERS`) | `history_sync/core.rs` |
+| History sync | Answers prepared at once | 3 (`MAX_SERVES`) | `history_sync/core.rs` |
+| History sync | Age | 7 days | `history_sync/core.rs` |
+| Full image | Image bytes per chunk | 960 | `full_image/wire.rs` |
+| Full image | Image size | 512 KiB, 3840 pixels per side | `full_image/check.rs` |
+| Full image | Requests waiting at the sender | 4 | `full_image/transfer.rs` |
+| Full image | Requests per person per minute | 6 | `full_image/transfer.rs` |
+| Full image | Downloads at once | 3 | `full_image/transfer.rs` |
+| Direct connection | Candidates per offer | 8 | `p2p/src/signal.rs` |
+| Watch party | Playlist entries | 50 | `watch_party/playlist.rs` |
+| Watch party | Tracked participants | 32 | `watch_party.rs` |
+| Watch party | Playlist edit bundle | split to fit 1000 bytes, sent at most once per second | `watch_party/playlist.rs` |
+| Screen share | Viewers per sharer | 8 (the ninth gets `full`) | `screen_share/signal.rs` |
+| Screen share | Video frame payload | 4 MiB | `screen_share/wire.rs` |
+| Screen share | Audio packet payload | 4 KiB | `screen_share/wire.rs` |
+| Screen share | Picture size | 7680 x 4320 | `screen_share/wire.rs` |
 
 ## What is not plugin data
 
