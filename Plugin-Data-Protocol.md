@@ -60,15 +60,15 @@ A bot that sends faster than the limit loses messages without any error. Pace yo
 | `dataID` | Encoding | Version sent | Versions accepted | Sent to | Feature gate | Defined in |
 |---|---|---|---|---|---|---|
 | `mumcord.hello` | JSON | 1 | 1 and higher | everyone on the server, later joiners | none | `crates/engine/src/mumcord.rs` |
-| `mumcord.nowplaying` | JSON | 1 | exactly 1 | everyone on the server | none | `crates/engine/src/now_playing/payload.rs` |
-| `mumcord.nowgaming` | JSON | 1 | exactly 1 | everyone on the server | none | `crates/engine/src/now_gaming/payload.rs` |
+| `mumcord.nowplaying` | JSON | 1 | 1 and higher | everyone on the server | none | `crates/engine/src/now_playing/payload.rs` |
+| `mumcord.nowgaming` | JSON | 1 | 1 and higher | everyone on the server | none | `crates/engine/src/now_gaming/payload.rs` |
 | `mumcord.image` | binary | – | kinds 1 to 5 | one person (the image's sender) | `full-image` | `crates/engine/src/full_image/wire.rs` |
-| `mumcord.history` | JSON header + binary body | 1 | exactly 1 | everyone on the server, then single holders | none | `crates/engine/src/history_sync/wire.rs` |
-| `mumcord.p2p` | JSON | 1 | exactly 1 | one person | `p2p` | `crates/p2p/src/signal.rs` |
+| `mumcord.history` | JSON header + binary body | 1 | 1 and higher | everyone on the server, then single holders | none | `crates/engine/src/history_sync/wire.rs` |
+| `mumcord.p2p` | JSON | 1 | 1 and higher | one person | `p2p` | `crates/p2p/src/signal.rs` |
 | `mumcord.watch` | JSON | 2 | 1 and higher | Mumcord users in the own channel | `watch-party` | `crates/engine/src/watch_party.rs` |
 | `mumcord.screen` | JSON | 1 | 1 and higher | Mumcord users in the own channel | `screen-share` | `crates/engine/src/screen_share/signal.rs` |
 
-"Exactly 1" means that a message with any other `v` is dropped. A future version 2 of these ids will need clients to send both versions, or a new feature name, during a transition.
+Every id accepts version 1 and higher; only `v` below 1 or a message missing required fields is dropped. Unknown fields are ignored. The rule for changes: a minor addition (a new optional field) keeps `v` at 1, so older clients keep working; a breaking change with different meaning gets a new `dataID` (or a new feature name), and clients send both during the transition.
 
 ## `mumcord.hello`: recognising Mumcord clients
 
@@ -122,7 +122,7 @@ History sync has no feature name: its requests go to everyone, and only Mumcord 
 
 | Field | Type | Meaning |
 |---|---|---|
-| `v` | integer | Must be `1`. |
+| `v` | integer | Sent as `1`; `1` and higher are accepted, `0` is dropped. |
 | `title` | string | Track title, at most 120 characters. Missing title means "nothing playing". |
 | `artist` | string | At most 120 characters. |
 | `album` | string | At most 120 characters. |
@@ -158,7 +158,7 @@ Stopped sharing or nothing playing:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `v` | integer | Must be `1`. |
+| `v` | integer | Sent as `1`; `1` and higher are accepted, `0` is dropped. |
 | `game` | string | Game name, at most 100 characters. Missing means "not playing". |
 | `steam_app_id` | integer | Steam app id, if known. Used to fetch the game icon from the Steam CDN. |
 | `started_at` | integer | Sender's clock, Unix milliseconds, when the game was first detected. |
@@ -227,7 +227,7 @@ Chunk:  04 0000002a 00000000 <960 bytes>       (first chunk)
 {"v":1,"t":"part","r":7,"i":0,"last":false}\n<body bytes>
 ```
 
-Header fields: `v` (must be `1`), `t` (packet type), `r` (request id chosen by the requester, u32), plus the fields below. Times are Unix milliseconds. `c` is the Mumble channel id.
+Header fields: `v` (sent as `1`; `1` and higher are accepted), `t` (packet type), `r` (request id chosen by the requester, u32), plus the fields below. Times are Unix milliseconds. `c` is the Mumble channel id.
 
 | `t` | Direction | Fields | Body | Meaning |
 |---|---|---|---|---|
@@ -277,7 +277,7 @@ Each message in the joined `part` stream:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `v` | integer | Must be `1`. |
+| `v` | integer | Sent as `1`; `1` and higher are accepted, `0` is dropped. |
 | `t` | string | `offer`, `answer` or `decline`. |
 | `s` | string | Connection attempt id, exactly 16 lowercase hex digits. The answer repeats the offer's id. |
 | `c` | array of strings | Address candidates `ip:port` (IPv6 in brackets), at most 8. Port 0, unspecified, multicast, broadcast, IPv6 link-local and IPv4-mapped IPv6 addresses are rejected. Omitted when empty. |
