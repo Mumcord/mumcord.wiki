@@ -10,7 +10,7 @@ Status of what is built, what is next and what comes later. The roadmap is a pro
 
 ## Built: Epic 1, stage 1a (everyday client)
 
-Released as v0.1.0 (alpha). The complete everyday client: connection and certificate trust, channels and chat, follow channels, voice with push-to-talk and noise suppression, avatars, tray, message notifications, themes and three languages. v0.1.1 adds the music quality switch. Both are on the [Releases page](https://github.com/ToBee94/mumcord/releases). See [Features](Features) for the full list.
+Released as v0.1.0 (alpha). The complete everyday client: connection and certificate trust, channels and chat, follow channels, voice with push-to-talk and noise suppression, avatars, tray, message notifications, themes and three languages. v0.1.1 adds the music quality switch. Both are on the [Releases page](https://github.com/Mumcord/mumcord/releases). See [Features](Features) for the full list.
 
 ## Built: Epic 1, stage 1b (chat features)
 

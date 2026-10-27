@@ -1,6 +1,6 @@
 # Features
 
-![Mumcord main window, dark theme](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/main-dark.png)
+![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
 What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0) and what is planned. Features marked Beta depend on the game and may change.
 
@@ -68,9 +68,9 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **Beta:** positional audio, game plugins and full-size images are marked "Beta" because results depend on the game.
 - **Coming later:** Windows in-game overlay (Epic 2). There is no overlay of any kind on macOS.
 
-![Avatar stack in a crowded channel](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/channel-avatar-stack.png)
-![Follow eye with unread badge](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/follow-unread-badge.png)
-![Compact chat](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/chat-compact.png)
+![Avatar stack in a crowded channel](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/channel-avatar-stack.png)
+![Follow eye with unread badge](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/follow-unread-badge.png)
+![Compact chat](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/chat-compact.png)
 
 ### Big servers
 
@@ -125,7 +125,7 @@ Tested with 1000 people in 305 channels:
 - **Start at login:** the first-start wizard asks, and Settings has the same switch (off by default) plus **Start minimized** (on by default), which goes straight to the tray.
 - **Planned (Epic 3):** full tray menu, global hotkeys beyond push-to-talk.
 
-![Notification toast](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/notification-toast.png)
+![Notification toast](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/notification-toast.png)
 
 ## Look, languages and accessibility
 

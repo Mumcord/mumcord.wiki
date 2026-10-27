@@ -2,11 +2,11 @@
 
 Mumcord is a modern desktop voice chat client for gaming groups and online communities. It is built with Rust, Tauri 2 and React/TypeScript.
 
-Website: **[mumcord.app](https://mumcord.app)** (source: [mumcord-www](https://github.com/ToBee94/mumcord-www))
+Website: **[mumcord.app](https://mumcord.app)** (source: [mumcord-www](https://github.com/Mumcord/mumcord-www))
 
 Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not affiliated with or endorsed by the Mumble project**.
 
-![Mumcord main window](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/main-dark.png)
+![Mumcord main window](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
 ## What it is
 
@@ -50,4 +50,4 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | Understand how it works inside | [Architecture](Architecture) |
 | Write a bot or integration that talks to Mumcord clients | [Plugin data protocol](Plugin-Data-Protocol) |
 
-Source code and issues: <https://github.com/ToBee94/mumcord>
+Source code and issues: <https://github.com/Mumcord/mumcord>

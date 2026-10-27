@@ -99,4 +99,4 @@ Windows builds are unsigned (macOS builds are signed and notarized since 0.4.1).
 
 ## Reporting a problem
 
-Open an issue at <https://github.com/ToBee94/mumcord/issues> with your OS, desktop (and Wayland/X11 on Linux), server version, and the diagnostic file. Never post passwords or your identity file.
+Open an issue at <https://github.com/Mumcord/mumcord/issues> with your OS, desktop (and Wayland/X11 on Linux), server version, and the diagnostic file. Never post passwords or your identity file.

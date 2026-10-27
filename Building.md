@@ -27,7 +27,7 @@ Xcode command line tools: `xcode-select --install`.
 
 ## Get the code and run
 
-    git clone https://github.com/ToBee94/mumcord.git mumcord && cd mumcord
+    git clone https://github.com/Mumcord/mumcord.git mumcord && cd mumcord
     npm ci
     npm run tauri dev
 

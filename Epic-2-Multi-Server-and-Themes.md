@@ -1,10 +1,10 @@
 # Epic 2: Multi-server, themes and polish
 
-**Status: Released in [0.4.0](https://github.com/ToBee94/mumcord/releases/tag/v0.4.0).** Everything marked Done below is in that release; see the [changelog](https://github.com/ToBee94/mumcord/blob/main/CHANGELOG.md) for the full list. Watch party and screen sharing are still **Beta**. A fix release, 0.4.1, followed (see the end of this page).
+**Status: Released in [0.4.0](https://github.com/Mumcord/mumcord/releases/tag/v0.4.0).** Everything marked Done below is in that release; see the [changelog](https://github.com/Mumcord/mumcord/blob/main/CHANGELOG.md) for the full list. Watch party and screen sharing are still **Beta**. A fix release, 0.4.1, followed (see the end of this page).
 
 Like everything in Mumcord, this stays client-only and works with unmodified Mumble servers.
 
-![Several servers in the server bar](https://raw.githubusercontent.com/ToBee94/mumcord/main/docs/images/screenshots/server-bar-multi.png)
+![Several servers in the server bar](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/server-bar-multi.png)
 
 ## Servers and connections
 
@@ -86,7 +86,7 @@ Rich-text comment editor, Linux tray tooltips, "Now gaming" join target, cancell
 
 ## 0.4.1 (released)
 
-A fix release, mainly for macOS ([release](https://github.com/ToBee94/mumcord/releases/tag/v0.4.1)):
+A fix release, mainly for macOS ([release](https://github.com/Mumcord/mumcord/releases/tag/v0.4.1)):
 
 - **Local Network permission:** macOS asks for it, so direct connections and local servers work.
 - **Clearer failure reasons** when a connection cannot be made, in the app and in the log.

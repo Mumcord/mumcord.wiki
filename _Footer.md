@@ -1,1 +1,1 @@
-Mumcord is licensed under the [AGPL-3.0](https://github.com/ToBee94/mumcord/blob/main/LICENSE) (versions up to 0.1.1: MIT) · [Source code](https://github.com/ToBee94/mumcord) · [Website](https://mumcord.app) · [Website source](https://github.com/ToBee94/mumcord-www)
+Mumcord is licensed under the [AGPL-3.0](https://github.com/Mumcord/mumcord/blob/main/LICENSE) (versions up to 0.1.1: MIT) · [Source code](https://github.com/Mumcord/mumcord) · [Website](https://mumcord.app) · [Website source](https://github.com/Mumcord/mumcord-www)
