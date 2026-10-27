@@ -18,6 +18,7 @@ flowchart TB
     end
     PROTO[crates/protocol]
     AUDIO[crates/audio]
+    CODEC[crates/codec]
     STORE[crates/store]
     SRV[(Mumble server)]
     KR[(OS keyring)]
@@ -28,6 +29,7 @@ flowchart TB
     OS --> CMD
     SES --> PROTO
     VOX --> AUDIO
+    AUDIO --> CODEC
     SES --> STORE
     PROTO <-->|"TLS control + UDP voice"| SRV
     STORE --> DB
@@ -40,11 +42,17 @@ flowchart TB
 - **App shell** (`src-tauri/`): Tauri commands (`src-tauri/src/commands/*.rs`) and events that convert between UI types and engine types. Also owns platform integration: tray, `mumble://` deep links, single instance, push-to-talk backends (global shortcut plugin, XDG desktop portal on Wayland via `ashpd`, evdev for mouse buttons on Wayland, X11 XInput2, macOS event tap), window handling.
 - **Engine** (`crates/engine`): app state, the server session (connect, reconnect, certificate trust), voice, text chat, following channels, people, profile and avatars, notification sounds, diagnostics. The shell talks only to `Engine`.
 - **Protocol** (`crates/protocol`): TLS control channel (`rustls`), protobuf messages (`prost`, from Mumble's BSD-licensed `Mumble.proto` in `proto/`), permission handling, and the voice transport.
-- **Audio** (`crates/audio`): device I/O, DSP, Opus, jitter buffer, mixer, bitrate controller.
+- **Audio** (`crates/audio`): capture and playback devices (cpal); re-exports the codec crate.
+- **Codec** (`crates/codec`): everything that works without audio devices: Opus, bitrate controller, DSP processing chain, jitter buffer, mixer. It has no cpal or ALSA dependency, so headless programs such as bots can use it.
 - **Store** (`crates/store`): SQLite (`mumcord.sqlite3`) for servers, trust decisions, followed channels, chat history, per-person settings and app settings; the identity certificate and passwords in the OS secure storage.
 - **Positional** (`crates/positional`): placeholder for stage 1b.
+- **Direct connections** (`crates/p2p`): QUIC with certificate pinning between Mumcord users; see [Flow-Direct-Connection](Flow-Direct-Connection).
 
 The interface between UI and engine is documented in `docs/engine-api.md`.
+
+### Crates on crates.io
+
+Five library crates are published on [crates.io](https://crates.io) with the app version, so other projects (such as [mumbot](https://github.com/Mumcord/mumbot)) can depend on them: `mumcord-protocol`, `mumcord-codec` and `mumcord-audio` are published as of 0.4.2; `mumcord-store` and `mumcord-p2p` follow with 0.4.3. See [Building](Building#publishing-the-library-crates).
 
 ## Audio pipeline
 

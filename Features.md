@@ -2,7 +2,7 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, current release 0.4.2) and what is planned. Features marked Beta depend on the game and may change.
 
 ## Servers and connection
 
@@ -123,7 +123,7 @@ Tested with 1000 people in 305 channels:
 - Closing the window while connected asks once whether to minimize to tray or quit, with "Remember my choice".
 - **Message notifications** for new messages in channels you receive (your own and followed channels) and in private chats, except the chat on screen. In Settings, Sounds & notifications choose **In-app** (a toast at the bottom right while Mumcord is in front), **Desktop** (a system notification), **Both** or **Off**. Clicking a notification opens that chat. Bursts are grouped per channel. Message content is never written to logs.
 - **Start at login:** the first-start wizard asks, and Settings has the same switch (off by default) plus **Start minimized** (on by default), which goes straight to the tray.
-- **Planned (Epic 3):** full tray menu, global hotkeys beyond push-to-talk.
+- **Planned (Epic 3):** full tray menu ([#65](https://github.com/Mumcord/mumcord/issues/65)), global hotkeys beyond push-to-talk ([#64](https://github.com/Mumcord/mumcord/issues/64)), Do Not Disturb mode ([#69](https://github.com/Mumcord/mumcord/issues/69)).
 
 ![Notification toast](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/notification-toast.png)
 
@@ -148,13 +148,14 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 Full details on the [Roadmap](Roadmap) page.
 
 - **Epic 2** also takes over what did not make v0.3.0: the Windows in-game overlay, HDR10 overlay colours, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so the Beta features can leave Beta.
+- **Planned: Epic 3** (comfort and polish) is listed on the [Roadmap](Roadmap#planned-epic-3-comfort-and-polish). None of it is built yet.
 - **Later (Epics 2 to 6; Epic 2 includes shareable themes):** see the table below.
 
 | Status | When | What |
 |---|---|---|
 | Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1), stage 1b chat features (v0.2.0), stages 1c and 1d (v0.3.0) | Everything described above |
 | Later | Epic 2 | Multi-server read-along (connect to several servers at once), custom shareable themes (config string with a preview card in chat) and the v0.3.0 carry-overs (Windows in-game overlay, "Join channel" for friends on another server, more) |
-| Later | Epic 3 | Comfort and polish: global hotkeys beyond push-to-talk, full tray menu, import from the official client, whisper/shout, public server browser |
+| Planned | Epic 3 | Comfort and polish ([overview #63](https://github.com/Mumcord/mumcord/issues/63)): global hotkeys, full tray menu, import from the official client, whisper/shout, public server browser, Do Not Disturb, @all and @channel mentions, message cards, a mumpeer relay for peer-to-peer connections, a packet inspector. See [Roadmap](Roadmap#planned-epic-3-comfort-and-polish) |
 | Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
 | Later | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports, store/package listings |
 | Later | Epic 6 | GIF search |

@@ -5,7 +5,7 @@
     cargo test --workspace --locked   # Rust: all crates, including src-tauri
     npm test                          # UI: vitest run (Testing Library, axe-core accessibility checks)
 
-Live engine tests (`crates/engine/tests/live.rs`) are ignored by default. They need the local v15 server and use netsim on 127.0.0.1:64800/64801:
+Live engine tests (`crates/engine/tests/live*.rs`) are ignored by default. They need the local v15 server and use netsim on 127.0.0.1:64800/64801. They drive their scripted second users through the mumbot library (see below):
 
     testenv/up.sh v15
     MUMCORD_LIVE=1 cargo test -p mumcord-engine --features test-backend --test live -- --ignored --test-threads=1
@@ -13,6 +13,15 @@ Live engine tests (`crates/engine/tests/live.rs`) are ignored by default. They n
 See [Development](Development#local-test-servers-testenv) for the test servers.
 
 Other checks: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, `npm run lint`, `npm run typecheck`.
+
+## The test bot (mumbot)
+
+The scripted second participant for tests is [mumbot](https://github.com/Mumcord/mumbot), which lives in its own repository (it used to be `crates/bot`; see its [Test bot CLI](https://github.com/Mumcord/mumbot/wiki/Test-Bot-CLI) page). Mumcord uses a pinned release:
+
+- `scripts/mumbot.env` holds the version and the SHA256 of every release archive. `scripts/fetch-mumbot.sh <linux-x86_64|linux-aarch64|windows-x86_64|macos-universal> <dest>` downloads it, verifies the hash and unpacks the binary; archives are cached in `~/.cache/mumbot`. Bump all lines together when updating.
+- **E2E:** the build step fetches the linux-x86_64 binary next to the debug binaries, so it ships to the shard jobs in the existing tarball. The container exports `MUMCORD_TESTENV_DIR` and `MUMCORD_BOT_DATA` for the bot.
+- **Smoke test:** each job fetches the binary for its own target and passes it to `smoke.sh --bot`.
+- **Live engine tests:** they use the mumbot library at the same tag. A `[patch.crates-io]` section in the workspace `Cargo.toml` builds it against this workspace's protocol and codec, and `.cargo/config.toml` points it at `testenv/` for the SuperUser password.
 
 ## End-to-end tests
 

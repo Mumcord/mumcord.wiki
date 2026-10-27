@@ -58,3 +58,14 @@ The UI calls the engine through generated TypeScript bindings in `ui/src/binding
 ## Third-party notices
 
 After dependency changes, regenerate the notices with `scripts/generate-notices.sh`. It needs `cargo-about` (`cargo install cargo-about --locked --features cli`) and an installed `node_modules`. It writes `THIRD_PARTY_NOTICES` and `ui/public/third-party-notices.txt`.
+
+## Publishing the library crates
+
+The library crates `mumcord-protocol`, `mumcord-codec`, `mumcord-store`, `mumcord-audio` and `mumcord-p2p` are published on crates.io with the app version (the first three libraries from 0.4.2 on; store and p2p come with 0.4.3). Audio depends on codec and p2p on protocol, so those two wait for them.
+
+- The **Release** workflow does it in its last job, after the draft release exists. Tags with a pre-release suffix (such as `-rc.1`) are skipped, and a version that is already on crates.io is skipped per crate.
+- To publish the current `main` without a release, run the **Publish crates** workflow (`.github/workflows/publish-crates.yml`) from the Actions tab. It needs the repository secret `CARGO_REGISTRY_TOKEN`.
+- On a minor or major version bump also change the `version` of the `mumcord-codec`, `mumcord-protocol` and `mumcord-store` entries in the workspace `Cargo.toml` (the minor series, for example `0.4`), or publishing audio and p2p fails.
+- Check a crate locally with `cargo publish -p <crate> --dry-run --locked`. Each crate must stay self-contained: only crates.io dependencies and no files outside its own directory.
+
+Details are in `RELEASING.md` in the repository.

@@ -7,6 +7,7 @@ Status of what is built, what is next and what comes later. The roadmap is a pro
 | **Built** | Available in current builds |
 | **In progress** | Specified, currently being built |
 | **Later** | Planned for a later epic, not yet specified in detail |
+| **Planned** | Tracked as a GitHub issue in the Epic 3 milestone; not started |
 
 ## Built: Epic 1, stage 1a (everyday client)
 
@@ -49,9 +50,30 @@ All of this works with unmodified servers; nothing is installed on the server.
 | Epic | Title | Scope |
 |---|---|---|
 | 2 | Multi-server read-along + shareable themes | Connect to several servers at once and read along on all of them; custom themes with colour settings and presets, shareable as a config string that shows a theme preview card in the chat with one-click import; carried over from Epic 1 (not in v0.3.0): Windows in-game overlay (graphics hook), in-game overlay colours on HDR10 screens, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so positional audio, plugins and full-size images can leave Beta. Also planned: connection quality of other people and yourself (ping, packet loss, bandwidth) in the person menu and profile, with an optional signal icon; styled dropdowns that match the theme everywhere; settings inputs aligned consistently on the right; a slim progress bar under a chat image while its full-size version loads; full-size images sent over direct peer-to-peer connections between Mumcord users (IPv6, router port mapping or the local network; no STUN or other external server), with fallback to the current transfer and a settings switch to turn direct connections off; only the in-game overlay stays, the window overlay is removed completely; a fix for games crashing when Mumcord closes while the in-game overlay is on. At the end of Epic 2, both as Beta: YouTube watch party (watch a video in sync in a channel) and screen sharing between Mumcord users (needs a direct connection) |
-| 3 | Comfort and polish | Global hotkeys beyond push-to-talk, full tray menu, import from the official Mumble client, whisper/shout, public server browser |
+| 3 | Comfort and polish | Planned, see the list below |
 | 4 | Admin features | ACL/permission editing, bans, channel management |
 | 5 | Release and distribution | Signed installers, auto-update, opt-in crash reports, store/package listings |
 | 6 | GIF search | Search for GIFs from the chat input |
+
+## Planned: Epic 3 (comfort and polish)
+
+Nothing here is built yet. The items are tracked in the "Epic 3" milestone; the overview is [#63](https://github.com/Mumcord/mumcord/issues/63). Everything stays client-only.
+
+| Item | Issue |
+|---|---|
+| Global hotkeys beyond push-to-talk | [#64](https://github.com/Mumcord/mumcord/issues/64) |
+| Full tray menu | [#65](https://github.com/Mumcord/mumcord/issues/65) |
+| Import from the official Mumble client | [#66](https://github.com/Mumcord/mumcord/issues/66) |
+| Whisper and shout | [#67](https://github.com/Mumcord/mumcord/issues/67) |
+| Public server browser | [#68](https://github.com/Mumcord/mumcord/issues/68) |
+| Do Not Disturb mode | [#69](https://github.com/Mumcord/mumcord/issues/69) |
+| @all and @channel mentions | [#70](https://github.com/Mumcord/mumcord/issues/70) |
+| Message cards: BB code for bot and monitoring messages (also [mumbot #13](https://github.com/Mumcord/mumbot/issues/13)) | [#72](https://github.com/Mumcord/mumcord/issues/72) |
+| mumpeer relay for peer-to-peer connections (a fallback when no direct connection is possible, and a way to hide IP addresses); a separate, optional project: [Mumcord/mumpeer](https://github.com/Mumcord/mumpeer) | [#62](https://github.com/Mumcord/mumcord/issues/62) |
+| Hidden packet inspector for debugging | [#60](https://github.com/Mumcord/mumcord/issues/60) |
+
+Mockup for message cards (planned, not built):
+
+![Message card mockup](https://raw.githubusercontent.com/wiki/Mumcord/mumcord/images/mockups/message-card-dark.png)
 
 Later candidates, not scheduled: mobile apps (Android/iOS) and recording. A web version is not planned. On macOS there is no overlay at all.

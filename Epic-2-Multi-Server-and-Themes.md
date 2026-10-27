@@ -96,10 +96,17 @@ A fix release, mainly for macOS ([release](https://github.com/Mumcord/mumcord/re
 - **Multi-server prompt fix:** the password and certificate questions of two servers no longer collide.
 - Faster CI builds and end-to-end tests.
 
-## 0.4.2 (in preparation)
+## 0.4.2 (released)
 
 - **Late joiners:** someone who enters a channel while a screen share or watch party is running now sees it more reliably. The sharer and the party's answering participant send the announcement a second time about 3 seconds later, in case the server dropped the first (see [Flow-Screen-Share](Flow-Screen-Share) and [Flow-Watch-Party](Flow-Watch-Party)).
 - **Keychain prompts on macOS after an update:** a denied or failed keychain read is no longer repeated for every server list refresh, notification or reconnect; the identity is read once per session.
 - **YouTube in the Linux AppImage:** the AppImage now ships the Opus audio parser, so watch party videos no longer show "This video can't be played in your browser".
 
-See [Roadmap](Roadmap) for later epics and [Epic 1](Epic-1-Foundation) for the base.
+See the [release](https://github.com/Mumcord/mumcord/releases/tag/v0.4.2).
+
+## 0.4.3 (in preparation)
+
+- **New Linux installer look** and an offer to install gst-libav (H.264 video) when it is missing; see [Installation](Installation#one-line-installer).
+- **Libraries on crates.io:** the protocol, codec, audio, store and direct-connection libraries are published with every release (see [Architecture](Architecture#crates-on-cratesio)).
+
+See [Roadmap](Roadmap) for later epics (Epic 3 is planned, not started) and [Epic 1](Epic-1-Foundation) for the base.

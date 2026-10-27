@@ -4,7 +4,7 @@ Mumcord is in early development. macOS builds are signed and notarized since 0.4
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. **[v0.4.1](https://github.com/Mumcord/mumcord/releases/tag/v0.4.1) is the current release** (a fix release on top of 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. **[v0.4.2](https://github.com/Mumcord/mumcord/releases/tag/v0.4.2) is the current release** (a fix release on top of 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|
@@ -34,7 +34,7 @@ A signed Windows installer and auto-update are planned (Epic 5).
 
     curl -fsSL https://github.com/Mumcord/mumcord/releases/latest/download/install.sh | sh
 
-It installs the package for your distribution (`.deb`, `.rpm`, or the AUR package `mumcord-bin` on Arch when `paru` or `yay` is installed and the AUR has it). Anywhere else, or if the AUR package is not available, it falls back to the AppImage. Whenever the AppImage is installed, it prints a hint on how to add H.264 video support (see below). To remove Mumcord, add `-s -- --uninstall` after `sh`.
+It installs the package for your distribution (`.deb`, `.rpm`, or the AUR package `mumcord-bin` on Arch when `paru` or `yay` is installed and the AUR has it). Anywhere else, or if the AUR package is not available, it falls back to the AppImage. Whenever the AppImage is installed, it checks for H.264 video support (see below). **In preparation for 0.4.3:** the installer has a new look (banner, numbered steps with a download spinner, a summary at the end, plain text in logs and pipes); it no longer asks about gst-libav when it is already installed, and when it is missing it asks whether to install it right away. To remove Mumcord, add `-s -- --uninstall` after `sh`.
 
 ### AppImage
 
@@ -52,7 +52,7 @@ Requirements:
 
 ### GStreamer and H.264 (watch party)
 
-Watch party video uses the GStreamer plugins on your system. The `.deb`, `.rpm` and AUR packages depend on them. The AppImage bundles the plugins it needs (about 190 MB) and plays YouTube via VP9, but does not bundle H.264 (gst-libav). Videos that YouTube only serves as H.264 may not play until you install gst-libav; the AppImage also loads system plugins, and the player shows a hint when a codec is missing:
+Watch party video uses the GStreamer plugins on your system. The `.deb`, `.rpm` and AUR packages depend on them. The AppImage bundles the plugins it needs (about 190 MB) and plays YouTube via VP9, but does not bundle H.264 (gst-libav). Since 0.4.2 it also ships the Opus audio parser YouTube needs. Videos that YouTube only serves as H.264 may not play until you install gst-libav; the AppImage also loads system plugins, and the player shows a hint when a codec is missing:
 
 - Debian, Ubuntu: `sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav`
 - Fedora: `sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-libav` (`gstreamer1-libav` may need RPM Fusion)

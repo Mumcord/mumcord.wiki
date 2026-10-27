@@ -97,6 +97,11 @@ For bug reports, use **Settings, Diagnostics, Save diagnostic file**. It contain
 
 Windows builds are unsigned (macOS builds are signed and notarized since 0.4.1). See [Installation](Installation#unsigned-app-warnings).
 
+## Known issues
+
+- Pasting an image from the clipboard into the message box does not work yet ([#50](https://github.com/Mumcord/mumcord/issues/50)). Drop the image onto the message box instead (see Dropping images above).
+- Disconnecting can drop messages that are still waiting in the rate-limited send queue ([#74](https://github.com/Mumcord/mumcord/issues/74)). Wait until a message appears in the chat before you disconnect.
+
 ## Reporting a problem
 
 Open an issue at <https://github.com/Mumcord/mumcord/issues> with your OS, desktop (and Wayland/X11 on Linux), server version, and the diagnostic file. Never post passwords or your identity file.

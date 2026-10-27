@@ -5,10 +5,11 @@
 | Path | What it is |
 |---|---|
 | `crates/protocol` | Mumble protocol: TLS control channel, protobuf messages, UDP voice crypto |
-| `crates/audio` | Capture/playback (cpal), Opus, processing chain, jitter buffer, mixer, bitrate controller |
+| `crates/codec` | Opus, processing chain, jitter buffer, mixer, bitrate controller; no audio devices |
+| `crates/audio` | Capture/playback (cpal); re-exports the codec |
+| `crates/p2p` | Direct connections between Mumcord users (QUIC, certificate pinning) |
 | `crates/store` | SQLite database, identity certificate, OS secure storage |
 | `crates/engine` | App state, server session, voice, chat, follow, diagnostics. The only thing the app shell talks to |
-| `crates/bot` | `mumcord-bot`: scripted Mumble bot for tests and manual checks |
 | `crates/positional` | Placeholder for stage 1b (Mumble Link, plugin host) |
 | `src-tauri/` | Tauri app shell: commands, events, tray, deep links, push-to-talk, window handling |
 | `ui/` | React 19 + TypeScript frontend (`ui/src/features/*`, locales in `ui/src/locales/{en,es,de}`) |
@@ -17,7 +18,7 @@
 | `tools/netsim` | Network-fault proxy for tests |
 | `specs/` | Specifications, brainstorming files, task lists, implementation reports |
 | `docs/` | `engine-api.md`: the contract between UI and engine |
-| `scripts/` | `generate-notices.sh`, `smoke/` packaging smoke test |
+| `scripts/` | `generate-notices.sh`, `smoke/` packaging smoke test, `mumbot.env` and `fetch-mumbot.sh` (the pinned test bot) |
 
 ## Spec-driven workflow
 
@@ -57,7 +58,7 @@ The project ships two Claude Code skills for this: `/spec` (brainstorming to spe
 
 ## Releasing
 
-Releases are built from tags. Bump the version (`package.json`, `package-lock.json`, `Cargo.toml`, `Cargo.lock`), merge that through a pull request into `main`, then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag against the versions, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, and creates a draft GitHub Release with the files and `SHA256SUMS`. Review and publish the draft by hand. The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
+Releases are built from tags. Bump the version (`package.json`, `package-lock.json`, `Cargo.toml`, `Cargo.lock`), merge that through a pull request into `main`, then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag against the versions, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, and creates a draft GitHub Release with the files and `SHA256SUMS`. Review and publish the draft by hand. The workflow also publishes the library crates to crates.io (see [Building](Building#publishing-the-library-crates)). The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
 
 ## Local test servers (testenv)
 
@@ -80,13 +81,9 @@ Start and stop:
 
 The superuser is `SuperUser` with the `SUPERUSER_PASSWORD` from `.env`. Channels Lobby, Raid and AFK are created on first start. Autoban is disabled so tests can reconnect freely. `up.sh --cert B` swaps the server certificate to test the "certificate changed" warning. `reset.sh` wipes the database (only SuperUser stays registered) and interrupts connected clients.
 
-## mumcord-bot
+## mumbot (test bot)
 
-A scripted Mumble client for tests. Each run connects once, runs one subcommand (or with `script` one per stdin line), and exits non-zero on the first error.
-
-    cargo run -p mumcord-bot -- --help
-
-Global options include `--host`, `--port` (default 64738), `--name`, `--cert` (persistent certificate name), `--superuser`, `--timeout` and `--hold`. Subcommands include `connect`, `join`, `say`, `pm`, `rename`, `avatar`, `comment`, `register`, `listen`, `unlisten`, `mute`, `deaf`, `play`, `record`, `expect` (user, user-gone, message, denied and audio checks), `sleep` and `script`. Run `--help` for the full, current list.
+The scripted Mumble client for tests lives in its own repository, [Mumcord/mumbot](https://github.com/Mumcord/mumbot) (together with the webhook bot). Mumcord's E2E, smoke and live engine tests use a pinned release; `scripts/fetch-mumbot.sh <target> <dest>` downloads and verifies it. See [Testing](Testing#the-test-bot-mumbot) and the bot's [Test bot CLI](https://github.com/Mumcord/mumbot/wiki/Test-Bot-CLI) page.
 
 ## netsim
 
