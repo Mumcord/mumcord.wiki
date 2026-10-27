@@ -11,8 +11,9 @@ Mumcord has no telemetry and sends no automatic crash reports. Its network conne
 ## Code signing
 
 - Code signing policy: [CODE_SIGNING.md](https://github.com/ToBee94/mumcord/blob/main/CODE_SIGNING.md)
-- **Builds are unsigned until signing is set up.** Windows and macOS show a security warning on first start; see [Installation](Installation#unsigned-app-warnings).
-- The release workflow signs (Windows) and signs plus notarizes (macOS) only when the maintainer has configured the needed credentials. Until then releases stay unsigned.
+- **macOS:** builds from 0.4.1 on are signed with a Developer ID and notarized by Apple, so Gatekeeper shows no warning.
+- **Windows:** builds are still unsigned and show a SmartScreen warning on first start; see [Installation](Installation#unsigned-app-warnings).
+- The release workflow signs (Windows) and signs plus notarizes (macOS) only when the maintainer has configured the needed credentials; without them a build stays unsigned.
 - Check a download with the `SHA256SUMS` file that comes with every release.
 
 Mumcord is licensed under the AGPL-3.0.

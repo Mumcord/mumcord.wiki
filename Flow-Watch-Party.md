@@ -24,6 +24,8 @@ sequenceDiagram
     Note over A,C: Exactly one participant answers (host, else lowest session)
     A->>S: state (video, playing, position, members, playlist cursor)
     S-->>C: relayed, C can click Join
+    A->>S: same state again after about 3 s
+    S-->>C: relayed, ignored if the first arrived
 ```
 
 ## Steps
@@ -33,7 +35,7 @@ sequenceDiagram
 3. **Playback.** Any member sends `cmd` with `kind` `play`, `pause` or `seek` and `position_ms`. Receivers set their own player to that position.
 4. **Playlist.** Members add (`add`), remove (`rm`) and move (`mv`) entries with `pl`. Entries are ordered by sort key `k`; concurrent moves are settled by the higher Lamport clock `c`. Edits are collected and sent at most once per second, split into several messages when they would exceed 1000 bytes. The list holds at most 50 entries.
 5. **Next video.** When a video ends or someone skips, the client sends `next` with the entry it left (`from`), the entry it moves to (`id`), the `video`, and `skip`.
-6. **Late joiners.** When C enters the channel, exactly one participant answers with `state`: the host while they are in the party, otherwise the participant with the lowest session number. Every client computes the same answerer, so there is one answer, not many. C sees the current video and position and can click "Join".
+6. **Late joiners.** When C enters the channel, exactly one participant answers with `state`: the host while they are in the party, otherwise the participant with the lowest session number. Every client computes the same answerer, so there is one answer, not many. C sees the current video and position and can click "Join". The answerer sends the same `state` once more about 3 seconds later (`REANNOUNCE`), because the server silently drops plugin data over its rate limit; C keeps the first `state` it gets, and a later one only fills in a party C does not know yet.
 7. **Leaving.** `leave`, or leaving the channel or server, removes the member. The party ends when nobody is left.
 
 ## Conflicts and rules
@@ -51,7 +53,7 @@ sequenceDiagram
 | Invalid video id | Message dropped. |
 | Playlist already has 50 entries | Further adds are ignored. |
 | Removed entry added or moved later | Ignored (a removed id stays removed). |
-| Lost message | No acknowledgement. A new `state` from a late joiner or the next command resynchronises. |
+| Lost message | No acknowledgement (a late joiner's `state` is sent twice to make a loss less likely). A new `state` from a late joiner or the next command resynchronises. |
 | Sender not in channel / not joined | Ignored. |
 
 ## Packets used

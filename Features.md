@@ -141,7 +141,7 @@ Tested with 1000 people in 305 channels:
 
 ## Platforms
 
-Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). Builds are unsigned until signing is set up (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer and a universal DMG (Apple Silicon and Intel). See [Installation](Installation).
+Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer and a universal DMG (Apple Silicon and Intel). See [Installation](Installation).
 
 ## Coming soon
 

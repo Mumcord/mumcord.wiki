@@ -24,7 +24,7 @@ JSON object with `v` and a type `t`. Positions are milliseconds into the video. 
 | `join` | none | The sender joined the party. |
 | `leave` | none | The sender left the party. |
 | `cmd` | `cmd`: `{"kind":"play"\|"pause"\|"seek","position_ms":<u32>}` | A playback command. |
-| `state` | `video`, `playing`, `pos`, `starter`, `members`, `last`, `cur`, `skip` | The full party, for someone who came into the channel later. |
+| `state` | `video`, `playing`, `pos`, `starter`, `members`, `last`, `cur`, `skip` | The full party, for someone who came into the channel later. Sent twice, about 3 seconds apart. |
 | `pl` | `ops`: array of playlist edits | Playlist edits, bundled (version 2). |
 | `next` | `from`, `id`, `video`, `skip` | The sender went on from entry `from` to entry `id` playing `video`; `skip` is `true` when skipped instead of ended (version 2). |
 

@@ -1,6 +1,6 @@
 # Epic 2: Multi-server, themes and polish
 
-**Status: Released in [0.4.0](https://github.com/ToBee94/mumcord/releases/tag/v0.4.0).** Everything marked Done below is in that release; see the [changelog](https://github.com/ToBee94/mumcord/blob/main/CHANGELOG.md) for the full list. Watch party and screen sharing are still **Beta**. A small follow-up, 0.4.1, is upcoming (see the end of this page).
+**Status: Released in [0.4.0](https://github.com/ToBee94/mumcord/releases/tag/v0.4.0).** Everything marked Done below is in that release; see the [changelog](https://github.com/ToBee94/mumcord/blob/main/CHANGELOG.md) for the full list. Watch party and screen sharing are still **Beta**. A fix release, 0.4.1, followed (see the end of this page).
 
 Like everything in Mumcord, this stays client-only and works with unmodified Mumble servers.
 
@@ -84,15 +84,22 @@ Like everything in Mumcord, this stays client-only and works with unmodified Mum
 
 Rich-text comment editor, Linux tray tooltips, "Now gaming" join target, cancelling a running full-size image transfer: done in 0.4.0. Checking the game plugins with real games so the Beta features can leave Beta: planned.
 
-## 0.4.1 (upcoming)
+## 0.4.1 (released)
 
-A fix release, mainly for macOS:
+A fix release, mainly for macOS ([release](https://github.com/ToBee94/mumcord/releases/tag/v0.4.1)):
 
-- **Local Network permission:** macOS asks for it, and Mumcord explains it, so direct connections and local servers work.
-- **Clearer failure reasons** when a connection cannot be made.
-- **Keychain and microphone prompts** happen at sensible moments instead of repeatedly; each keychain item is read once per session and the microphone is opened only when used.
+- **Local Network permission:** macOS asks for it, so direct connections and local servers work.
+- **Clearer failure reasons** when a connection cannot be made, in the app and in the log.
+- **Keychain and microphone prompts** happen at sensible moments instead of repeatedly; each saved secret is read once per session, Mumcord uses fewer keychain items (older ones are merged on first use), and the microphone is opened only when used.
 - **Audio device list** shows up even while no audio is running.
-- **Signed and notarized macOS builds**, so Gatekeeper no longer warns.
-- **Multi-server prompt fix:** a server's certificate-trust question is kept when another server fails to connect.
+- **Signed and notarized macOS builds**, so Gatekeeper no longer warns. Windows is still unsigned.
+- **Multi-server prompt fix:** the password and certificate questions of two servers no longer collide.
+- Faster CI builds and end-to-end tests.
 
-The plan may change. See [Roadmap](Roadmap) for later epics and [Epic 1](Epic-1-Foundation) for the base.
+## 0.4.2 (in preparation)
+
+- **Late joiners:** someone who enters a channel while a screen share or watch party is running now sees it more reliably. The sharer and the party's answering participant send the announcement a second time about 3 seconds later, in case the server dropped the first (see [Flow-Screen-Share](Flow-Screen-Share) and [Flow-Watch-Party](Flow-Watch-Party)).
+- **Keychain prompts on macOS after an update:** a denied or failed keychain read is no longer repeated for every server list refresh, notification or reconnect; the identity is read once per session.
+- **YouTube in the Linux AppImage:** the AppImage now ships the Opus audio parser, so watch party videos no longer show "This video can't be played in your browser".
+
+See [Roadmap](Roadmap) for later epics and [Epic 1](Epic-1-Foundation) for the base.

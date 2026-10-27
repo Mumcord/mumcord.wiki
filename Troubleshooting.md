@@ -95,7 +95,7 @@ For bug reports, use **Settings, Diagnostics, Save diagnostic file**. It contain
 
 ## Windows and macOS security warnings
 
-Builds are unsigned. See [Installation](Installation#unsigned-app-warnings).
+Windows builds are unsigned (macOS builds are signed and notarized since 0.4.1). See [Installation](Installation#unsigned-app-warnings).
 
 ## Reporting a problem
 

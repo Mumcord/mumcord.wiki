@@ -39,7 +39,7 @@ UI end-to-end tests drive the real app (real engine inside Tauri) through WebDri
 - Failures save a screenshot and page source to `e2e/artifacts/` (git-ignored); axe reports go there too.
 - Specs live in `e2e/specs/<area>/<name>.e2e.ts` (mocha + WebdriverIO) and use helpers from `e2e/helpers/index.ts` for starting servers, running the bot, using netsim and restarting the app. See `e2e/README.md`.
 
-In CI the suite runs on pull requests to `main`: one job builds the test image and app once, four shard jobs run the spec files listed in `e2e/shards.json` in parallel (each with its own test servers), and the "Linux E2E" job sums them up. CI is now faster (cached apt packages and parallel shards); check the Actions page for current times. A new spec file must be added to `e2e/shards.json`, otherwise the run fails.
+In CI the suite runs on pull requests to `main`: one job builds the test image and app once, five shard jobs run the spec files listed in `e2e/shards.json` in parallel (each with its own test servers), and the "Linux E2E" job sums them up. CI is now faster (cached apt packages and parallel shards); check the Actions page for current times. A new spec file must be added to `e2e/shards.json`, otherwise the run fails.
 
 ## Packaging smoke test
 
@@ -49,9 +49,21 @@ In CI the suite runs on pull requests to `main`: one job builds the test image a
 
 | Workflow | File | Runs on | What it does |
 |---|---|---|---|
-| CI | `.github/workflows/ci.yml` | every push and pull request | On Ubuntu, Windows and macOS: `cargo fmt`, `clippy`, `cargo test`, UI lint, typecheck, UI tests, and a Tauri debug build (`--debug --no-bundle`) |
+| CI | `.github/workflows/ci.yml` | every push and pull request (build jobs only for code changes, see below) | On Ubuntu, Windows and macOS: `cargo fmt`, `clippy`, `cargo test`, UI lint, typecheck, UI tests, and a Tauri debug build (`--debug --no-bundle`) |
 | E2E | `.github/workflows/e2e.yml` | pull requests to `main`, manual | Linux E2E suite via `npm run e2e`; uploads failure artifacts |
 | Release | `.github/workflows/release.yml` | pushes of `v*` tags | Unsigned AppImage, Windows installer and universal DMG, installed and smoke-tested on fresh runners, then a draft GitHub Release with `SHA256SUMS` (see [Development](Development#releasing)) |
+
+### When the build and E2E jobs run
+
+`scripts/ci/code-changed.sh` decides for each pull request whether it changes source code or a build input. It reads the pull request's file list and compares it with an allowlist: Rust sources and manifests (`crates/`, `src-tauri/`, `Cargo.toml`, `Cargo.lock`, `proto/`), the UI (`ui/`, TypeScript, JavaScript, CSS, HTML, `package.json`, `package-lock.json`, build and lint configs), and test and packaging inputs (`e2e/`, `testenv/`, `scripts/`, `assets/`, `licenses/`, `THIRD_PARTY_NOTICES`). Anything not on the list, such as docs, specs, screenshots, `LICENSE`, `.github/` and `scripts/ci/`, skips the build and E2E jobs. So a change that only touches workflows or CI scripts is exercised fully only on the push to `main` or by a manual run. Every other trigger counts as a code change: a push to `main` and a manual run always run everything, so `main` is always fully tested.
+
+### Dependabot
+
+`.github/dependabot.yml` checks Cargo (the workspace and the smoke-test seeder), npm and GitHub Actions every Monday and opens at most 5 pull requests per ecosystem. Minor and patch updates are grouped into one pull request per ecosystem. Some majors are grouped too (all GitHub Actions majors in one; the `@wdio/*` packages together; `eslint` with `@eslint/js`). A few majors are held back on purpose, each with a reason in the file (for example `tauri-specta`, `specta`, TypeScript 7 and `@types/node`).
+
+### apt mirror fallback
+
+`scripts/ci/apt-install.sh` installs apt packages on the Ubuntu runners. The default mirror sometimes stalls for tens of minutes, so every connection has a short timeout, every attempt a hard deadline, and each failed attempt switches to the next mirror (a second mirror per architecture) before retrying. The workflows use it instead of plain `apt-get install`.
 
 ## Manual checks
 

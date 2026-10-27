@@ -1,10 +1,10 @@
 # Installation
 
-Mumcord is in early development. Windows and macOS builds may be unsigned (macOS signing is arriving with 0.4.1); the release notes say which. See [Privacy and code signing](Privacy-and-Code-Signing).
+Mumcord is in early development. macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned. See [Privacy and code signing](Privacy-and-Code-Signing).
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. **[v0.4.0](https://github.com/ToBee94/mumcord/releases/tag/v0.4.0) is the current release** (multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/ToBee94/mumcord/releases>. **[v0.4.1](https://github.com/ToBee94/mumcord/releases/tag/v0.4.1) is the current release** (a fix release on top of 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|
@@ -20,13 +20,13 @@ The "Test builds" workflow no longer runs on branch pushes. If there is no publi
 
 ## Unsigned app warnings
 
-These apply to builds that are not signed (check the release notes for each platform).
+These apply to builds that are not signed. Today that is Windows; macOS builds from 0.4.1 on are signed and notarized.
 
 - **Windows:** SmartScreen warns about an unknown publisher. Choose "More info", then "Run anyway".
-- **macOS:** Gatekeeper blocks the app on first launch. Open it via right-click, "Open" in Finder, or allow it under System Settings, Privacy & Security.
+- **macOS:** only for builds older than 0.4.1. Gatekeeper blocks the app on first launch; open it via right-click, "Open" in Finder, or allow it under System Settings, Privacy & Security. From 0.4.1 on there is no warning.
 - **Linux:** no warning. Make the AppImage executable first.
 
-Signed installers and auto-update are planned (Epic 5).
+A signed Windows installer and auto-update are planned (Epic 5).
 
 ## Linux
 
@@ -70,8 +70,9 @@ Run the `*-setup.exe`. It needs the WebView2 runtime (preinstalled on Windows 11
 Open the universal `.dmg` (one file for Apple Silicon and Intel) and drag Mumcord into Applications. Push-to-talk with a mouse button asks for the Accessibility permission.
 
 - **Local Network:** macOS asks whether Mumcord may find devices on your local network. Allow it, otherwise local servers and direct connections (screen sharing, full-size images) cannot work. You can change it later under System Settings, Privacy & Security, Local Network.
+- **Keychain and microphone:** the keychain asks once per session for each saved secret (identity, server passwords); choose "Always Allow" to stop the prompts. The microphone permission is asked once, when the microphone is first used, not when you only list devices in the setup wizard or settings.
 - **Screen sharing** needs the "Screen & System Audio Recording" permission; the microphone asks for its own permission.
-- **Logs:** `~/Library/Logs/app.mumcord.client/`.
+- **Logs:** `~/Library/Logs/app.mumcord.client/`. If a connection fails, the app and the log give the reason (for example "No route to host" points to the Local Network setting).
 - **Signing:** macOS builds from 0.4.1 on are signed and notarized, so Gatekeeper no longer warns (see [Privacy and code signing](Privacy-and-Code-Signing)).
 
 ## Which server can I use?

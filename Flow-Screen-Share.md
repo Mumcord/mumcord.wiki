@@ -35,7 +35,7 @@ sequenceDiagram
 
 ## Steps
 
-1. **Announce.** The sharer sends `share` with `live`, `paused` and `sound` to every Mumcord user in the channel who announced `screen-share`. It resends on every change (pause, sound) and sends it to each Mumcord user who comes into the channel later.
+1. **Announce.** The sharer sends `share` with `live`, `paused` and `sound` to every Mumcord user in the channel who announced `screen-share`. It resends on every change (pause, sound) and sends it to each Mumcord user who comes into the channel later. A newcomer gets it a second time about 3 seconds later (`REANNOUNCE`), because the server silently drops plugin data over its rate limit; receivers handle the repeat like any other `share`.
 2. **Watch.** A viewer sends `watch` to the sharer.
 3. **Accept or full.** The sharer answers `accept` while fewer than 8 people watch (`MAX_VIEWERS`), otherwise `full`.
 4. **Media.** After `accept`, the viewer opens a direct connection to the sharer (see [Flow-Direct-Connection](Flow-Direct-Connection)) and a stream of kind 2. The sharer writes frames: VP9 video and Opus audio, each with a 20-byte header. The viewer can send the byte `1` to ask for a keyframe (for example after packet loss or when joining); the sharer limits keyframe requests to one per second.
@@ -53,6 +53,7 @@ sequenceDiagram
 | Picture larger than 7680 x 4320 | Rejected. |
 | Sender not in the channel, or a `viewers` list with strangers | Ignored or filtered. |
 | Unknown message type | Dropped. |
+| First `share` to a newcomer lost (rate limit) | The repeat about 3 seconds later covers it. A third attempt is not made. |
 
 The sharer adapts quality to what the viewers can take (lower resolution and bitrate steps, with a pause before stepping back up); this is local behaviour and not part of the protocol.
 

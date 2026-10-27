@@ -58,7 +58,7 @@ The server does not look into `data`. It only forwards it.
 A standard Mumble server (murmur / mumble-server) enforces these limits and **silently drops** anything above them:
 
 - **Size:** at most **1000 bytes** of `data` per message and at most **100 bytes** for the `dataID`. Mumcord's encoders always stay at or below 1000 bytes; longer content is chunked or shortened.
-- **Rate:** plugin data has its own bucket per user: **4 messages per second with a burst of 15** (murmur defaults `pluginmessagelimit` and `pluginmessageburst`). Excess messages are dropped silently, and the bucket drains only in whole tokens. Mumcord has a central pacer for all plugin data: a burst of 12, then at least 300 ms between messages, which stays below the limit and leaves room for small messages like playback commands.
+- **Rate:** plugin data has its own bucket per user: **4 messages per second with a burst of 15** (murmur defaults `pluginmessagelimit` and `pluginmessageburst`). Excess messages are dropped silently, and the bucket drains only in whole tokens. Mumcord has a central pacer for all plugin data: a burst of 12, then at least 300 ms between messages, which stays below the limit and leaves room for small messages like playback commands. Because a dropped message is not reported, the two features that announce themselves to newcomers (screen share `share`, watch party `state`) send the announcement a second time about 3 seconds later.
 
 A bot that sends faster than the limit loses messages without any error. Pace your sends.
 
@@ -103,6 +103,8 @@ Every plugin data message is at most **1000 bytes** of `data` (`PLUGIN_DATA_MAX`
 | Watch party | Playlist entries | 50 | `watch_party/playlist.rs` |
 | Watch party | Tracked participants | 32 | `watch_party.rs` |
 | Watch party | Playlist edit bundle | split to fit 1000 bytes, sent at most once per second | `watch_party/playlist.rs` |
+| Screen share | Second `share` to a newcomer | after about 3 seconds (`REANNOUNCE`) | `screen_share/state.rs` |
+| Watch party | Second `state` to a newcomer | after about 3 seconds (`REANNOUNCE`) | `watch_party.rs` |
 | Screen share | Viewers per sharer | 8 (the ninth gets `full`) | `screen_share/signal.rs` |
 | Screen share | Video frame payload | 4 MiB | `screen_share/wire.rs` |
 | Screen share | Audio packet payload | 4 KiB | `screen_share/wire.rs` |
