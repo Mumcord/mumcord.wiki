@@ -11,7 +11,7 @@ Wayland does not let apps read keys globally. Mumcord uses the desktop's global-
       sudo usermod -aG input $USER
 
   Mumcord shows this exact command when permission is missing. Be aware that `input` group membership lets any program you run read all input devices, including the keyboard. That is why the option is off by default. Mumcord opens only mouse devices and reacts only to the one configured button; it never logs input.
-- **Compatibility mode (like TeamSpeak):** the switch under Settings, Voice runs Mumcord through the desktop's X11 compatibility layer (XWayland). Push-to-talk then works without a portal dialog and without the `input` group. It takes effect after a restart (Mumcord offers "Restart now" and disconnects briefly). It is less isolated than the modern way.
+- **Compatibility mode (X11):** the switch under Settings, Voice runs Mumcord through the desktop's X11 compatibility layer (XWayland). Push-to-talk then works without a portal dialog and without the `input` group. It takes effect after a restart (Mumcord offers "Restart now" and disconnects briefly). It is less isolated than the modern way.
   - On KDE, your desktop decides what Mumcord may see under **System Settings, Legacy X11 App Support**. By default only key combinations and modifier keys work; mouse buttons only if you allow them there.
 
 On X11, Windows and macOS push-to-talk works natively. On macOS, allow Mumcord under System Settings, Privacy & Security, Accessibility when asked.

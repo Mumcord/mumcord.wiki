@@ -30,7 +30,7 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **Resizable lists:** drag the edges of the channel list and member list (width is remembered).
 - Member list with avatar, name, talking state and status icons. People who only listen to a channel appear in the member list, not in the channel tree.
 - **Pinned info:** the top of each channel's chat shows a collapsible box with the channel description; the server welcome message is pinned in the root channel.
-- **Discord-style chat:** each message group has the sender's avatar, name and time, with consecutive messages grouped. Choose **Cozy** (default) or **Compact** display in Settings, Appearance.
+- **Grouped chat:** each message group has the sender's avatar, name and time, with consecutive messages grouped. Choose **Cozy** (default) or **Compact** display in Settings, Appearance.
 - Text chat in channels and private messages, with formatting, links and small inline images. Everything from the server is sanitized; links open in your system browser only after a click.
 - Write with Markdown shortcuts (bold, italic, code, links); paste or drop images, which are scaled to the server's size limit.
 - Local chat history, with "Clear history" and a per-server "Save history" switch.
@@ -102,7 +102,7 @@ Tested with 1000 people in 305 channels:
   - Keyboard push-to-talk uses the desktop's global-shortcuts portal. On KDE a portal dialog appears to confirm the shortcut.
   - Portals cannot capture mouse buttons. The setting "Allow mouse buttons (requires input group)" reads mouse devices directly. It is off by default and needs membership of the `input` group.
   - If your desktop offers no global-shortcuts portal, keyboard push-to-talk is shown as unavailable and voice activation is suggested.
-  - The switch **"Compatibility mode (like TeamSpeak)"** runs Mumcord through the desktop's X11 compatibility layer, so push-to-talk works without a desktop dialog and without the `input` group. It is less isolated than the modern way, and takes effect after a restart.
+  - The switch **"Compatibility mode (X11)"** runs Mumcord through the desktop's X11 compatibility layer, so push-to-talk works without a desktop dialog and without the `input` group. It is less isolated than the modern way, and takes effect after a restart.
 - See [Troubleshooting](Troubleshooting) for the exact steps.
 
 ## Identity and certificates
