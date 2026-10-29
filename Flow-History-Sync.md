@@ -53,10 +53,14 @@ sequenceDiagram
 
 ### 1. Who has messages? (`areq` / `avail`)
 
-- A sync runs for one channel at a time; further channels wait in a queue. It reaches back `MAX_AGE_MS` (7 days) from now, up to the moment the requester started receiving that channel live (the cutoff).
+- A sync runs for one channel at a time; further channels wait in a queue. It reaches back `MAX_AGE_MS` (7 days) from now (but see "History you deleted" below), up to the moment the requester started receiving that channel live (the cutoff).
 - The requester picks a request id `r` and sends `areq` with the channel `c` and the range `from`, `to` to **everyone** on the server.
 - Each Mumcord client that shares history, saw the requester arrive in that channel, and has messages in the (clamped) range answers the requester with `avail`: `n` messages, oldest `old`, newest `new`. Holders with nothing stay silent; holders that may not answer also stay silent (an `areq` goes to everyone, so there is no `deny` here).
 - The requester collects the answers for 1.5 seconds (`DISCOVER_MS`), keeps the first `avail` per holder, sorts by `n` (largest first, lower session number breaks ties) and keeps the **3** largest (`MAX_HOLDERS`). With no holder the sync ends quietly.
+
+#### History you deleted
+
+From 0.4.4 (upcoming) the requester never asks for messages the user deleted. The `from` of `areq` and `hreq` is the latest of: now minus 7 days, the cut-off of the automatic deletion after N days (if set), and the moment the user last cleared that channel (the "cleared up to" watermark) plus a safety margin of `SKEW_MS` + 1 ms, because holders stamp messages with their own clocks and a copy of a deleted message may be a few seconds newer than the clear. The watermark is checked again when the sync moves on to the hash request, in case the user cleared the channel while it was running. Clearing a server or all history sets the watermark for its channels. Other users keep their own copies; the confirmation dialog says so.
 
 ### 2. The hash list, chunked (`hreq` / `hashes`)
 

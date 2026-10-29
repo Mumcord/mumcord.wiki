@@ -5,6 +5,7 @@
 - [Roadmap](Roadmap)
 - [Epic 1: Foundation](Epic-1-Foundation)
 - [Epic 2: Multi-server and themes (0.4.0)](Epic-2-Multi-Server-and-Themes)
+- [Epic 3: Comfort and polish (planned)](Epic-3-Comfort-and-Polish)
 - [Themes](Themes)
 - [Message cards](Message-Cards)
 - [Installation](Installation)

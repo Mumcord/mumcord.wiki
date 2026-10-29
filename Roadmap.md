@@ -59,9 +59,13 @@ Released as 0.4.0, with fix releases 0.4.1 to 0.4.3. 0.4.3 adds message cards, t
 | 5 | Release and distribution | Signed installers, auto-update, opt-in crash reports, store/package listings |
 | 6 | GIF search | Search for GIFs from the chat input |
 
-## Planned: Epic 3 (comfort and polish)
+## Upcoming: 0.4.4
 
-Message cards (#72) and the hidden packet inspector (#60) shipped in 0.4.3 (see below); nothing else here is built yet. The items are tracked in the "Epic 3" milestone; the overview is [#63](https://github.com/Mumcord/mumcord/issues/63). Everything stays client-only.
+Not released yet. Fixes and polish on `main`: lighter GIFs, copy for text and images, code block buttons and highlighting, Clear cache, history sync that respects deleted history, real-time audio scheduling with audio health counters, and new CI checks. Planned for 0.4.4 but not merged: licences window ([#138](https://github.com/Mumcord/mumcord/issues/138)), release integrity check ([#144](https://github.com/Mumcord/mumcord/issues/144)), in-app changelog ([#145](https://github.com/Mumcord/mumcord/issues/145)), audio health rating ([#152](https://github.com/Mumcord/mumcord/issues/152)). See [Epic 2](Epic-2-Multi-Server-and-Themes#044-upcoming-in-development).
+
+## Planned: Epic 3 (comfort and polish, milestone 0.5.0)
+
+Message cards (#72) and the hidden packet inspector (#60) shipped in 0.4.3 (see below); nothing else here is built yet. Details and mockups for every item: [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish). The items are tracked in the "Epic 3" milestone; the overview is [#63](https://github.com/Mumcord/mumcord/issues/63). Everything stays client-only.
 
 | Item | Issue |
 |---|---|
@@ -72,6 +76,18 @@ Message cards (#72) and the hidden packet inspector (#60) shipped in 0.4.3 (see 
 | Public server browser | [#68](https://github.com/Mumcord/mumcord/issues/68) |
 | Do Not Disturb mode | [#69](https://github.com/Mumcord/mumcord/issues/69) |
 | @all and @channel mentions | [#70](https://github.com/Mumcord/mumcord/issues/70) |
+| Block users | [#140](https://github.com/Mumcord/mumcord/issues/140) |
+| Only accept private messages from friends | [#141](https://github.com/Mumcord/mumcord/issues/141) |
+| Notification centre | [#143](https://github.com/Mumcord/mumcord/issues/143) |
+| Server info panel | [#147](https://github.com/Mumcord/mumcord/issues/147) |
+| Identity manager | [#148](https://github.com/Mumcord/mumcord/issues/148) |
+| Run the setup wizard again | [#149](https://github.com/Mumcord/mumcord/issues/149) |
+| Redesigned add/edit server dialog | [#151](https://github.com/Mumcord/mumcord/issues/151) |
+| Quick input/output device switching | [#153](https://github.com/Mumcord/mumcord/issues/153) |
+| Disconnect button menu (leave voice or disconnect) | [#154](https://github.com/Mumcord/mumcord/issues/154) |
+| Connection info quick panel | [#155](https://github.com/Mumcord/mumcord/issues/155) |
+| Low-latency mode | [#156](https://github.com/Mumcord/mumcord/issues/156) |
+| Channel password labels | [#146](https://github.com/Mumcord/mumcord/issues/146) |
 | mumpeer relay for peer-to-peer connections (a fallback when no direct connection is possible, and a way to hide IP addresses); a separate, optional project: [Mumcord/mumpeer](https://github.com/Mumcord/mumpeer) | [#62](https://github.com/Mumcord/mumcord/issues/62) |
 
 Shipped in 0.4.3: [Message cards](Message-Cards) ([#72](https://github.com/Mumcord/mumcord/issues/72); sending them through the webhook bot is tracked in [mumbot #13](https://github.com/Mumcord/mumbot/issues/13)) and the hidden [Packet inspector](Packet-Inspector) ([#60](https://github.com/Mumcord/mumcord/issues/60)).

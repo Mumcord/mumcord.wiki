@@ -97,8 +97,17 @@ For bug reports, use **Settings, Diagnostics, Save diagnostic file**. It contain
 
 Windows builds are unsigned (macOS builds are signed and notarized since 0.4.1). See [Installation](Installation#unsigned-app-warnings).
 
+## Disk space and cache (0.4.4, upcoming)
+
+Settings, Privacy shows how much space the caches use. **Clear cache** removes the link preview and image cache, the temporary files and (at the next start) the web engine cache. Tick only the categories you want. Chat history, settings, servers, certificates, friends and notes are never deleted. Clearing the cache also helps when a GIF or preview looks wrong.
+
+## Crackling or dropouts in voice (0.4.4, upcoming)
+
+Open the connection info. From 0.4.4 it lists audio dropouts, late audio frames, concealed frames, the jitter-buffer delay, the processing time and whether real-time audio is on. Dropouts with real-time audio **off** usually mean the system did not grant real-time priority: on Linux make sure rtkit is installed and running (most desktops have it). Many late or concealed frames with a high jitter delay point to the network rather than the computer. To report an audio problem, use **Save diagnostic file** in Settings, which includes the same counters, and attach it to the issue. A collapsible overview with an overall rating is planned ([#152](https://github.com/Mumcord/mumcord/issues/152)).
+
 ## Known issues
 
+- Upcoming 0.4.4: a crash of the real-time capture thread on Linux (SIGXCPU, since the real-time audio change) is tracked in [#139](https://github.com/Mumcord/mumcord/issues/139) and still open.
 - No known issues are listed for 0.4.3. Pasting images ([#50](https://github.com/Mumcord/mumcord/issues/50)) and messages lost on disconnect ([#74](https://github.com/Mumcord/mumcord/issues/74)) are fixed in 0.4.3: the connection now sends what is queued first, for at most 2 seconds, and quitting waits for it.
 
 ## Connection banner

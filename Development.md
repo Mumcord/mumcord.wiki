@@ -47,7 +47,7 @@ The project ships two Claude Code skills for this: `/spec` (brainstorming to spe
     npm run typecheck     # tsc -b
     npm test              # vitest run
 
-`npm run format` applies prettier.
+`npm run format` applies prettier. CI also lints workflows and shell scripts: run `scripts/ci/lint-ci.sh` (actionlint and shellcheck) before you push such changes, and `cargo deny check` (config in `deny.toml`, also in `scripts/smoke/seed`) for dependency changes; see [Testing](Testing#ci-workflows).
 
 ## Commits
 
@@ -58,7 +58,7 @@ The project ships two Claude Code skills for this: `/spec` (brainstorming to spe
 
 ## Releasing
 
-Releases are built from tags, and the version comes from the tag at build time (see [Building](Building#versions)). The release pull request only edits `CHANGELOG.md` (the release date) and, for a feature release, the release notes block in `release.yml`. Merge it into `main`, then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag, generates the third-party notices, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, generates a software bill of materials (SBOM) per package type, and creates a draft GitHub Release with the files, the SBOMs and `SHA256SUMS`, with build provenance attestations. Review and publish the draft by hand. CI also checks that the smoke-test seeder's lock file (`scripts/smoke/seed/Cargo.lock`) is current. The workflow also publishes the library crates to crates.io (see [Building](Building#publishing-the-library-crates)). The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
+Releases are built from tags, and the version comes from the tag at build time (see [Building](Building#versions)). No release pull request is needed (0.4.4, upcoming): write the version's section in `CHANGELOG.md` on `main` (headed `## [X.Y.Z] - Unreleased`), then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag, generates the third-party notices, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, generates a software bill of materials (SBOM) per package type, and creates a draft GitHub Release with the files, the SBOMs and `SHA256SUMS`, with build provenance attestations. Review and publish the draft by hand. CI also checks that the smoke-test seeder's lock file (`scripts/smoke/seed/Cargo.lock`) is current. The workflow also publishes the library crates to crates.io (see [Building](Building#publishing-the-library-crates)). After the release is published, a workflow opens a pull request that writes the released version into the manifests and lock files, regenerates the third-party notices and dates the changelog section, so `main` does not stay on the old version. A planned check ([#144](https://github.com/Mumcord/mumcord/issues/144)) will verify that published releases are never changed afterwards. The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
 
 ## Local test servers (testenv)
 

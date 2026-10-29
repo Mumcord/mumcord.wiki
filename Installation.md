@@ -4,7 +4,7 @@ Mumcord is in early development. macOS builds are signed and notarized since 0.4
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. **[v0.4.3](https://github.com/Mumcord/mumcord/releases/tag/v0.4.3) is the current release** (it follows 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. **[v0.4.3](https://github.com/Mumcord/mumcord/releases/tag/v0.4.3) is the current release**; 0.4.4 is upcoming (in development, not released yet) (it follows 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|

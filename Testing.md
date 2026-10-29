@@ -62,6 +62,13 @@ In CI the suite runs on pull requests to `main`: one job builds the test image a
 | E2E | `.github/workflows/e2e.yml` | pull requests to `main`, manual | Linux E2E suite via `npm run e2e`; uploads failure artifacts |
 | Release | `.github/workflows/release.yml` | pushes of `v*` tags | Unsigned AppImage, Windows installer and universal DMG, installed and smoke-tested on fresh runners, then a draft GitHub Release with `SHA256SUMS` (see [Development](Development#releasing)) |
 
+Two more jobs were added in 0.4.4 (upcoming):
+
+- **Lint workflows and scripts** (every pull request, also ones that only touch workflows or scripts): checks the GitHub workflows with actionlint and every shell script with shellcheck (pinned versions). Run it locally with `scripts/ci/lint-ci.sh`.
+- **Dependency checks** (every pull request and weekly on `main`): `cargo deny check` for known advisories, disallowed licences and unknown sources (`deny.toml`, the same licence list as the third-party notices; it also runs in `scripts/smoke/seed`, which has its own lock file), and `npm audit` for production packages. Accepted advisories are listed in `deny.toml` with a reason and an issue.
+
+CI also checks that the smoke-test seeder's lock file is current.
+
 ### When the build and E2E jobs run
 
 `scripts/ci/code-changed.sh` decides for each pull request whether it changes source code or a build input. It reads the pull request's file list and compares it with an allowlist: Rust sources and manifests (`crates/`, `src-tauri/`, `Cargo.toml`, `Cargo.lock`, `proto/`), the UI (`ui/`, TypeScript, JavaScript, CSS, HTML, `package.json`, `package-lock.json`, build and lint configs), and test and packaging inputs (`e2e/`, `testenv/`, `scripts/`, `assets/`, `licenses/`, `THIRD_PARTY_NOTICES`). Anything not on the list, such as docs, specs, screenshots, `LICENSE`, `.github/` and `scripts/ci/`, skips the build and E2E jobs. So a change that only touches workflows or CI scripts is exercised fully only on the push to `main` or by a manual run. Every other trigger counts as a code change: a push to `main` and a manual run always run everything, so `main` is always fully tested.

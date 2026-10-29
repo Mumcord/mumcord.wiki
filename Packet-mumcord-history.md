@@ -33,6 +33,8 @@ Header fields: `v` (version), `t` (packet type), `r` (request id chosen by the s
 | `part` | holder to requester | `r`, `i`, `last` | slice of a JSON array | Chunk `i` of the message stream; join all chunks to get the array. |
 | `deny` | holder to requester | `r` | none | The holder does not answer request `r`. |
 
+Since 0.4.4 (upcoming), `from` is not always 7 days back: a client raises it to the time the user last cleared the channel (plus a few seconds of clock skew) and to the automatic deletion cut-off, so deleted history is not fetched again. Holders need no change: they answer for whatever range they receive. See [History sync](Flow-History-Sync#history-you-deleted).
+
 Field types: `r` u32, `c` u32, `n` u32, `i` u16, `last` boolean, `from`, `to`, `old`, `new` i64. Packets that must have no body (`areq`, `avail`, `hreq`, `deny`) are rejected if they carry one; a `hashes` body whose length is not a multiple of 8 is rejected.
 
 ## Message stream (`part` bodies)

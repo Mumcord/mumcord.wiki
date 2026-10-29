@@ -48,6 +48,13 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **Spotify cards:** like YouTube and Twitch, the player loads only after a click.
 - **Image viewer** with zoom for inline images.
 - **Message cards (0.4.3):** bots and people can post a compact card with a title, a status colour, an icon, formatted text, an image and a link. Official Mumble clients see readable text. See [Message cards](Message-Cards).
+- **Upcoming in 0.4.4 (in development, not released yet):**
+  - Copy selected text with the right-click menu or Ctrl+C; the selection stays visible while the menu is open.
+  - Right-click an image: Copy image, Save image, Copy image address, Open in image viewer (images above 50 MB are refused with a message).
+  - Code blocks have Copy and Download buttons and are highlighted in the language written after the fence (for example `sql`, `rust`, `php`, `hex`); the language is kept in a `data-mumcord-lang` marker that standard servers pass through. See `docs/code-blocks.md` in the repository.
+  - Large GIPHY GIFs use a lighter rendition, so hovering them no longer costs CPU.
+  - Pasting copied image data and files works on Linux AppImage builds.
+  - Compact layout fixes for theme cards, message cards and image transfers.
 - **Pasting images (0.4.3):** images from the clipboard, including screenshot tools such as Spectacle, and image files copied in the file manager can be pasted into the message input.
 - **GIF links with favorites:** GIFs from links are shown inline, labeled "via GIPHY" or "via Tenor", and can be saved to a favorites list. There is no GIF search; that is Epic 6.
 
@@ -94,6 +101,7 @@ Tested with 1000 people in 305 channels:
 - **Music quality switch** (v0.1.1) allows higher bitrates for sharing music.
 - **Manual voice activation threshold** instead of the automatic one.
 - **"Now playing" status:** share what you are listening to (Linux and Windows; not macOS).
+- **Real-time audio scheduling (0.4.4, upcoming):** capture and playback threads ask for real-time priority (rtkit on Linux, MMCSS on Windows, a time-constraint policy on macOS), so voice crackles less under heavy CPU load. A buffer under- or overrun no longer restarts the audio stream. Connection info shows dropouts, late frames, concealed frames, jitter-buffer delay, processing time and whether real-time audio is on.
 - Short, subtle sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a hang-up sound when you disconnect), toggled per event. No text-to-speech.
 
 ### Push-to-talk
@@ -139,6 +147,8 @@ Tested with 1000 people in 305 channels:
 ## Diagnostics and privacy
 
 - "Save diagnostic file" writes app version, OS, audio devices, connection statistics and recent log lines. It contains no chat contents, passwords, certificates or personal data.
+- **Clear cache (0.4.4, upcoming):** Settings, Privacy shows the size of the link preview and image cache, the web engine cache and temporary files, with a Clear cache button and per-category checkboxes. Chat history, settings, servers, certificates, friends and notes are never touched.
+- **History sync respects deletion (0.4.4, upcoming):** history you cleared does not come back from other users' copies.
 - No telemetry and no automatic crash reports.
 
 ## Platforms
@@ -150,7 +160,7 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 Full details on the [Roadmap](Roadmap) page.
 
 - **Epic 2** also takes over what did not make v0.3.0: the Windows in-game overlay, HDR10 overlay colours, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so the Beta features can leave Beta.
-- **Planned: Epic 3** (comfort and polish) is listed on the [Roadmap](Roadmap#planned-epic-3-comfort-and-polish). Message cards and the packet inspector from that list shipped in 0.4.3; the rest is not built yet.
+- **Planned: Epic 3** (comfort and polish) is listed on the [Roadmap](Roadmap#planned-epic-3-comfort-and-polish). Message cards and the packet inspector from that list shipped in 0.4.3; the rest is not built yet. See [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish) for every item with mockups.
 - **Later (Epics 2 to 6; Epic 2 includes shareable themes):** see the table below.
 
 | Status | When | What |
