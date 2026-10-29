@@ -6,6 +6,7 @@
 - [Epic 1: Foundation](Epic-1-Foundation)
 - [Epic 2: Multi-server and themes (0.4.0)](Epic-2-Multi-Server-and-Themes)
 - [Themes](Themes)
+- [Message cards](Message-Cards)
 - [Installation](Installation)
 - [Troubleshooting](Troubleshooting)
 - [Privacy and code signing](Privacy-and-Code-Signing)
@@ -18,6 +19,7 @@
 - [Testing](Testing)
 - [Architecture](Architecture)
 - [Plugin data protocol](Plugin-Data-Protocol)
+  - [Packet inspector](Packet-Inspector)
   - Flows
     - [Hello](Flow-Hello)
     - [Now playing](Flow-Now-Playing)

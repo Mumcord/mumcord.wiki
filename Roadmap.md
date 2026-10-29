@@ -45,6 +45,10 @@ Released together as v0.3.0. Hotfix **v0.3.1** followed: Music quality packets n
 
 All of this works with unmodified servers; nothing is installed on the server.
 
+## Built: Epic 2 (multi-server, themes, watch party, screen sharing)
+
+Released as 0.4.0, with fix releases 0.4.1 to 0.4.3. 0.4.3 adds message cards, the packet inspector, image paste fixes, no lost messages on disconnect, a new Linux installer, per-release SBOMs and all five library crates on crates.io. See [Epic 2](Epic-2-Multi-Server-and-Themes). The table below keeps the original scope for reference; what is not yet done (for example the Windows in-game overlay) is listed there.
+
 ## Later: Epics 2 to 6
 
 | Epic | Title | Scope |
@@ -57,7 +61,7 @@ All of this works with unmodified servers; nothing is installed on the server.
 
 ## Planned: Epic 3 (comfort and polish)
 
-Nothing here is built yet. The items are tracked in the "Epic 3" milestone; the overview is [#63](https://github.com/Mumcord/mumcord/issues/63). Everything stays client-only.
+Message cards (#72) and the hidden packet inspector (#60) shipped in 0.4.3 (see below); nothing else here is built yet. The items are tracked in the "Epic 3" milestone; the overview is [#63](https://github.com/Mumcord/mumcord/issues/63). Everything stays client-only.
 
 | Item | Issue |
 |---|---|
@@ -68,12 +72,8 @@ Nothing here is built yet. The items are tracked in the "Epic 3" milestone; the 
 | Public server browser | [#68](https://github.com/Mumcord/mumcord/issues/68) |
 | Do Not Disturb mode | [#69](https://github.com/Mumcord/mumcord/issues/69) |
 | @all and @channel mentions | [#70](https://github.com/Mumcord/mumcord/issues/70) |
-| Message cards: BB code for bot and monitoring messages (also [mumbot #13](https://github.com/Mumcord/mumbot/issues/13)) | [#72](https://github.com/Mumcord/mumcord/issues/72) |
 | mumpeer relay for peer-to-peer connections (a fallback when no direct connection is possible, and a way to hide IP addresses); a separate, optional project: [Mumcord/mumpeer](https://github.com/Mumcord/mumpeer) | [#62](https://github.com/Mumcord/mumcord/issues/62) |
-| Hidden packet inspector for debugging | [#60](https://github.com/Mumcord/mumcord/issues/60) |
 
-Mockup for message cards (planned, not built):
-
-![Message card mockup](https://raw.githubusercontent.com/wiki/Mumcord/mumcord/images/mockups/message-card-dark.png)
+Shipped in 0.4.3: [Message cards](Message-Cards) ([#72](https://github.com/Mumcord/mumcord/issues/72); sending them through the webhook bot is tracked in [mumbot #13](https://github.com/Mumcord/mumbot/issues/13)) and the hidden [Packet inspector](Packet-Inspector) ([#60](https://github.com/Mumcord/mumcord/issues/60)).
 
 Later candidates, not scheduled: mobile apps (Android/iOS) and recording. A web version is not planned. On macOS there is no overlay at all.

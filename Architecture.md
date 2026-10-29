@@ -52,7 +52,7 @@ The interface between UI and engine is documented in `docs/engine-api.md`.
 
 ### Crates on crates.io
 
-Five library crates are published on [crates.io](https://crates.io) with the app version, so other projects (such as [mumbot](https://github.com/Mumcord/mumbot)) can depend on them: `mumcord-protocol`, `mumcord-codec` and `mumcord-audio` are published as of 0.4.2; `mumcord-store` and `mumcord-p2p` follow with 0.4.3. See [Building](Building#publishing-the-library-crates).
+Five library crates are published on [crates.io](https://crates.io) with the app version, so other projects (such as [mumbot](https://github.com/Mumcord/mumbot)) can depend on them: `mumcord-protocol`, `mumcord-codec` and `mumcord-audio` are published as of 0.4.2; `mumcord-store` and `mumcord-p2p` are published as of 0.4.3. All five are on crates.io at 0.4.3. See [Building](Building#publishing-the-library-crates).
 
 ## Audio pipeline
 

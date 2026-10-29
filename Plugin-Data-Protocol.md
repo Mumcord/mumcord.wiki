@@ -1,6 +1,6 @@
 # Plugin data protocol
 
-Mumcord clients talk to each other through Mumble's standard **plugin data** channel (`PluginDataTransmission`, Mumble 1.4 and newer). This page is the overview: what plugin data is, the rules every message follows, and the limits. Each flow and each data packet has its own page, linked below.
+Mumcord clients talk to each other through Mumble's standard **plugin data** channel (`PluginDataTransmission`, Mumble 1.4 and newer). This page is the overview: what plugin data is, the rules every message follows, and the limits. Each flow and each data packet has its own page, linked below. To watch the packets of a running client, use the hidden [Packet inspector](Packet-Inspector).
 
 Audience: developers of bots and integrations. Everything here works on an unmodified, standard Mumble server; Mumcord uses no private protocol extensions and nothing on the server side.
 

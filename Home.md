@@ -30,7 +30,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 
 ## Status
 
-**Early development (alpha, Epic 1).** Expect missing features and rough edges. macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned and show a security warning on first start (see [Privacy and code signing](Privacy-and-Code-Signing)). Epic 1 is delivered in four stages: stage 1a (everyday client) is released as v0.1.0 (alpha), v0.1.1 adds the music quality switch, stage 1b (chat features) is released as v0.2.0, and stages 1c (in-game: window overlay, in-game overlay on Linux, Now gaming, quick settings, positional audio, settings search, accessibility switches) and 1d (Mumcord-to-Mumcord and people: person menu, full profile, friends, history sync, full-size images, 24 languages, privacy step) are released as **v0.3.0**; hotfix **v0.3.1** fixes Music quality packets and chat links on Linux. Epics 2 to 6 (multi-server read-along with shareable themes, comfort, admin, release and auto-update, GIF search) come later. See [Roadmap](Roadmap) and [Features](Features).
+**Early development (alpha, Epic 1).** Expect missing features and rough edges. macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned and show a security warning on first start (see [Privacy and code signing](Privacy-and-Code-Signing)). Epic 1 is delivered in four stages: stage 1a (everyday client) is released as v0.1.0 (alpha), v0.1.1 adds the music quality switch, stage 1b (chat features) is released as v0.2.0, and stages 1c (in-game: window overlay, in-game overlay on Linux, Now gaming, quick settings, positional audio, settings search, accessibility switches) and 1d (Mumcord-to-Mumcord and people: person menu, full profile, friends, history sync, full-size images, 24 languages, privacy step) are released as **v0.3.0**; hotfix **v0.3.1** fixes Music quality packets and chat links on Linux. Epic 2 is released as 0.4.0 with fix releases up to **0.4.3** (message cards, packet inspector, no lost messages on disconnect, image paste fixes). Epics 2 to 6 (multi-server read-along with shareable themes, comfort, admin, release and auto-update, GIF search) come later. See [Roadmap](Roadmap) and [Features](Features).
 
 ## Where to go next
 
@@ -39,7 +39,8 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | See what Mumcord can do | [Features](Features) |
 | See what is built, next and later | [Roadmap](Roadmap) |
 | See what Epic 1 (stages 1a to 1d) delivered | [Epic 1: Foundation](Epic-1-Foundation) |
-| See what is in Epic 2 (released as 0.4.0, fixes in 0.4.1) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
+| See what is in Epic 2 (released as 0.4.0, fixes up to 0.4.3) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
+| Post status messages as cards | [Message cards](Message-Cards) |
 | Try a test build | [Installation](Installation) |
 | Fix a problem (push-to-talk, overlay, dropping images, keyring, certificates) | [Troubleshooting](Troubleshooting) |
 | Read about privacy and code signing | [Privacy and code signing](Privacy-and-Code-Signing) |

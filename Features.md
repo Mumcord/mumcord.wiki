@@ -47,6 +47,8 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **@mentions:** typing `@` autocompletes names. A message that mentions you is highlighted and notifies you, with a ping sound; each part has a switch. Other clients see plain `@Name`.
 - **Spotify cards:** like YouTube and Twitch, the player loads only after a click.
 - **Image viewer** with zoom for inline images.
+- **Message cards (0.4.3):** bots and people can post a compact card with a title, a status colour, an icon, formatted text, an image and a link. Official Mumble clients see readable text. See [Message cards](Message-Cards).
+- **Pasting images (0.4.3):** images from the clipboard, including screenshot tools such as Spectacle, and image files copied in the file manager can be pasted into the message input.
 - **GIF links with favorites:** GIFs from links are shown inline, labeled "via GIPHY" or "via Tenor", and can be saved to a favorites list. There is no GIF search; that is Epic 6.
 
 ### In-game and people (stages 1c and 1d, v0.3.0)
@@ -148,14 +150,14 @@ Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and
 Full details on the [Roadmap](Roadmap) page.
 
 - **Epic 2** also takes over what did not make v0.3.0: the Windows in-game overlay, HDR10 overlay colours, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so the Beta features can leave Beta.
-- **Planned: Epic 3** (comfort and polish) is listed on the [Roadmap](Roadmap#planned-epic-3-comfort-and-polish). None of it is built yet.
+- **Planned: Epic 3** (comfort and polish) is listed on the [Roadmap](Roadmap#planned-epic-3-comfort-and-polish). Message cards and the packet inspector from that list shipped in 0.4.3; the rest is not built yet.
 - **Later (Epics 2 to 6; Epic 2 includes shareable themes):** see the table below.
 
 | Status | When | What |
 |---|---|---|
 | Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1), stage 1b chat features (v0.2.0), stages 1c and 1d (v0.3.0) | Everything described above |
 | Later | Epic 2 | Multi-server read-along (connect to several servers at once), custom shareable themes (config string with a preview card in chat) and the v0.3.0 carry-overs (Windows in-game overlay, "Join channel" for friends on another server, more) |
-| Planned | Epic 3 | Comfort and polish ([overview #63](https://github.com/Mumcord/mumcord/issues/63)): global hotkeys, full tray menu, import from the official client, whisper/shout, public server browser, Do Not Disturb, @all and @channel mentions, message cards, a mumpeer relay for peer-to-peer connections, a packet inspector. See [Roadmap](Roadmap#planned-epic-3-comfort-and-polish) |
+| Planned | Epic 3 | Comfort and polish ([overview #63](https://github.com/Mumcord/mumcord/issues/63)): global hotkeys, full tray menu, import from the official client, whisper/shout, public server browser, Do Not Disturb, @all and @channel mentions, a mumpeer relay for peer-to-peer connections. Message cards and the packet inspector are built (0.4.3). See [Roadmap](Roadmap#planned-epic-3-comfort-and-polish) |
 | Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
 | Later | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports, store/package listings |
 | Later | Epic 6 | GIF search |

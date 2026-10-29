@@ -28,7 +28,7 @@ Clicks already pass through the window overlay, but KDE on Wayland does not let 
 
 ## Dropping images
 
-Drop images onto the **message box** (the text input at the bottom of the chat), not onto the message list. A dropped image then appears in a preview tray above the input; you can drop or paste several, then send. If a drop does nothing, paste the image with Ctrl+V instead.
+Drop images onto the **message box** (the text input at the bottom of the chat), not onto the message list. A dropped image then appears in a preview tray above the input; you can drop or paste several, then send. If a drop does nothing, paste the image with Ctrl+V instead. Since 0.4.3 pasting works for screenshot tools such as Spectacle and for image files copied in the file manager (regular image files up to 25 MB).
 
 ## Ctrl+R does not reload the app
 
@@ -99,9 +99,18 @@ Windows builds are unsigned (macOS builds are signed and notarized since 0.4.1).
 
 ## Known issues
 
-- Pasting an image from the clipboard into the message box does not work yet ([#50](https://github.com/Mumcord/mumcord/issues/50)). Drop the image onto the message box instead (see Dropping images above).
-- Disconnecting can drop messages that are still waiting in the rate-limited send queue ([#74](https://github.com/Mumcord/mumcord/issues/74)). Wait until a message appears in the chat before you disconnect.
+- No known issues are listed for 0.4.3. Pasting images ([#50](https://github.com/Mumcord/mumcord/issues/50)) and messages lost on disconnect ([#74](https://github.com/Mumcord/mumcord/issues/74)) are fixed in 0.4.3: the connection now sends what is queued first, for at most 2 seconds, and quitting waits for it.
+
+## Connection banner
+
+The "couldn't connect" banner hides by itself after 60 seconds (hovering over it or focusing it pauses the timer) or when you click the close button. It comes back only for a new failure, and the server icon keeps showing the failed connection.
+
+## Debugging plugin data
+
+For problems between Mumcord clients (a screen share or watch party a late joiner does not see, history sync that does not arrive) the hidden [Packet inspector](Packet-Inspector) shows what was sent and received. Check an export before you post it: it can contain names and chat text.
 
 ## Reporting a problem
 
-Open an issue at <https://github.com/Mumcord/mumcord/issues> with your OS, desktop (and Wayland/X11 on Linux), server version, and the diagnostic file. Never post passwords or your identity file.
+Open an issue at <https://github.com/Mumcord/mumcord/issues> with the app version (Settings, About; the diagnostic file has it too), your OS, desktop (and Wayland/X11 on Linux), server version, and the diagnostic file. Never post passwords or your identity file.
+
+Release builds show their version, for example `0.4.3`. Builds from CI show `dev~<short commit>` and local builds `dev~YYYYMMDD` (plus `-dirty` with uncommitted changes); report that exact text. A dev build does not check for updates.

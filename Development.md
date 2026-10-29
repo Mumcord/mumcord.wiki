@@ -18,7 +18,7 @@
 | `tools/netsim` | Network-fault proxy for tests |
 | `specs/` | Specifications, brainstorming files, task lists, implementation reports |
 | `docs/` | `engine-api.md`: the contract between UI and engine |
-| `scripts/` | `generate-notices.sh`, `smoke/` packaging smoke test, `mumbot.env` and `fetch-mumbot.sh` (the pinned test bot) |
+| `scripts/` | `generate-notices.sh`, `license-tools.env`, `smoke/` packaging smoke test, `mumbot.env` and `fetch-mumbot.sh` (the pinned test bot) |
 
 ## Spec-driven workflow
 
@@ -58,7 +58,7 @@ The project ships two Claude Code skills for this: `/spec` (brainstorming to spe
 
 ## Releasing
 
-Releases are built from tags. Bump the version (`package.json`, `package-lock.json`, `Cargo.toml`, `Cargo.lock`), merge that through a pull request into `main`, then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag against the versions, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, and creates a draft GitHub Release with the files and `SHA256SUMS`. Review and publish the draft by hand. The workflow also publishes the library crates to crates.io (see [Building](Building#publishing-the-library-crates)). The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
+Releases are built from tags, and the version comes from the tag at build time (see [Building](Building#versions)). The release pull request only edits `CHANGELOG.md` (the release date) and, for a feature release, the release notes block in `release.yml`. Merge it into `main`, then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag, generates the third-party notices, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, generates a software bill of materials (SBOM) per package type, and creates a draft GitHub Release with the files, the SBOMs and `SHA256SUMS`, with build provenance attestations. Review and publish the draft by hand. CI also checks that the smoke-test seeder's lock file (`scripts/smoke/seed/Cargo.lock`) is current. The workflow also publishes the library crates to crates.io (see [Building](Building#publishing-the-library-crates)). The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
 
 ## Local test servers (testenv)
 

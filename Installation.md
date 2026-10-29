@@ -4,7 +4,7 @@ Mumcord is in early development. macOS builds are signed and notarized since 0.4
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. **[v0.4.2](https://github.com/Mumcord/mumcord/releases/tag/v0.4.2) is the current release** (a fix release on top of 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. **[v0.4.3](https://github.com/Mumcord/mumcord/releases/tag/v0.4.3) is the current release** (it follows 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|
@@ -12,7 +12,7 @@ Releases are built from version tags (see Releasing in [Development](Development
 | Windows | `*.exe` (installer) |
 | macOS | `*.dmg`, universal (Apple Silicon and Intel) |
 
-Each release also has a `SHA256SUMS` file. To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created.
+Each release also has a `SHA256SUMS` file and, per package type, a software bill of materials (`mumcord-<version>-<platform>.cdx.json`, CycloneDX format). To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created.
 
 ### Test builds from branches
 
@@ -34,7 +34,7 @@ A signed Windows installer and auto-update are planned (Epic 5).
 
     curl -fsSL https://github.com/Mumcord/mumcord/releases/latest/download/install.sh | sh
 
-It installs the package for your distribution (`.deb`, `.rpm`, or the AUR package `mumcord-bin` on Arch when `paru` or `yay` is installed and the AUR has it). Anywhere else, or if the AUR package is not available, it falls back to the AppImage. Whenever the AppImage is installed, it checks for H.264 video support (see below). **In preparation for 0.4.3:** the installer has a new look (banner, numbered steps with a download spinner, a summary at the end, plain text in logs and pipes); it no longer asks about gst-libav when it is already installed, and when it is missing it asks whether to install it right away. To remove Mumcord, add `-s -- --uninstall` after `sh`.
+It installs the package for your distribution (`.deb`, `.rpm`, or the AUR package `mumcord-bin` on Arch when `paru` or `yay` is installed and the AUR has it). Anywhere else, or if the AUR package is not available, it falls back to the AppImage. Whenever the AppImage is installed, it checks for H.264 video support (see below). Since 0.4.3 the installer has a new look (a Mumcord banner, numbered steps with a download spinner, success and warning marks and a summary at the end; plain text in logs, pipes, with `NO_COLOR` or `TERM=dumb`). It no longer asks about gst-libav when it is already installed, and when it is missing it asks whether to install it right away. To remove Mumcord, add `-s -- --uninstall` after `sh`.
 
 ### AppImage
 
