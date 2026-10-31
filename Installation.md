@@ -26,7 +26,7 @@ These apply to builds that are not signed. Today that is Windows; macOS builds f
 - **macOS:** only for builds older than 0.4.1. Gatekeeper blocks the app on first launch; open it via right-click, "Open" in Finder, or allow it under System Settings, Privacy & Security. From 0.4.1 on there is no warning.
 - **Linux:** no warning. Make the AppImage executable first.
 
-A signed Windows installer and auto-update are planned (Epic 5).
+A signed Windows installer is planned (Epic 6). The in-app updater is planned in Epic 3 ([#168](https://github.com/Mumcord/mumcord/issues/168)).
 
 ## Linux
 

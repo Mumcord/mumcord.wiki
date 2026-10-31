@@ -56,7 +56,7 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
   - Pasting copied image data and files works on Linux AppImage builds.
   - Compact layout fixes for theme cards, message cards and image transfers.
 - **Pasting images (0.4.3):** images from the clipboard, including screenshot tools such as Spectacle, and image files copied in the file manager can be pasted into the message input.
-- **GIF links with favorites:** GIFs from links are shown inline, labeled "via GIPHY" or "via Tenor", and can be saved to a favorites list. There is no GIF search; that is Epic 6.
+- **GIF links with favorites:** GIFs from links are shown inline, labeled "via GIPHY" or "via Tenor", and can be saved to a favorites list. There is no GIF search; that is planned for later (Epic future).
 
 ### In-game and people (stages 1c and 1d, v0.3.0)
 
@@ -161,15 +161,16 @@ Full details on the [Roadmap](Roadmap) page.
 
 - **Epic 2** also takes over what did not make v0.3.0: the Windows in-game overlay, HDR10 overlay colours, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so the Beta features can leave Beta.
 - **Planned: Epic 3** (comfort and polish) is listed on the [Roadmap](Roadmap#planned-epic-3-comfort-and-polish). Message cards and the packet inspector from that list shipped in 0.4.3; the rest is not built yet. See [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish) for every item with mockups.
-- **Later (Epics 2 to 6; Epic 2 includes shareable themes):** see the table below.
+- **Later (Epics 2 to 6 and Epic future; Epic 2 includes shareable themes):** see the table below.
 
 | Status | When | What |
 |---|---|---|
 | Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1), stage 1b chat features (v0.2.0), stages 1c and 1d (v0.3.0) | Everything described above |
 | Later | Epic 2 | Multi-server read-along (connect to several servers at once), custom shareable themes (config string with a preview card in chat) and the v0.3.0 carry-overs (Windows in-game overlay, "Join channel" for friends on another server, more) |
 | Planned | Epic 3 | Comfort and polish ([overview #63](https://github.com/Mumcord/mumcord/issues/63)): global hotkeys, full tray menu, import from the official client, whisper/shout, public server browser, Do Not Disturb, @all and @channel mentions, a mumpeer relay for peer-to-peer connections. Message cards and the packet inspector are built (0.4.3). See [Roadmap](Roadmap#planned-epic-3-comfort-and-polish) |
-| Later | Epic 4 | Admin features: ACL/permission editing, bans, channel management |
-| Later | Epic 5 | Release and distribution: signed installers, auto-update, opt-in crash reports, store/package listings |
-| Later | Epic 6 | GIF search |
+| Later | Epic 4 | Admin features: permission-aware admin actions, channel management, ACL and group editor, kick and ban with ban list, registered users, server-side mute/deafen ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
+| Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
+| Later | Epic 6 | Release and distribution: signed installers, opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |
+| Later | Epic future | GIF search and other later ideas |
 
-The roadmap is a proposal in `specs/01-foundation-specification.md` (section 14) and may change. Mobile apps and a web version are not planned for now. Nothing server-side will ever be required.
+The roadmap is a proposal in `specs/01-foundation-specification.md` (section 14) and may change. A web version is not planned. Nothing server-side will ever be required.

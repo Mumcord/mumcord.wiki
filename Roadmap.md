@@ -17,7 +17,7 @@ Released as v0.1.0 (alpha). The complete everyday client: connection and certifi
 
 Released as v0.2.0 (AGPL-3.0; earlier versions were MIT). Richer chat, with external content handled privately. Link previews and external images share one privacy switch (on by default; switchable in the first-start wizard and in settings; no previews for private or LAN addresses). See [Features](Features).
 - Code highlighting and a formatting toolbar with shortcuts; link previews; YouTube, Twitch and Spotify cards (players load only after a click); external images inline, with an image viewer with zoom.
-- GIF links with a favorites list, labeled "via GIPHY" or "via Tenor". There is no GIF search in this stage; search is Epic 6.
+- GIF links with a favorites list, labeled "via GIPHY" or "via Tenor". There is no GIF search in this stage; search is planned for later (Epic future).
 - Dismiss (x) on cards with cache clean-up after a set number of days and optional automatic chat history deletion.
 - @mentions with autocomplete, ping sound and switches; manual voice activation threshold; "Now playing" status (Linux and Windows, not macOS).
 - Inline play limits differ per platform (some players only play after opening them).
@@ -49,15 +49,16 @@ All of this works with unmodified servers; nothing is installed on the server.
 
 Released as 0.4.0, with fix releases 0.4.1 to 0.4.3. 0.4.3 adds message cards, the packet inspector, image paste fixes, no lost messages on disconnect, a new Linux installer, per-release SBOMs and all five library crates on crates.io. See [Epic 2](Epic-2-Multi-Server-and-Themes). The table below keeps the original scope for reference; what is not yet done (for example the Windows in-game overlay) is listed there.
 
-## Later: Epics 2 to 6
+## Later: Epics 2 to 6 and Epic future
 
 | Epic | Title | Scope |
 |---|---|---|
 | 2 | Multi-server read-along + shareable themes | Connect to several servers at once and read along on all of them; custom themes with colour settings and presets, shareable as a config string that shows a theme preview card in the chat with one-click import; carried over from Epic 1 (not in v0.3.0): Windows in-game overlay (graphics hook), in-game overlay colours on HDR10 screens, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so positional audio, plugins and full-size images can leave Beta. Also planned: connection quality of other people and yourself (ping, packet loss, bandwidth) in the person menu and profile, with an optional signal icon; styled dropdowns that match the theme everywhere; settings inputs aligned consistently on the right; a slim progress bar under a chat image while its full-size version loads; full-size images sent over direct peer-to-peer connections between Mumcord users (IPv6, router port mapping or the local network; no STUN or other external server), with fallback to the current transfer and a settings switch to turn direct connections off; only the in-game overlay stays, the window overlay is removed completely; a fix for games crashing when Mumcord closes while the in-game overlay is on. At the end of Epic 2, both as Beta: YouTube watch party (watch a video in sync in a channel) and screen sharing between Mumcord users (needs a direct connection) |
 | 3 | Comfort and polish | Planned, see the list below |
-| 4 | Admin features | ACL/permission editing, bans, channel management |
-| 5 | Release and distribution | Signed installers, auto-update, opt-in crash reports, store/package listings |
-| 6 | GIF search | Search for GIFs from the chat input |
+| 4 | Admin features | Permission-aware admin actions, channel management, channel passwords, ACL and group editor, kick and ban with ban list, moving users, registered users, server-side mute/deafen, local audit log ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
+| 5 | Android and iOS app | Mumcord on phones and tablets: TestFlight and APK builds first ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
+| 6 | Release and distribution | Signed installers, opt-in crash reports, store/package listings and app store publishing: Flathub ([#178](https://github.com/Mumcord/mumcord/issues/178)), Google Play, App Store and F-Droid ([#245](https://github.com/Mumcord/mumcord/issues/245)) |
+| Future | Later ideas | GIF search from the chat input and other ideas without a schedule |
 
 ## Upcoming: 0.4.4
 
@@ -92,4 +93,4 @@ Message cards (#72) and the hidden packet inspector (#60) shipped in 0.4.3 (see 
 
 Shipped in 0.4.3: [Message cards](Message-Cards) ([#72](https://github.com/Mumcord/mumcord/issues/72); sending them through the webhook bot is tracked in [mumbot #13](https://github.com/Mumcord/mumbot/issues/13)) and the hidden [Packet inspector](Packet-Inspector) ([#60](https://github.com/Mumcord/mumcord/issues/60)).
 
-Later candidates, not scheduled: mobile apps (Android/iOS) and recording. A web version is not planned. On macOS there is no overlay at all.
+Later candidates, not scheduled (Epic future): GIF search and recording. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.
