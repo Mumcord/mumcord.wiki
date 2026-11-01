@@ -40,7 +40,7 @@ Like everything in Mumcord, this stays client-only and works with unmodified Mum
 | **Link menu:** right-click a link for "Copy link" and "Open link". | Done |
 | **Instant send feedback:** the input clears at once and the message shows greyed out until confirmed; on failure it offers Retry / Delete and keeps your text. | Done |
 | **Dismissible welcome message and channel description,** remembered per server and channel; they return when the text changes. | Done |
-| **Apps menu** next to the image button in the composer: "Share screen" and "Watch together". | Done |
+| **Apps menu** next to the image button in the composer: "Share screen" and "Watch together". This is the only place to start a share. | Done |
 
 ## Audio
 
@@ -63,14 +63,14 @@ Like everything in Mumcord, this stays client-only and works with unmodified Mum
 |---|---|
 | **Watch party:** watch a YouTube video in sync in a channel. It starts paused at 0:00, has a shared playlist everyone can add to, and newcomers are told about a running party within about two seconds. | Done |
 | **Loopback player:** YouTube blocks the app's internal address, so Mumcord plays videos from a tiny page served only on your own computer (127.0.0.1, random port and token). Twitch is untested. | Done |
-| **Floating widgets:** a watched screen share or a watch party opens in its own widget inside the app window. Drag it, resize it, collapse it or close it; position and size are remembered. | Done |
+| **Floating widgets (replaced in 0.5.0):** a watched share or party first opened in a widget inside the window. Since 0.5.0 both open in the main column, with an optional pop-out window. See [Watch party and screen sharing](Watch-Party-and-Screen-Share). | Replaced |
 | **Activity banners:** a slim banner at the top of the channel chat shows a running share or party with a "Watch" / "Join" button. | Done |
 | **Activity sounds:** short sounds when a party or share starts, someone joins or leaves, or someone watches your share, each with its own switch. | Done |
-| **Sharing warning:** a red bar "You are sharing your screen" with an End button above your user panel, and a red "Live" ring on your avatar. | Done |
+| **Sharing warning:** a red "Live" ring on your avatar. Since 0.5.0 the red bar is replaced by a control bar at the top of the chat. | Done |
 | **Screen sharing** between Mumcord users (VP9 video, optional sound). Linux X11 and Wayland capture work and were tested with several viewers. Windows and macOS capture are included, with sound of the shared window or app (Windows 10 version 2004 or newer, macOS 13 or newer). | Done |
 | **Direct connections** between Mumcord users: encrypted peer-to-peer, asked once before first use, also used for full-size images. | Done |
 
-**Known limit of screen sharing:** it needs a direct connection between the two people. Mumcord uses IPv6, router port mapping (UPnP, NAT-PMP, PCP) and the local network, and deliberately has no relay server, because Mumcord stays client-only. People behind carrier-grade NAT (common on mobile and some home connections) may not get a direct connection; "Watch" is then disabled and the reason is shown.
+**Known limit of screen sharing:** without a community relay it needs a direct connection between the two people. Mumcord uses IPv6, router port mapping (UPnP, NAT-PMP, PCP) and the local network, and has no relay of its own. Since 0.5.0 a server's community can run an optional relay (see [Community relay](Community-Relay)). People behind carrier-grade NAT (common on mobile and some home connections) may not get a direct connection; "Watch" is then disabled and the reason is shown.
 
 ## Installation and packaging
 

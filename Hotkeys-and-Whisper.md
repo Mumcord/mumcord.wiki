@@ -1,0 +1,27 @@
+# Global hotkeys, whisper and shout
+
+## Global hotkeys
+
+**Settings > Hotkeys** has keys beyond push-to-talk: mute microphone, deafen, Do Not Disturb, join / leave voice, switch voice server, switch to a channel (also on another connected server), back to previous channel, show / hide the member column, open quick settings and open Mumcord. Nothing is set by default, and keys apply on every server.
+
+![Hotkeys settings](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/settings-hotkeys-dark.png)
+
+- Click a key field and press the combination. **Esc** cancels, **Backspace** clears.
+- A combination already in use shows a conflict with **Assign here**, which moves it.
+- Mumcord's own shortcuts (Ctrl+Shift+M, Ctrl+Shift+N, Ctrl+K, Ctrl+F, Ctrl+W) are refused.
+- **Reset all hotkeys** clears them.
+- Keys work in the background on Windows, macOS and X11. On Wayland the desktop asks once to allow them; compatibility mode (X11) is the fallback. Without background support they work only while the Mumcord window is in front.
+
+## Whisper and shout
+
+Talk to chosen people, or to everyone in a channel (optionally with sub-channels, linked channels or one group), without moving there.
+
+![Whisper and shout targets](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/whisper-setup-dark.png)
+
+- Set targets in **Settings > Voice > Whisper and shout targets**, or use **Whisper to…** in the menu of a person or channel. Each target can get a hold-to-talk key.
+- While you whisper, a banner above the chat says to whom, with **Stop**.
+- People who whisper or shout to you are marked in the channel tree and member list.
+- It uses Mumble's standard voice targets, so it works on any Mumble server and with the official client. The server's Whisper permission is respected.
+- On native Wayland sessions the target keys are not available yet; compatibility mode offers them.
+
+![Whispering](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/whisper-live-dark.png)

@@ -6,6 +6,9 @@ Mumcord has no telemetry and sends no automatic crash reports. Its network conne
 
 - Privacy statement: [PRIVACY.md](https://github.com/Mumcord/mumcord/blob/main/PRIVACY.md)
 - Link previews and external images share one switch (on by default, never for private or LAN addresses).
+- **Updates** (0.5.0): Mumcord asks for new versions on start and every 12 hours. Set **Off** in Settings > Updates to contact nothing. See [Updates](Updates).
+- **Public server browser:** the list loads only when you open it. See [Public server browser](Server-Browser).
+- **Peer-to-peer:** choose direct, relay or off, and hide your IP address with a relay. See [Community relay](Community-Relay).
 - History sync, sharing of full-size images and positional audio can each be switched off in settings.
 
 ## Code signing

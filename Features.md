@@ -2,7 +2,20 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, current release 0.4.2) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish) and what is planned. Features marked Beta depend on the game and may change.
+
+## New in 0.5.0
+
+- [Public server browser](Server-Browser) and import from the official Mumble client.
+- [Notification centre](Notifications-and-Do-Not-Disturb), Do Not Disturb and a full tray menu.
+- [Private message rules, blocking](Blocking-and-Private-Messages) and a Messages overview.
+- [Global hotkeys, whisper and shout](Hotkeys-and-Whisper).
+- [Channel audio profiles, low-latency mode](Channel-Audio-Profiles) and quick audio popovers.
+- [Community relay](Community-Relay) for peer-to-peer features, with an option to hide your IP address.
+- [Redesigned settings and setup wizard](Settings-and-Setup-Wizard), identity manager and server info panel.
+- [Watch party and screen sharing](Watch-Party-and-Screen-Share) in the main window, with a pop-out window and Full HD sharing.
+- [In-app updates](Updates), a licences window and a new logo.
+- `@all` and `@channel` mentions, an inline audio player and music cards for links.
 
 ## Servers and connection
 
@@ -14,7 +27,8 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - A fresh connect is **read-only** by default: you land in the default channel, muted and deafened. Chat works; you join voice by joining a channel on purpose. When you join, Mumcord restores your last mute and deafen setting. The setting **"Connect muted until I join a channel"** (on by default) controls this.
 - After a restart, Mumcord offers a prompt above the chat to rejoin the voice channel you were in last on that server.
 - The user panel has two rows: your name is never cut off, and the microphone button fills live with your input level. A Disconnect button leaves the server.
-- One server connected at a time. **Planned (Epic 2):** several servers at once to read along on all of them.
+- Several servers can be connected at once to read along on all of them; one is your voice server.
+- A search button in the server bar opens the [public server browser](Server-Browser).
 
 ## Channels and chat
 
@@ -48,7 +62,7 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **Spotify cards:** like YouTube and Twitch, the player loads only after a click.
 - **Image viewer** with zoom for inline images.
 - **Message cards (0.4.3):** bots and people can post a compact card with a title, a status colour, an icon, formatted text, an image and a link. Official Mumble clients see readable text. See [Message cards](Message-Cards).
-- **Upcoming in 0.4.4 (in development, not released yet):**
+- **Added in 0.4.4:**
   - Copy selected text with the right-click menu or Ctrl+C; the selection stays visible while the menu is open.
   - Right-click an image: Copy image, Save image, Copy image address, Open in image viewer (images above 50 MB are refused with a message).
   - Code blocks have Copy and Download buttons and are highlighted in the language written after the fence (for example `sql`, `rust`, `php`, `hex`); the language is kept in a `data-mumcord-lang` marker that standard servers pass through. See `docs/code-blocks.md` in the repository.
@@ -93,7 +107,7 @@ Tested with 1000 people in 305 channels:
 ## Voice and audio
 
 - Voice activation (default) or push-to-talk.
-- Noise suppression (AI-based), echo cancellation and automatic input gain; each can be switched off in settings.
+- Noise suppression in four levels (Light, Standard, Advanced AI, Off), echo cancellation and automatic input gain; each can be switched off in settings.
 - Device selection without reconnecting, live level meter and a microphone test that plays your own voice back.
 - Automatic audio quality: the highest bitrate the server allows, lowered when packet loss rises and raised again when it recovers. Adaptive jitter buffer for low delay on stable connections.
 - Encrypted UDP voice with automatic fallback to TCP tunnelling.
@@ -101,7 +115,9 @@ Tested with 1000 people in 305 channels:
 - **Music quality switch** (v0.1.1) allows higher bitrates for sharing music.
 - **Manual voice activation threshold** instead of the automatic one.
 - **"Now playing" status:** share what you are listening to (Linux and Windows; not macOS).
-- **Real-time audio scheduling (0.4.4, upcoming):** capture and playback threads ask for real-time priority (rtkit on Linux, MMCSS on Windows, a time-constraint policy on macOS), so voice crackles less under heavy CPU load. A buffer under- or overrun no longer restarts the audio stream. Connection info shows dropouts, late frames, concealed frames, jitter-buffer delay, processing time and whether real-time audio is on.
+- **Real-time audio scheduling (0.4.4):** capture and playback threads ask for real-time priority (rtkit on Linux, MMCSS on Windows, a time-constraint policy on macOS), so voice crackles less under heavy CPU load. A buffer under- or overrun no longer restarts the audio stream. Connection info shows dropouts, late frames, concealed frames, jitter-buffer delay, processing time and whether real-time audio is on.
+- Audio per channel (Voice, Music and Jam presets), low-latency mode and a voice quality quick panel: [Channel audio profiles](Channel-Audio-Profiles).
+- Whisper and shout: [Hotkeys and whisper](Hotkeys-and-Whisper).
 - Short, subtle sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a hang-up sound when you disconnect), toggled per event. No text-to-speech.
 
 ### Push-to-talk
@@ -129,11 +145,11 @@ Tested with 1000 people in 305 channels:
 
 ## Window, tray and notifications
 
-- Tray icon showing connection and talk state, with Show, Mute, Deafen and Quit.
+- Tray icon showing connection and talk state, with every connected server, Mute, Deafen, Do Not Disturb, a voice-server switcher, Show and Quit.
 - Closing the window while connected asks once whether to minimize to tray or quit, with "Remember my choice".
 - **Message notifications** for new messages in channels you receive (your own and followed channels) and in private chats, except the chat on screen. In Settings, Sounds & notifications choose **In-app** (a toast at the bottom right while Mumcord is in front), **Desktop** (a system notification), **Both** or **Off**. Clicking a notification opens that chat. Bursts are grouped per channel. Message content is never written to logs.
 - **Start at login:** the first-start wizard asks, and Settings has the same switch (off by default) plus **Start minimized** (on by default), which goes straight to the tray.
-- **Planned (Epic 3):** full tray menu ([#65](https://github.com/Mumcord/mumcord/issues/65)), global hotkeys beyond push-to-talk ([#64](https://github.com/Mumcord/mumcord/issues/64)), Do Not Disturb mode ([#69](https://github.com/Mumcord/mumcord/issues/69)).
+- **Since 0.5.0:** a [notification centre](Notifications-and-Do-Not-Disturb) (bell in the chat header), Do Not Disturb, a full tray menu and [global hotkeys](Hotkeys-and-Whisper).
 
 ![Notification toast](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/notification-toast.png)
 
@@ -147,27 +163,31 @@ Tested with 1000 people in 305 channels:
 ## Diagnostics and privacy
 
 - "Save diagnostic file" writes app version, OS, audio devices, connection statistics and recent log lines. It contains no chat contents, passwords, certificates or personal data.
-- **Clear cache (0.4.4, upcoming):** Settings, Privacy shows the size of the link preview and image cache, the web engine cache and temporary files, with a Clear cache button and per-category checkboxes. Chat history, settings, servers, certificates, friends and notes are never touched.
-- **History sync respects deletion (0.4.4, upcoming):** history you cleared does not come back from other users' copies.
+- **Clear cache (0.4.4):** Settings, Privacy shows the size of the link preview and image cache, the web engine cache and temporary files, with a Clear cache button and per-category checkboxes. Chat history, settings, servers, certificates, friends and notes are never touched.
+- **History sync respects deletion (0.4.4):** history you cleared does not come back from other users' copies.
 - No telemetry and no automatic crash reports.
+
+## Watch party and screen sharing
+
+See [Watch party and screen sharing](Watch-Party-and-Screen-Share). Start them from the **Apps** menu in the message composer.
 
 ## Platforms
 
-Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer and a universal DMG (Apple Silicon and Intel). See [Installation](Installation).
+Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer, a portable Windows zip and a universal DMG (Apple Silicon and Intel). Mumcord can [update itself](Updates). See [Installation](Installation).
 
 ## Coming soon
 
 Full details on the [Roadmap](Roadmap) page.
 
 - **Epic 2** also takes over what did not make v0.3.0: the Windows in-game overlay, HDR10 overlay colours, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so the Beta features can leave Beta.
-- **Planned: Epic 3** (comfort and polish) is listed on the [Roadmap](Roadmap#planned-epic-3-comfort-and-polish). Message cards and the packet inspector from that list shipped in 0.4.3; the rest is not built yet. See [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish) for every item with mockups.
+- **Epic 3** (comfort and polish) shipped in 0.5.0. See [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish).
 - **Later (Epics 2 to 6 and Epic future; Epic 2 includes shareable themes):** see the table below.
 
 | Status | When | What |
 |---|---|---|
 | Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1), stage 1b chat features (v0.2.0), stages 1c and 1d (v0.3.0) | Everything described above |
 | Later | Epic 2 | Multi-server read-along (connect to several servers at once), custom shareable themes (config string with a preview card in chat) and the v0.3.0 carry-overs (Windows in-game overlay, "Join channel" for friends on another server, more) |
-| Planned | Epic 3 | Comfort and polish ([overview #63](https://github.com/Mumcord/mumcord/issues/63)): global hotkeys, full tray menu, import from the official client, whisper/shout, public server browser, Do Not Disturb, @all and @channel mentions, a mumpeer relay for peer-to-peer connections. Message cards and the packet inspector are built (0.4.3). See [Roadmap](Roadmap#planned-epic-3-comfort-and-polish) |
+| Built | Epic 3 (0.5.0) | Comfort and polish: see [Epic 3](Epic-3-Comfort-and-Polish) |
 | Later | Epic 4 | Admin features: permission-aware admin actions, channel management, ACL and group editor, kick and ban with ban list, registered users, server-side mute/deafen ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
 | Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
 | Later | Epic 6 | Release and distribution: signed installers, opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |

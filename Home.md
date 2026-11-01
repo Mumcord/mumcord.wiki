@@ -30,7 +30,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 
 ## Status
 
-**Early development (alpha, Epic 1).** Expect missing features and rough edges. macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned and show a security warning on first start (see [Privacy and code signing](Privacy-and-Code-Signing)). Epic 1 is delivered in four stages: stage 1a (everyday client) is released as v0.1.0 (alpha), v0.1.1 adds the music quality switch, stage 1b (chat features) is released as v0.2.0, and stages 1c (in-game: window overlay, in-game overlay on Linux, Now gaming, quick settings, positional audio, settings search, accessibility switches) and 1d (Mumcord-to-Mumcord and people: person menu, full profile, friends, history sync, full-size images, 24 languages, privacy step) are released as **v0.3.0**; hotfix **v0.3.1** fixes Music quality packets and chat links on Linux. Epic 2 is released as 0.4.0 with fix releases up to **0.4.3** (message cards, packet inspector, no lost messages on disconnect, image paste fixes). **0.4.4 is upcoming (in development, not released yet)**: faster GIFs, copy and save for text and images, code block buttons and language highlighting, a Clear cache button, history sync that respects deleted history and real-time audio scheduling. Epic 3 (comfort and polish) is planned; see [Epic 3](Epic-3-Comfort-and-Polish). Epics 2 to 6 (multi-server read-along with shareable themes, comfort, admin, release and auto-update, GIF search) come later. See [Roadmap](Roadmap) and [Features](Features).
+**Early development (alpha).** Expect rough edges. The current release is **0.5.0**, which delivers Epic 3 (comfort and polish): a public server browser, notification centre, Do Not Disturb, blocking, global hotkeys, whisper and shout, channel audio profiles, a community relay, a redesigned settings window and setup wizard, a reworked watch party and screen share (with pop-out and Full HD), in-app updates and a new logo. Earlier: Epic 1 (v0.1.0 to v0.3.1) and Epic 2 (0.4.0 to 0.4.4: multi-server, themes, message cards, packet inspector). macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned and show a security warning on first start (see [Privacy and code signing](Privacy-and-Code-Signing)). See [Roadmap](Roadmap) and [Features](Features).
 
 ## Where to go next
 
@@ -39,8 +39,17 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | See what Mumcord can do | [Features](Features) |
 | See what is built, next and later | [Roadmap](Roadmap) |
 | See what Epic 1 (stages 1a to 1d) delivered | [Epic 1: Foundation](Epic-1-Foundation) |
-| See what is in Epic 2 (released as 0.4.0, fixes up to 0.4.3; 0.4.4 is upcoming) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
-| See the planned Epic 3 (comfort and polish) with mockups | [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish) |
+| See what is in Epic 2 (released as 0.4.0, fixes up to 0.4.4) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
+| See what Epic 3 (comfort and polish, 0.5.0) delivered | [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish) |
+| Update Mumcord | [Updates](Updates) |
+| Find a server | [Public server browser](Server-Browser) |
+| Handle notifications and Do Not Disturb | [Notifications and Do Not Disturb](Notifications-and-Do-Not-Disturb) |
+| Control who can message me, block people | [Blocking and private messages](Blocking-and-Private-Messages) |
+| Set hotkeys, whisper and shout | [Hotkeys and whisper](Hotkeys-and-Whisper) |
+| Set audio per channel, low latency | [Channel audio profiles](Channel-Audio-Profiles) |
+| Hide my IP address, use a relay | [Community relay](Community-Relay) |
+| Use settings, the wizard, import from Mumble | [Settings and setup wizard](Settings-and-Setup-Wizard) |
+| Watch videos together or share my screen | [Watch party and screen sharing](Watch-Party-and-Screen-Share) |
 | Post status messages as cards | [Message cards](Message-Cards) |
 | Try a test build | [Installation](Installation) |
 | Fix a problem (push-to-talk, overlay, dropping images, keyring, certificates) | [Troubleshooting](Troubleshooting) |

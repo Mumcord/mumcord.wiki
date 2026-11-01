@@ -9,10 +9,14 @@ Releases are built from version tags (see Releasing in [Development](Development
 | System | File |
 |---|---|
 | Linux | `*.deb`, `*.rpm`, `*.AppImage` (x86_64 and ARM64), AUR `mumcord-bin` |
-| Windows | `*.exe` (installer) |
+| Windows | `*.exe` (installer), `Mumcord_<version>_x64-portable.zip` (portable) |
 | macOS | `*.dmg`, universal (Apple Silicon and Intel) |
 
 Each release also has a `SHA256SUMS` file and, per package type, a software bill of materials (`mumcord-<version>-<platform>.cdx.json`, CycloneDX format). To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created.
+
+### Updates
+
+From 0.5.0 Mumcord checks for updates itself and can install them (AppImage, Windows installer and macOS app). See [Updates](Updates).
 
 ### Test builds from branches
 
@@ -62,6 +66,8 @@ Watch party video uses the GStreamer plugins on your system. The `.deb`, `.rpm` 
 Logs are in `~/.local/share/app.mumcord.client/logs/` (see [Troubleshooting](Troubleshooting#logs)).
 
 ## Windows
+
+The portable zip runs without installing: unpack it and start `Mumcord.exe`. Its `portable` file keeps data, settings and logs in a `MumcordData` folder beside it, and it registers no `mumble://` handler and no start at login.
 
 Run the `*-setup.exe`. It needs the WebView2 runtime (preinstalled on Windows 11).
 

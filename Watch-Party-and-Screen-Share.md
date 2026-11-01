@@ -1,0 +1,52 @@
+# Watch party and screen sharing
+
+Both features are for Mumcord users in the same channel. Version 0.5.0 moves them from floating widgets into the main window.
+
+## Start them
+
+Open the **Apps** menu next to the image button in the message composer: **Share screen** and **Watch together**. There is no separate Share screen button at the top right any more.
+
+![Apps menu in the composer](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/chat-apps-menu.png)
+
+A slim banner at the top of the channel chat shows a running share or party with a **Watch** or **Join** button.
+
+## Screen sharing
+
+![Screen share viewer](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/screen-share-viewer-dark.png)
+
+**Viewing.** The share opens in the **main column**:
+
+- Header with the sharer, LIVE, the window or screen they picked and since when.
+- Chips for resolution, frame rate, bitrate, connection path and sound.
+- A **Stream details** popover (codec, delay, dropped frames).
+- Bottom overlay with volume of the shared sound, **Fit / Fill / 1:1** and **Stop watching**.
+- The right column lists **Watching (n / 8)** with the frame rate each viewer gets.
+
+**Sharing.** You get a **control bar at the top of the chat**: LIVE, elapsed time, source and quality, Pause, Sound, Change window, Viewers and Stop.
+
+![Sharer control bar](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/screen-share-sharer-dark.png)
+
+**Quality.** The default is **Full HD (1080p at 30 frames per second)**, with 720p and lower steps when a viewer's connection is slower. Mumcord lowers the quality for everyone when the slowest viewer needs it and raises it again later.
+
+**Sound.** On Windows and macOS the sound of the shared window or app can be shared.
+
+**Connection.** Sharing uses a direct connection between people, or a [community relay](Community-Relay) when the server has one.
+
+## Watch together
+
+![Watch together cinema view](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/watch-together-dark.png)
+
+- Opens a **cinema view** in the main column: 16:9 player with the channel chat below.
+- Overlay controls: title, who added it, who is in control, sync pill, play/pause, next, seek bar, volume, time, full screen.
+- Leave the view and a **mini player** stays docked at the top of the chat.
+- **Playlist:** shows what plays and what comes next, with thumbnails and who added each entry. Paste a link with Ctrl+V, drag to reorder, or use Alt+Up / Alt+Down and the menu.
+- **Who's watching:** each person with their state: in sync, buffering, or N seconds behind.
+- Needs **Settings > Privacy > Show link previews and embeds** on; otherwise the entry stays listed but disabled, with a link to the setting.
+
+## Pop-out window
+
+A watch party and a watched screen share can each open in a window of their own (for example on a second monitor). Size, position and always-on-top are remembered. Closing the window or using **Pop back in** docks the view again; it never stops the party or the watch.
+
+## Keyboard
+
+Both views share keys: **Space**, **Left/Right**, **M**, **F**, **1** and **Esc**. Overlays fade in on hover, focus or pause and stay visible with reduced motion.
