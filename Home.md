@@ -25,12 +25,13 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 - All 24 official EU languages; light and dark themes.
 - In-game overlay on Linux (including Steam/Proton), window overlay and "Now gaming" status. The Windows in-game overlay comes later; there is no overlay on macOS.
 - Friends, full profiles with a private note, chat history sync between Mumcord clients and full-size images.
+- [Plugins](Plugins): polls, dice, a pet, a music-bot remote and EVE Online fits, from a signed registry.
 - Beta: positional audio, game plugins and full-size images.
 - Built with accessibility in mind (WCAG 2.2 AA is the target).
 
 ## Status
 
-**Early development (alpha).** Expect rough edges. The current release is **0.5.0**, which delivers Epic 3 (comfort and polish): a public server browser, notification centre, Do Not Disturb, blocking, global hotkeys, whisper and shout, channel audio profiles, a community relay, a redesigned settings window and setup wizard, a reworked watch party and screen share (with pop-out and Full HD), in-app updates and a new logo. Earlier: Epic 1 (v0.1.0 to v0.3.1) and Epic 2 (0.4.0 to 0.4.4: multi-server, themes, message cards, packet inspector). macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned and show a security warning on first start (see [Privacy and code signing](Privacy-and-Code-Signing)). See [Roadmap](Roadmap) and [Features](Features).
+**Early development (alpha).** Expect rough edges. The current release is **0.6.0**, which delivers Epic 3.1: [plugins](Plugins) with five official plugins (Poll, Dice roller, Echolings, Mumbot Music, EVE Fit) and sound themes. **0.6.1** follows with fixes: plugins on macOS, a separate screen share volume, solid menus (the setting is now **Film grain**), Classic sounds by default and code-signed Windows builds. Earlier: Epic 1 (v0.1.0 to v0.3.1), Epic 2 (0.4.0 to 0.4.4: multi-server, themes, message cards, packet inspector) and Epic 3 (0.5.0: server browser, notifications, hotkeys, community relay, in-app updates and more). macOS builds are signed and notarized since 0.4.1; Windows builds are signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)). See [Roadmap](Roadmap) and [Features](Features).
 
 ## Where to go next
 
@@ -41,6 +42,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | See what Epic 1 (stages 1a to 1d) delivered | [Epic 1: Foundation](Epic-1-Foundation) |
 | See what is in Epic 2 (released as 0.4.0, fixes up to 0.4.4) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
 | See what Epic 3 (comfort and polish, 0.5.0) delivered | [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish) |
+| Add polls, dice, pets and more | [Plugins](Plugins) |
 | Update Mumcord | [Updates](Updates) |
 | Find a server | [Public server browser](Server-Browser) |
 | Handle notifications and Do Not Disturb | [Notifications and Do Not Disturb](Notifications-and-Do-Not-Disturb) |
@@ -51,8 +53,8 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | Use settings, the wizard, import from Mumble | [Settings and setup wizard](Settings-and-Setup-Wizard) |
 | Watch videos together or share my screen | [Watch party and screen sharing](Watch-Party-and-Screen-Share) |
 | Post status messages as cards | [Message cards](Message-Cards) |
-| Try a test build | [Installation](Installation) |
-| Fix a problem (push-to-talk, overlay, dropping images, keyring, certificates) | [Troubleshooting](Troubleshooting) |
+| Install Mumcord | [Installation](Installation) |
+| Fix a problem (push-to-talk, overlay, dropping images, keyring, certificates, plugins) | [Troubleshooting](Troubleshooting) |
 | Read about privacy and code signing | [Privacy and code signing](Privacy-and-Code-Signing) |
 | Build it from source | [Building](Building) |
 | Contribute code | [Development](Development) |

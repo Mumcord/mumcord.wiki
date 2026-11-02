@@ -6,7 +6,9 @@ Settings has ten groups with section cards. **Search** finds settings by name, d
 
 ![Settings search](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/settings-search-dark.png)
 
-Related pages: [Updates](Updates), [Hotkeys and whisper](Hotkeys-and-Whisper), [Community relay](Community-Relay), [Blocking and private messages](Blocking-and-Private-Messages).
+**Sounds** (Settings > Voice & Audio) has the **Sound theme** switch (Classic or Rich, with a preview; new profiles start with Classic since 0.6.1) and one switch per sound. **Film grain** is in Settings > Appearance; see [Themes](Themes#film-grain). **Plugins** have their own page in Settings; see [Plugins](Plugins).
+
+Related pages: [Updates](Updates), [Plugins](Plugins), [Hotkeys and whisper](Hotkeys-and-Whisper), [Community relay](Community-Relay), [Blocking and private messages](Blocking-and-Private-Messages).
 
 ## Setup wizard
 

@@ -60,7 +60,7 @@ sequenceDiagram
 
 #### History you deleted
 
-From 0.4.4 (upcoming) the requester never asks for messages the user deleted. The `from` of `areq` and `hreq` is the latest of: now minus 7 days, the cut-off of the automatic deletion after N days (if set), and the moment the user last cleared that channel (the "cleared up to" watermark) plus a safety margin of `SKEW_MS` + 1 ms, because holders stamp messages with their own clocks and a copy of a deleted message may be a few seconds newer than the clear. The watermark is checked again when the sync moves on to the hash request, in case the user cleared the channel while it was running. Clearing a server or all history sets the watermark for its channels. Other users keep their own copies; the confirmation dialog says so.
+From 0.4.4 the requester never asks for messages the user deleted. The `from` of `areq` and `hreq` is the latest of: now minus 7 days, the cut-off of the automatic deletion after N days (if set), and the moment the user last cleared that channel (the "cleared up to" watermark) plus a safety margin of `SKEW_MS` + 1 ms, because holders stamp messages with their own clocks and a copy of a deleted message may be a few seconds newer than the clear. The watermark is checked again when the sync moves on to the hash request, in case the user cleared the channel while it was running. Clearing a server or all history sets the watermark for its channels. Other users keep their own copies; the confirmation dialog says so.
 
 ### 2. The hash list, chunked (`hreq` / `hashes`)
 

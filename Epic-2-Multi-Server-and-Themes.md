@@ -118,9 +118,9 @@ See the [release](https://github.com/Mumcord/mumcord/releases/tag/v0.4.2).
 
 See the [release](https://github.com/Mumcord/mumcord/releases/tag/v0.4.3).
 
-## 0.4.4 (upcoming, in development)
+## 0.4.4
 
-Not released yet. What is on `main` today:
+Released as [0.4.4](https://github.com/Mumcord/mumcord/releases/tag/v0.4.4):
 
 - **Lighter GIFs:** large GIPHY GIFs no longer slow the app down. The chat shows GIPHY's downsized GIF instead of the full-size WebP, cached GIFs are fetched again in the lighter format, and hovering a large GIF no longer keeps a CPU core busy.
 - **Pasting copied image data** (a Spectacle screenshot, "Copy image" in a browser) attaches the image again on Linux.
@@ -130,9 +130,9 @@ Not released yet. What is on `main` today:
 - **Clear cache** in Settings, Privacy, with the size of each cache.
 - **Compact chat layout:** the theme card no longer overlaps its thumbnail, and cards and image transfer bars no longer shift left.
 - **Deleted history stays deleted:** history sync no longer brings back messages you cleared (see [History sync](Flow-History-Sync#history-you-deleted)).
-- **Real-time audio:** capture and playback threads ask the system for real-time scheduling so voice survives heavy CPU load; connection info and the diagnostic file show audio health counters. Known issue: [#139](https://github.com/Mumcord/mumcord/issues/139) (a crash with the real-time capture thread on Linux, open).
+- **Real-time audio:** capture and playback threads ask the system for real-time scheduling so voice survives heavy CPU load; connection info and the diagnostic file show audio health counters. A crash of the real-time capture thread on Linux ([#139](https://github.com/Mumcord/mumcord/issues/139)) was fixed later.
 - **Copy buttons on Linux** now work through the app's own clipboard access.
 - **CI:** workflow and script linting, dependency checks, a weekly audit (see [Testing](Testing#ci-workflows)).
-- **Planned for 0.4.4, not merged yet:** a licences window ([#138](https://github.com/Mumcord/mumcord/issues/138), PR #142), a check that published releases are never changed ([#144](https://github.com/Mumcord/mumcord/issues/144)), the changelog inside the app ([#145](https://github.com/Mumcord/mumcord/issues/145)) and a collapsible audio health rating in connection info ([#152](https://github.com/Mumcord/mumcord/issues/152)).
+- The licences window ([#138](https://github.com/Mumcord/mumcord/issues/138)) followed in 0.5.0; see [Settings and setup wizard](Settings-and-Setup-Wizard#about-and-licences).
 
-See [Roadmap](Roadmap) for later epics (Epic 3 is planned, not started: see [Epic 3](Epic-3-Comfort-and-Polish)) and [Epic 1](Epic-1-Foundation) for the base.
+See [Roadmap](Roadmap) for later epics (Epic 3 shipped in 0.5.0: see [Epic 3](Epic-3-Comfort-and-Polish); Epic 3.1, [plugins](Plugins), in 0.6.0) and [Epic 1](Epic-1-Foundation) for the base.

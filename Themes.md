@@ -23,4 +23,8 @@ The "+" circle in the picker opens the editor with a Light and a Dark colour col
 
 ![Theme editor](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/theme-editor-custom.png)
 
+## Film grain
+
+**Film grain** (Settings > Appearance > Look & layout) adds a subtle grain over the window. It turns off automatically when your system asks for reduced motion or transparency. Up to 0.6.0 this switch was called **Visual effects (glass, grain)** and also gave menus a frosted-glass look; since 0.6.1 menus, popovers and cards always use the theme's solid surface colour, so text stays readable on every theme.
+
 Shared codes carry only colours and a name. See also [Epic 2](Epic-2-Multi-Server-and-Themes).

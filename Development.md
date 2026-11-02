@@ -10,7 +10,9 @@
 | `crates/p2p` | Direct connections between Mumcord users (QUIC, certificate pinning) |
 | `crates/store` | SQLite database, identity certificate, OS secure storage |
 | `crates/engine` | App state, server session, voice, chat, follow, diagnostics. The only thing the app shell talks to |
-| `crates/positional` | Placeholder for stage 1b (Mumble Link, plugin host) |
+| `crates/positional` | Positional audio (Mumble Link) |
+| `crates/plugins` | Plugin host: sandboxed WebAssembly runtime, manifest and package handling |
+| `crates/plugin-sdk` | SDK for plugin authors (published as `mumcord-plugin-sdk`) |
 | `src-tauri/` | Tauri app shell: commands, events, tray, deep links, push-to-talk, window handling |
 | `ui/` | React 19 + TypeScript frontend (`ui/src/features/*`, locales in `ui/src/locales/{en,es,de}`) |
 | `e2e/` | WebdriverIO end-to-end tests, run in Docker |
@@ -58,7 +60,7 @@ The project ships two Claude Code skills for this: `/spec` (brainstorming to spe
 
 ## Releasing
 
-Releases are built from tags, and the version comes from the tag at build time (see [Building](Building#versions)). No release pull request is needed (0.4.4, upcoming): write the version's section in `CHANGELOG.md` on `main` (headed `## [X.Y.Z] - Unreleased`), then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag, generates the third-party notices, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, generates a software bill of materials (SBOM) per package type, and creates a draft GitHub Release with the files, the SBOMs and `SHA256SUMS`, with build provenance attestations. Review and publish the draft by hand. CI also checks that the smoke-test seeder's lock file (`scripts/smoke/seed/Cargo.lock`) is current. The workflow also publishes the library crates to crates.io (see [Building](Building#publishing-the-library-crates)). After the release is published, a workflow opens a pull request that writes the released version into the manifests and lock files, regenerates the third-party notices and dates the changelog section, so `main` does not stay on the old version. A planned check ([#144](https://github.com/Mumcord/mumcord/issues/144)) will verify that published releases are never changed afterwards. The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
+Releases are built from tags, and the version comes from the tag at build time (see [Building](Building#versions)). No release pull request is needed: write the version's section in `CHANGELOG.md` on `main` (headed `## [X.Y.Z] - Unreleased`), then push a tag `vX.Y.Z` on `main`. The Release workflow checks the tag, generates the third-party notices, builds the Windows installer, the universal macOS DMG and the Linux AppImage, smoke-tests each, generates a software bill of materials (SBOM) per package type, and creates a draft GitHub Release with the files, the SBOMs and `SHA256SUMS`, with build provenance attestations. Review and publish the draft by hand. CI also checks that the smoke-test seeder's lock file (`scripts/smoke/seed/Cargo.lock`) is current. The workflow also publishes the library crates to crates.io (see [Building](Building#publishing-the-library-crates)). After the release is published, a workflow opens a pull request that writes the released version into the manifests and lock files, regenerates the third-party notices and dates the changelog section, so `main` does not stay on the old version. A check ([#144](https://github.com/Mumcord/mumcord/issues/144)) verifies that published releases are never changed afterwards. The full steps, including what to do when the workflow fails, are in `RELEASING.md` in the repository.
 
 ## Local test servers (testenv)
 

@@ -53,10 +53,11 @@ Released as 0.4.0, with fix releases 0.4.1 to 0.4.3. 0.4.3 adds message cards, t
 | Epic | Title | Scope |
 |---|---|---|
 | 2 | Multi-server read-along + shareable themes | Connect to several servers at once and read along on all of them; custom themes with colour settings and presets, shareable as a config string that shows a theme preview card in the chat with one-click import; carried over from Epic 1 (not in v0.3.0): Windows in-game overlay (graphics hook), in-game overlay colours on HDR10 screens, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so positional audio, plugins and full-size images can leave Beta. Also planned: connection quality of other people and yourself (ping, packet loss, bandwidth) in the person menu and profile, with an optional signal icon; styled dropdowns that match the theme everywhere; settings inputs aligned consistently on the right; a slim progress bar under a chat image while its full-size version loads; full-size images sent over direct peer-to-peer connections between Mumcord users (IPv6, router port mapping or the local network; no STUN or other external server), with fallback to the current transfer and a settings switch to turn direct connections off; only the in-game overlay stays, the window overlay is removed completely; a fix for games crashing when Mumcord closes while the in-game overlay is on. At the end of Epic 2, both as Beta: YouTube watch party (watch a video in sync in a channel) and screen sharing between Mumcord users (needs a direct connection) |
-| 3 | Comfort and polish | Built in 0.5.0, see above |
+| 3 | Comfort and polish | Built in 0.5.0, see below |
+| 3.1 | Plugin system | Built in 0.6.0, see below |
 | 4 | Admin features | Permission-aware admin actions, channel management, channel passwords, ACL and group editor, kick and ban with ban list, moving users, registered users, server-side mute/deafen, local audit log ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
 | 5 | Android and iOS app | Mumcord on phones and tablets: TestFlight and APK builds first ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
-| 6 | Release and distribution | Signed installers, opt-in crash reports, store/package listings and app store publishing: Flathub ([#178](https://github.com/Mumcord/mumcord/issues/178)), Google Play, App Store and F-Droid ([#245](https://github.com/Mumcord/mumcord/issues/245)) |
+| 6 | Release and distribution | Opt-in crash reports, store/package listings and app store publishing: Flathub ([#178](https://github.com/Mumcord/mumcord/issues/178)), Google Play, App Store and F-Droid ([#245](https://github.com/Mumcord/mumcord/issues/245)) |
 | Future | Later ideas | GIF search from the chat input and other ideas without a schedule |
 
 ## Built: 0.4.4 and Epic 3 (0.5.0)
@@ -74,5 +75,13 @@ Released as 0.4.0, with fix releases 0.4.1 to 0.4.3. 0.4.3 adds message cards, t
 - [Redesigned settings and setup wizard](Settings-and-Setup-Wizard)
 - [Watch party and screen sharing in the main window](Watch-Party-and-Screen-Share), with pop-out and Full HD
 - [In-app updates](Updates), a licences window and a new logo
+
+## Built: Epic 3.1 (0.6.0) and 0.6.1
+
+0.6.0 delivers Epic 3.1, the [plugin system](Plugins): plugins in a sealed sandbox, installed from a signed registry or third-party repositories, with automatic updates and a kill switch, plus the official plugins Poll, Dice roller, Echolings, Mumbot Music and EVE Fit. It also brings the Rich and Classic sound themes and a start screen. The plugin crates (`mumcord-plugin-sdk`, `mumcord-plugins` and the `mumcord-plugin` command-line tool) are on crates.io.
+
+0.6.1 ([milestone](https://github.com/Mumcord/mumcord/milestone/10)) fixes plugins crashing Mumcord on macOS, gives screen share sound its own volume, replaces the frosted-glass menus with solid ones (the setting is now called **Film grain**), makes Classic the default sound theme and signs Windows releases with a Certum certificate. See [Features](Features#new-in-061).
+
+## Not scheduled
 
 Later candidates, not scheduled (Epic future): GIF search and recording. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.

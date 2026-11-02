@@ -19,7 +19,7 @@ A slim banner at the top of the channel chat shows a running share or party with
 - Header with the sharer, LIVE, the window or screen they picked and since when.
 - Chips for resolution, frame rate, bitrate, connection path and sound.
 - A **Stream details** popover (codec, delay, dropped frames).
-- Bottom overlay with volume of the shared sound, **Fit / Fill / 1:1** and **Stop watching**.
+- Bottom overlay with the volume of the shared sound, **Fit / Fill / 1:1** and **Stop watching**. Since 0.6.1 this volume is separate from the sharer's voice volume and is remembered per person.
 - The right column lists **Watching (n / 8)** with the frame rate each viewer gets.
 
 **Sharing.** You get a **control bar at the top of the chat**: LIVE, elapsed time, source and quality, Pause, Sound, Change window, Viewers and Stop.

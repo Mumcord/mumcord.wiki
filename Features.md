@@ -2,7 +2,21 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release) and what is planned. Features marked Beta depend on the game and may change.
+
+## New in 0.6.1
+
+- **Screen share sound has its own volume.** The volume slider in a watched screen share now changes only the shared sound, not the sharer's voice, and is remembered per person. See [Watch party and screen sharing](Watch-Party-and-Screen-Share).
+- **Solid menus and popovers.** Profile cards, hover cards, context menus and popovers use a solid background instead of frosted glass. The setting **Visual effects (glass, grain)** is now called **Film grain** (Settings > Appearance > Look & layout). See [Themes](Themes).
+- **Classic sounds by default.** New profiles start with the Classic sound theme; if you picked Rich, it stays. See [Sounds](#sounds).
+- **Plugins on macOS** no longer crash Mumcord when they start.
+- **Signed for Windows.** Windows releases are code-signed with a Certum certificate, so SmartScreen shows the publisher. See [Privacy and code signing](Privacy-and-Code-Signing).
+
+## New in 0.6.0
+
+- [Plugins](Plugins): optional add-ons from a signed registry, managed in Settings > Plugins, with five official plugins: Poll, Dice roller, Echolings, Mumbot Music and EVE Fit.
+- **Sound themes:** a fuller **Rich** theme next to the familiar **Classic** tones, a goodbye sound when you quit while in voice and a channel-switch sound.
+- A **start screen** while Mumcord loads, and a faster start.
 
 ## New in 0.5.0
 
@@ -118,7 +132,11 @@ Tested with 1000 people in 305 channels:
 - **Real-time audio scheduling (0.4.4):** capture and playback threads ask for real-time priority (rtkit on Linux, MMCSS on Windows, a time-constraint policy on macOS), so voice crackles less under heavy CPU load. A buffer under- or overrun no longer restarts the audio stream. Connection info shows dropouts, late frames, concealed frames, jitter-buffer delay, processing time and whether real-time audio is on.
 - Audio per channel (Voice, Music and Jam presets), low-latency mode and a voice quality quick panel: [Channel audio profiles](Channel-Audio-Profiles).
 - Whisper and shout: [Hotkeys and whisper](Hotkeys-and-Whisper).
-- Short, subtle sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a hang-up sound when you disconnect), toggled per event. No text-to-speech.
+- Short sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a channel-switch sound, a hang-up sound when you disconnect, a goodbye sound when you quit while in voice), toggled per event in Settings > Voice & Audio > Sounds. No text-to-speech.
+
+#### Sounds
+
+Since 0.6.0 there are two **sound themes**: **Classic**, short synthesized tones, and **Rich**, fuller sounds. Pick one under **Sound theme** in Settings > Voice & Audio > Sounds and listen with the preview button. From 0.6.1 new profiles start with Classic.
 
 ### Push-to-talk
 
@@ -173,24 +191,26 @@ See [Watch party and screen sharing](Watch-Party-and-Screen-Share). Start them f
 
 ## Platforms
 
-Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer, a portable Windows zip and a universal DMG (Apple Silicon and Intel). Mumcord can [update itself](Updates). See [Installation](Installation).
+Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). macOS builds are signed and notarized since 0.4.1; Windows builds are code-signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer, a portable Windows zip and a universal DMG (Apple Silicon and Intel). Mumcord can [update itself](Updates). See [Installation](Installation).
 
-## Coming soon
+## Status and what comes next
 
 Full details on the [Roadmap](Roadmap) page.
 
-- **Epic 2** also takes over what did not make v0.3.0: the Windows in-game overlay, HDR10 overlay colours, overlay on top of borderless-fullscreen games, in-game overlay with Flatpak Steam, a "Now gaming" join target from the Mumble Link game context, cancelling a running full-size image transfer, "Join channel" for friends on another connected server, and checking the game plugins with real games so the Beta features can leave Beta.
+- **Epic 2** (multi-server, themes, watch party, screen sharing) shipped in 0.4.0 to 0.4.4. See [Epic 2](Epic-2-Multi-Server-and-Themes).
 - **Epic 3** (comfort and polish) shipped in 0.5.0. See [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish).
-- **Later (Epics 2 to 6 and Epic future; Epic 2 includes shareable themes):** see the table below.
+- **Epic 3.1** (plugin system) shipped in 0.6.0. See [Plugins](Plugins).
+- **Later (Epics 4 to 6 and Epic future):** see the table below.
 
 | Status | When | What |
 |---|---|---|
 | Built | Stage 1a (v0.1.0 alpha), music quality switch (v0.1.1), stage 1b chat features (v0.2.0), stages 1c and 1d (v0.3.0) | Everything described above |
-| Later | Epic 2 | Multi-server read-along (connect to several servers at once), custom shareable themes (config string with a preview card in chat) and the v0.3.0 carry-overs (Windows in-game overlay, "Join channel" for friends on another server, more) |
+| Built | Epic 2 (0.4.0 to 0.4.4) | Multi-server, shareable themes, watch party and screen sharing: see [Epic 2](Epic-2-Multi-Server-and-Themes) |
 | Built | Epic 3 (0.5.0) | Comfort and polish: see [Epic 3](Epic-3-Comfort-and-Polish) |
+| Built | Epic 3.1 (0.6.0, fixes in 0.6.1) | Plugin system and the official plugins: see [Plugins](Plugins) |
 | Later | Epic 4 | Admin features: permission-aware admin actions, channel management, ACL and group editor, kick and ban with ban list, registered users, server-side mute/deafen ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
 | Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
-| Later | Epic 6 | Release and distribution: signed installers, opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |
+| Later | Epic 6 | Release and distribution (signed macOS and Windows builds are done): opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |
 | Later | Epic future | GIF search and other later ideas |
 
 The roadmap is a proposal in `specs/01-foundation-specification.md` (section 14) and may change. A web version is not planned. Nothing server-side will ever be required.

@@ -11,7 +11,7 @@ Your own messages never play a mention sound or show a notification.
 
 ## Do Not Disturb
 
-One switch silences notification sounds (message, mention, watch party and screen share) and in-app or system notifications on **all servers at once**. Voice keeps working, and your own join, leave and mute sounds still play. You find the switch in quick settings, in **Settings > Sounds & notifications** and in the tray menu. While the desktop's own Do Not Disturb is on, Mumcord shows "Do Not Disturb (system)".
+One switch silences notification sounds (message, mention, watch party and screen share) and in-app or system notifications on **all servers at once**. Voice keeps working, and your own join, leave and mute sounds still play. You find the switch in quick settings, in **Settings > Chat & Notifications** and in the tray menu. While the desktop's own Do Not Disturb is on, Mumcord shows "Do Not Disturb (system)".
 
 ![Do Not Disturb in quick settings](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/dnd-quick-settings-dark.png)
 ![Do Not Disturb in settings](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/dnd-settings-dark.png)
@@ -24,7 +24,7 @@ The tray menu (menu bar menu on macOS) shows every connected server with its sta
 
 ## Kick and ban sounds
 
-Being kicked or banned plays a sound. Each has its own switch in **Settings > Sounds & notifications** (both on by default).
+Being kicked or banned plays a sound. Each has its own switch in **Settings > Voice & Audio > Sounds** (both on by default) and follows the chosen sound theme.
 
 ## Private messages overview
 

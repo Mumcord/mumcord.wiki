@@ -1,15 +1,15 @@
 # Installation
 
-Mumcord is in early development. macOS builds are signed and notarized since 0.4.1; Windows builds are still unsigned. See [Privacy and code signing](Privacy-and-Code-Signing).
+Mumcord is in early development. macOS builds are signed and notarized since 0.4.1; Windows builds are code-signed from 0.6.1 on. See [Privacy and code signing](Privacy-and-Code-Signing).
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. **[v0.4.3](https://github.com/Mumcord/mumcord/releases/tag/v0.4.3) is the current release**; 0.4.4 is upcoming (in development, not released yet) (it follows 0.4.0, which brought multi-server, themes, watch party and screen sharing; see [Epic 2](Epic-2-Multi-Server-and-Themes)). Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. The newest release is always at <https://github.com/Mumcord/mumcord/releases/latest>. 0.6.0 brought [plugins](Plugins); 0.6.1 fixes them on macOS and is the first release with a signed Windows installer. Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|
 | Linux | `*.deb`, `*.rpm`, `*.AppImage` (x86_64 and ARM64), AUR `mumcord-bin` |
-| Windows | `*.exe` (installer), `Mumcord_<version>_x64-portable.zip` (portable) |
+| Windows | `*.exe` (installer), `Mumcord_<version>_x64-portable.zip` (portable); code-signed from 0.6.1 on |
 | macOS | `*.dmg`, universal (Apple Silicon and Intel) |
 
 Each release also has a `SHA256SUMS` file and, per package type, a software bill of materials (`mumcord-<version>-<platform>.cdx.json`, CycloneDX format). To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created.
@@ -24,13 +24,13 @@ The "Test builds" workflow no longer runs on branch pushes. If there is no publi
 
 ## Unsigned app warnings
 
-These apply to builds that are not signed. Today that is Windows; macOS builds from 0.4.1 on are signed and notarized.
+These apply only to older builds that are not signed: Windows builds up to 0.6.0 and macOS builds before 0.4.1. Windows builds from 0.6.1 on are signed with a Certum certificate and show the publisher instead of "unknown publisher".
 
-- **Windows:** SmartScreen warns about an unknown publisher. Choose "More info", then "Run anyway".
+- **Windows (0.6.0 and older):** SmartScreen warns about an unknown publisher. Choose "More info", then "Run anyway". A new signed release can still show a SmartScreen notice for a short time until it has built up reputation; the same steps apply.
 - **macOS:** only for builds older than 0.4.1. Gatekeeper blocks the app on first launch; open it via right-click, "Open" in Finder, or allow it under System Settings, Privacy & Security. From 0.4.1 on there is no warning.
 - **Linux:** no warning. Make the AppImage executable first.
 
-A signed Windows installer is planned (Epic 6). The in-app updater is planned in Epic 3 ([#168](https://github.com/Mumcord/mumcord/issues/168)).
+Mumcord updates itself from 0.5.0 on; see [Updates](Updates).
 
 ## Linux
 
@@ -80,6 +80,7 @@ Open the universal `.dmg` (one file for Apple Silicon and Intel) and drag Mumcor
 - **Screen sharing** needs the "Screen & System Audio Recording" permission; the microphone asks for its own permission.
 - **Logs:** `~/Library/Logs/app.mumcord.client/`. If a connection fails, the app and the log give the reason (for example "No route to host" points to the Local Network setting).
 - **Signing:** macOS builds from 0.4.1 on are signed and notarized, so Gatekeeper no longer warns (see [Privacy and code signing](Privacy-and-Code-Signing)).
+- **Plugins:** Mumcord 0.6.0 on macOS closes as soon as a plugin starts. Update to 0.6.1 or newer.
 
 ## Which server can I use?
 

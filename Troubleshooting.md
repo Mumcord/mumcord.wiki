@@ -95,20 +95,26 @@ For bug reports, use **Settings, Diagnostics, Save diagnostic file**. It contain
 
 ## Windows and macOS security warnings
 
-Windows builds are unsigned (macOS builds are signed and notarized since 0.4.1). See [Installation](Installation#unsigned-app-warnings).
+Windows builds are signed from 0.6.1 on and macOS builds since 0.4.1. Older Windows builds show a SmartScreen warning; see [Installation](Installation#unsigned-app-warnings).
 
-## Disk space and cache (0.4.4, upcoming)
+## Plugins
+
+- **macOS: Mumcord 0.6.0 closes when a plugin starts.** Fixed in 0.6.1; update Mumcord.
+- A plugin misbehaves: switch it off in Settings > Plugins > Installed, or use **Turn off all plugins** (also in the command palette, Ctrl+Shift+P).
+- Mumcord does not start because of a plugin: start it with `--no-plugins`, then remove the plugin. More on the [Plugins](Plugins) page.
+
+## Disk space and cache
 
 Settings, Privacy shows how much space the caches use. **Clear cache** removes the link preview and image cache, the temporary files and (at the next start) the web engine cache. Tick only the categories you want. Chat history, settings, servers, certificates, friends and notes are never deleted. Clearing the cache also helps when a GIF or preview looks wrong.
 
-## Crackling or dropouts in voice (0.4.4, upcoming)
+## Crackling or dropouts in voice
 
-Open the connection info. From 0.4.4 it lists audio dropouts, late audio frames, concealed frames, the jitter-buffer delay, the processing time and whether real-time audio is on. Dropouts with real-time audio **off** usually mean the system did not grant real-time priority: on Linux make sure rtkit is installed and running (most desktops have it). Many late or concealed frames with a high jitter delay point to the network rather than the computer. To report an audio problem, use **Save diagnostic file** in Settings, which includes the same counters, and attach it to the issue. A collapsible overview with an overall rating is planned ([#152](https://github.com/Mumcord/mumcord/issues/152)).
+Open the connection info. It lists audio dropouts, late audio frames, concealed frames, the jitter-buffer delay, the processing time and whether real-time audio is on. Dropouts with real-time audio **off** usually mean the system did not grant real-time priority: on Linux make sure rtkit is installed and running (most desktops have it). Many late or concealed frames with a high jitter delay point to the network rather than the computer. To report an audio problem, use **Save diagnostic file** in Settings, which includes the same counters, and attach it to the issue. A collapsible overview with an overall rating is planned ([#152](https://github.com/Mumcord/mumcord/issues/152)).
 
 ## Known issues
 
-- Upcoming 0.4.4: a crash of the real-time capture thread on Linux (SIGXCPU, since the real-time audio change) is tracked in [#139](https://github.com/Mumcord/mumcord/issues/139) and still open.
-- No known issues are listed for 0.4.3. Pasting images ([#50](https://github.com/Mumcord/mumcord/issues/50)) and messages lost on disconnect ([#74](https://github.com/Mumcord/mumcord/issues/74)) are fixed in 0.4.3: the connection now sends what is queued first, for at most 2 seconds, and quitting waits for it.
+- Open bugs are listed in the [issue tracker](https://github.com/Mumcord/mumcord/issues?q=is%3Aissue+is%3Aopen+label%3Abug).
+- Fixed: a crash of the real-time capture thread on Linux (SIGXCPU, [#139](https://github.com/Mumcord/mumcord/issues/139)). Pasting images ([#50](https://github.com/Mumcord/mumcord/issues/50)) and messages lost on disconnect ([#74](https://github.com/Mumcord/mumcord/issues/74)) are fixed in 0.4.3: the connection now sends what is queued first, for at most 2 seconds, and quitting waits for it.
 
 ## Connection banner
 
@@ -122,4 +128,4 @@ For problems between Mumcord clients (a screen share or watch party a late joine
 
 Open an issue at <https://github.com/Mumcord/mumcord/issues> with the app version (Settings, About; the diagnostic file has it too), your OS, desktop (and Wayland/X11 on Linux), server version, and the diagnostic file. Never post passwords or your identity file.
 
-Release builds show their version, for example `0.4.3`. Builds from CI show `dev~<short commit>` and local builds `dev~YYYYMMDD` (plus `-dirty` with uncommitted changes); report that exact text. A dev build does not check for updates.
+Release builds show their version, for example `0.6.1`. Builds from CI show `dev~<short commit>` and local builds `dev~YYYYMMDD` (plus `-dirty` with uncommitted changes); report that exact text. A dev build does not check for updates.

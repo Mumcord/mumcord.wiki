@@ -65,7 +65,7 @@ CI generates the third-party notices: each release regenerates them from the tag
 
 ## Publishing the library crates
 
-The library crates `mumcord-protocol`, `mumcord-codec`, `mumcord-store`, `mumcord-audio` and `mumcord-p2p` are published on crates.io with the app version (the first three libraries from 0.4.2 on; store and p2p from 0.4.3 on). Audio depends on codec and p2p on protocol, so those two wait for them.
+The library crates `mumcord-protocol`, `mumcord-codec`, `mumcord-store`, `mumcord-audio` and `mumcord-p2p` are published on crates.io with the app version (the first three libraries from 0.4.2 on; store and p2p from 0.4.3 on). From 0.6.0 the plugin crates `mumcord-plugins`, `mumcord-plugin-sdk` and the `mumcord-plugin` command-line tool are published the same way. Audio depends on codec and p2p on protocol, so those two wait for them.
 
 - The **Release** workflow does it in its last job, after the draft release exists. Tags with a pre-release suffix (such as `-rc.1`) are skipped, and a version that is already on crates.io is skipped per crate.
 - To publish the current `main` without a release, run the **Publish crates** workflow (`.github/workflows/publish-crates.yml`) from the Actions tab. It needs the repository secret `CARGO_REGISTRY_TOKEN`.

@@ -62,7 +62,7 @@ In CI the suite runs on pull requests to `main`: one job builds the test image a
 | E2E | `.github/workflows/e2e.yml` | pull requests to `main`, manual | Linux E2E suite via `npm run e2e`; uploads failure artifacts |
 | Release | `.github/workflows/release.yml` | pushes of `v*` tags | Unsigned AppImage, Windows installer and universal DMG, installed and smoke-tested on fresh runners, then a draft GitHub Release with `SHA256SUMS` (see [Development](Development#releasing)) |
 
-Two more jobs were added in 0.4.4 (upcoming):
+Two more jobs were added in 0.4.4:
 
 - **Lint workflows and scripts** (every pull request, also ones that only touch workflows or scripts): checks the GitHub workflows with actionlint and every shell script with shellcheck (pinned versions). Run it locally with `scripts/ci/lint-ci.sh`.
 - **Dependency checks** (every pull request and weekly on `main`): `cargo deny check` for known advisories, disallowed licences and unknown sources (`deny.toml`, the same licence list as the third-party notices; it also runs in `scripts/smoke/seed`, which has its own lock file), and `npm audit` for production packages. Accepted advisories are listed in `deny.toml` with a reason and an issue.
