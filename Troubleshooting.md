@@ -103,6 +103,19 @@ Windows builds are signed from 0.6.1 on and macOS builds since 0.4.1. Older Wind
 - A plugin misbehaves: switch it off in Settings > Plugins > Installed, or use **Turn off all plugins** (also in the command palette, Ctrl+Shift+P).
 - Mumcord does not start because of a plugin: start it with `--no-plugins`, then remove the plugin. More on the [Plugins](Plugins) page.
 
+## Camera
+
+Cameras are new in 0.7.0. See [Cameras](Cameras).
+
+- **"No camera found. Connect a camera and it appears here."** Plug the camera in; the list updates by itself. Check that no other app blocks it.
+- **"Camera access was denied" / permission denied.** The system blocks Mumcord. Windows: "Windows blocks camera access for desktop apps" and the button **Open camera settings**. macOS: "macOS blocks camera access for Mumcord" and **Open Privacy settings**. Linux: allow the camera in the desktop's permission dialog and press **Try again**.
+- **"Camera stopped: another app is using your camera."** Close the other app and turn the camera on again.
+- **"Camera stopped: the camera was disconnected"** or **"…sends unreadable pictures".** Reconnect the camera or try another one.
+- **Background effects are not available** ("Background effects are not available on this PC: <reason>"). Use background None. If an effect is too heavy, "Your PC is too busy for this background effect. Try None."
+- **"This image can't be used."** Use a PNG, JPEG or WebP file up to 10 MB.
+- **Camera button disabled or greyed out.** The tooltip says why: the server has no relay, the relay is too old or does not allow cameras, peer-to-peer needs the relay (Settings > Privacy & Connections), you have no client certificate, or you are not in a voice channel.
+- **"The camera room is full (9 of 9 cameras)"**, **"this server's relay is full right now"** or **"too many attempts. Try again in a minute."** Wait and try again.
+
 ## Disk space and cache
 
 Settings, Privacy shows how much space the caches use. **Clear cache** removes the link preview and image cache, the temporary files and (at the next start) the web engine cache. Tick only the categories you want. Chat history, settings, servers, certificates, friends and notes are never deleted. Clearing the cache also helps when a GIF or preview looks wrong.

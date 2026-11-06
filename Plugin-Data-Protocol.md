@@ -6,6 +6,10 @@ Audience: developers of bots and integrations. Everything here works on an unmod
 
 The source of truth is the code. Each page names the files that define the format.
 
+## Plugin API 1.1 (0.7.0)
+
+Plugin API 1.1 does not change the wire format of the existing channels. The relay envelope, its headers and the fallback framing stay as they are, and no new hello feature was added. What changes is the payload: messages that plugins built for API 1.1 send to each other are [Bovnar](https://github.com/Mumcord/mumcord/blob/main/docs/plugins/api-1-1.md) documents, which the host passes on as plain bytes. Plugin data between players goes through the community relay when it allows it (up to 64 KB, end-to-end encrypted) and otherwise through Mumble plugin data (up to 997 bytes). The existing channels (`mumcord.peer`, history sync, hello, poll and dice data) keep their JSON or binary formats.
+
 ## Flows
 
 A flow is a conversation between clients: who sends what to whom, in which order, with which timeouts and error cases. Each page has a sequence diagram.

@@ -28,9 +28,19 @@ A slim banner at the top of the channel chat shows a running share or party with
 
 **Quality.** The default is **Full HD (1080p at 30 frames per second)**, with 720p and lower steps when a viewer's connection is slower. Mumcord lowers the quality for everyone when the slowest viewer needs it and raises it again later.
 
-**Sound.** On Windows and macOS the sound of the shared window or app can be shared.
+**Sound.** Since 0.7.0 screen sharing can include sound on Windows 10 (2004 or newer), macOS 13 or newer and Linux with PipeWire. Sharing a whole screen shares all sound except Mumcord's own; sharing a window shares that app's sound. Where it is unclear which app you mean (always on Wayland), Mumcord asks "Which app's sound?". Where sound cannot be shared the switch is off and says why.
 
 **Connection.** Sharing uses a direct connection between people, or a [community relay](Community-Relay) when the server has one.
+
+### Screen sharing in 0.7.0
+
+- **Start dialog.** Sharing first opens a short dialog: resolution, frame rate, what to optimize for (balanced, sharp text or smooth motion), codec and an upload limit. It shows what viewers get and whether the share goes once through the relay. "Use these settings next time" keeps your picks. The new **Settings > Screen sharing** tab holds the defaults.
+- **AV1 and VP9.** Mumcord checks which encoders work and uses AV1 on the graphics card, AV1 on the processor (up to 1080p30, not on battery) or VP9. Watching plays AV1 on every computer. A share switches to VP9 while someone with an older Mumcord watches, and back when they leave.
+- **Through the relay.** When the relay offers it, your share is uploaded once and sent to every viewer, so up to the relay's limit (25 by default) can watch without costing you more upload. It is end-to-end encrypted. Without it, each viewer gets their own copy (up to 8), and a notice says so.
+- **Sharer bar.** Shows quality, encoder ("AV1 · hardware", "VP9 · CPU"), relay or direct and what the sound carries. The Quality menu changes resolution and frame rate without restarting the share.
+- **Viewers** see codec and path (for example "AV1 · via relay") and can cap their frame rate (Auto, up to 30, up to 15). The viewer list shows each viewer's received quality and a "Slow connection" badge.
+- **Taller or smaller picture.** Drag the handle between picture and chat (or use the arrow keys); it snaps at a third, half and two thirds.
+- **Plugin activities and cameras** share the media area with screen shares as tabs (Alt+1 to Alt+9); see [Plugins](Plugins) and [Cameras](Cameras).
 
 ## Watch together
 

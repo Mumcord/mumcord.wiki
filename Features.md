@@ -2,7 +2,15 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 adds cameras and the plugin platform 1.1) and what is planned. Features marked Beta depend on the game and may change.
+
+## New in 0.7.0 (coming)
+
+- **[Cameras](Cameras):** share your camera with your voice channel through the community relay, end-to-end encrypted. A camera room above the chat shows up to 9 cameras (Grid or Speaker), with a preview before going live, blur (Light or Strong), 18 built-in backgrounds or your own images, and a "Camera stopped" notice when something ends it.
+- **Plugin platform, API 1.1:** plugins can show a stage in the media area, Apps menu items, a side panel and web dialogs, play short sounds and send game data through the relay. See [Plugins](Plugins).
+- **Plugin security score:** unofficial plugins show a risk score from 0 to 100 before you install them. See [Plugins](Plugins#security-score-for-unofficial-plugins).
+- **Screen sharing upgrade:** a start dialog with quality choices, AV1 and VP9 with automatic encoder choice, one upload for many viewers through the relay, sound sharing, and a Screen sharing tab in Settings. See [Watch party and screen sharing](Watch-Party-and-Screen-Share).
+- **Files in chat** through the relay: a paperclip button and dropped files. See [Community relay](Community-Relay).
 
 ## New in 0.6.1
 
@@ -187,7 +195,7 @@ Since 0.6.0 there are two **sound themes**: **Classic**, short synthesized tones
 
 ## Watch party and screen sharing
 
-See [Watch party and screen sharing](Watch-Party-and-Screen-Share). Start them from the **Apps** menu in the message composer.
+See [Watch party and screen sharing](Watch-Party-and-Screen-Share) and, for cameras, [Cameras](Cameras). Start them from the **Apps** menu in the message composer.
 
 ## Platforms
 
@@ -200,6 +208,7 @@ Full details on the [Roadmap](Roadmap) page.
 - **Epic 2** (multi-server, themes, watch party, screen sharing) shipped in 0.4.0 to 0.4.4. See [Epic 2](Epic-2-Multi-Server-and-Themes).
 - **Epic 3** (comfort and polish) shipped in 0.5.0. See [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish).
 - **Epic 3.1** (plugin system) shipped in 0.6.0. See [Plugins](Plugins).
+- **Epic 4.1** (camera sharing) and the plugin platform 1.1 come with 0.7.0. See [Cameras](Cameras) and [Plugins](Plugins).
 - **Later (Epics 4 to 6 and Epic future):** see the table below.
 
 | Status | When | What |
@@ -208,6 +217,7 @@ Full details on the [Roadmap](Roadmap) page.
 | Built | Epic 2 (0.4.0 to 0.4.4) | Multi-server, shareable themes, watch party and screen sharing: see [Epic 2](Epic-2-Multi-Server-and-Themes) |
 | Built | Epic 3 (0.5.0) | Comfort and polish: see [Epic 3](Epic-3-Comfort-and-Polish) |
 | Built | Epic 3.1 (0.6.0, fixes in 0.6.1) | Plugin system and the official plugins: see [Plugins](Plugins) |
+| Built | Epic 4.1 and plugin platform 1.1 (0.7.0, coming) | Cameras, screen sharing upgrade, plugin API 1.1 and the plugin security score: see [Cameras](Cameras) and [Plugins](Plugins) |
 | Later | Epic 4 | Admin features: permission-aware admin actions, channel management, ACL and group editor, kick and ban with ban list, registered users, server-side mute/deafen ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
 | Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
 | Later | Epic 6 | Release and distribution (signed macOS and Windows builds are done): opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |

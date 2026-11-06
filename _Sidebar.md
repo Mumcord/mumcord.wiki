@@ -18,6 +18,7 @@
 - [Channel audio profiles](Channel-Audio-Profiles)
 - [Community relay](Community-Relay)
 - [Watch party and screen sharing](Watch-Party-and-Screen-Share)
+- [Cameras](Cameras)
 - [Themes](Themes)
 - [Message cards](Message-Cards)
 

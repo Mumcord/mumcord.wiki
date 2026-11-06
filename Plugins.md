@@ -28,6 +28,41 @@ A `mumcord://plugins/<id>` link opens the plugin's details in Browse. It never i
 - **Third-party repositories** (up to 10) are added in Settings > Plugins > Repositories. Their plugins are labelled "Unofficial".
 - **Developer mode** (Settings > Advanced & Developer) adds the Developer tab to load a plugin from a folder. Authors install the tools with `cargo install mumcord-plugin`.
 
+## New in 0.7.0: plugin API 1.1
+
+Plugins built for API 1.1 (needs Mumcord 0.7.0 or newer; older plugins keep working) can show more than cards and badges. Mumcord draws the frame around every surface (plugin icon and name, an "Unofficial" chip where it applies, a close button), so you always know whose content you are looking at.
+
+| Surface | Where it shows |
+|---|---|
+| Media area (stage) | A shared activity such as a game, as a tab next to screen shares and cameras, with who started it, how many play, a full screen button and "Leave <plugin>". It can pop out into its own window. |
+| Apps menu | Up to two items per plugin under a "Plugins" group, also in the command palette (Ctrl+Shift+P) as "Plugin: Item". |
+| Side panel | A web page right of the chat in place of the member list, resizable, with a short status line. Only one is open at a time. |
+| Dialog | A web page in a modal dialog. Esc closes it. |
+
+Other API 1.1 additions: short plugin **sounds** (only you hear them; Settings > Plugins has volume and mute), **saving files and importing pictures** only right after you click, posting an image to chat, and **game data through the relay** (up to 64 KB per message, end-to-end encrypted; see [Community relay](Community-Relay)).
+
+Plugin web pages are locked down: they reach only the websites the plugin declared and you approved, load no scripts from them, and cannot use the camera, microphone, location, clipboard or downloads. Escape or F6 always returns the keyboard to Mumcord, and a page that stops responding is removed with a Reload button. Plugins from repositories you added can show web pages too, if you allow it.
+
+For authors: [Plugin API 1.1 author guide](https://github.com/Mumcord/mumcord/blob/main/docs/plugins/api-1-1.md). Registry format: [plugin registry format](https://github.com/Mumcord/mumcord/blob/main/docs/plugin-registry-format.md).
+
+## Security score for unofficial plugins
+
+Every **unofficial** plugin (from a third-party repository, or your own developer plugin) shows a **security score** from 0 to 100 in Browse, the Installed list, the install prompt and the plugin's details. **Higher means more risk.**
+
+| Band | Score |
+|---|---|
+| Low risk | 0 to 29 |
+| Medium risk | 30 to 59 |
+| High risk | 60 to 100 |
+
+- Official plugins show "Official · reviewed" and no number.
+- The score is an **estimate worked out on your computer** from what the plugin asks for (permissions, websites, package size) and who published it (source link, licence, how long its key has been known) plus recent permission changes. It does not read the plugin's code or scan for malware. Nothing leaves your computer, and there is no telemetry.
+- The install prompt shows the biggest reasons and the full breakdown, lists every website the plugin talks to, and asks for a tick when needed ("I understand", or "Install anyway" for high-risk plugins).
+- Settings > Plugins has a **Plugin safety** switch, "Don't allow high-risk plugins". Updates that add websites or raise the risk wait for your review, which shows the score before and after.
+- A plugin with an invalid signature, a revoked version or a website that breaks the rules cannot be installed at all.
+
+How the number is calculated, exactly: [Plugin security score](https://github.com/Mumcord/mumcord/blob/main/docs/plugin-score.md).
+
 ## Safety and privacy
 
 - Plugins run in a sealed WebAssembly sandbox with no access to your network, files, microphone, chat text, certificates or passwords beyond what Mumcord offers them, and with limits on memory and time. A plugin that keeps crashing is turned off; your voice is never affected.
@@ -40,4 +75,4 @@ A `mumcord://plugins/<id>` link opens the plugin's details in Browse. It never i
 - A plugin misbehaves: switch it off in Settings > Plugins > Installed, or turn off all plugins. Its diagnostics are on the same page.
 - Mumcord does not start after installing a plugin: start it once with `--no-plugins`, then remove the plugin.
 
-The plugin system talks to other Mumcord users over Mumble's standard plugin data channel; see [Plugin data protocol](Plugin-Data-Protocol).
+Settings > Plugins > Installed also lists plugins that were refused when they were loaded, with the reason. The plugin system talks to other Mumcord users over Mumble's standard plugin data channel; see [Plugin data protocol](Plugin-Data-Protocol).

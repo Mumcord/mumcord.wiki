@@ -82,6 +82,17 @@ Open the universal `.dmg` (one file for Apple Silicon and Intel) and drag Mumcor
 - **Signing:** macOS builds from 0.4.1 on are signed and notarized, so Gatekeeper no longer warns (see [Privacy and code signing](Privacy-and-Code-Signing)).
 - **Plugins:** Mumcord 0.6.0 on macOS closes as soon as a plugin starts. Update to 0.6.1 or newer.
 
+## Camera permission (0.7.0)
+
+Cameras ([Cameras](Cameras)) need your system's permission to use the camera:
+
+- **Windows:** if you see "Windows blocks camera access for desktop apps", press **Open camera settings** and allow desktop apps to use the camera.
+- **macOS:** if you see "macOS blocks camera access for Mumcord", press **Open Privacy settings** and allow Mumcord under Camera.
+- **Linux:** Mumcord asks through the desktop's camera permission dialog (xdg-desktop-portal, with PipeWire). If you see "Camera access was denied", allow it and press **Try again**.
+- If Mumcord says "No camera found", connect a camera; it appears in the list by itself. If background effects are unavailable on your PC, the preview says why and you can use background None.
+
+More in [Troubleshooting](Troubleshooting#camera).
+
 ## Which server can I use?
 
 Any standard Mumble server, 1.4 or newer for all features. Do not test against servers you do not own; use a local one (see [Development](Development)).
