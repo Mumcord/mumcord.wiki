@@ -35,6 +35,7 @@
 
 - [Building](Building)
 - [Development](Development)
+- [Branches and releases](Branches-and-Releases)
 - [Spec and Dev Workflow](Spec-and-Dev-Workflow)
 - [Testing](Testing)
 - [Architecture](Architecture)

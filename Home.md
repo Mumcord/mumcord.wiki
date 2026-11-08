@@ -60,6 +60,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | Read about privacy and code signing | [Privacy and code signing](Privacy-and-Code-Signing) |
 | Build it from source | [Building](Building) |
 | Contribute code | [Development](Development) |
+| Know which branch to use | [Branches and releases](Branches-and-Releases) |
 | Write a spec or build one with the project's Claude Code skills | [Spec and Dev Workflow](Spec-and-Dev-Workflow) |
 | Run the tests | [Testing](Testing) |
 | Understand how it works inside | [Architecture](Architecture) |
