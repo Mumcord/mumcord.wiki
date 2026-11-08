@@ -11,6 +11,7 @@ Releases are built from version tags (see Releasing in [Development](Development
 | Linux | `*.deb`, `*.rpm`, `*.AppImage` (x86_64 and ARM64), AUR `mumcord-bin` |
 | Windows | `*.exe` (installer), `Mumcord_<version>_x64-portable.zip` (portable); code-signed from 0.6.1 on |
 | macOS | `*.dmg`, universal (Apple Silicon and Intel) |
+| Homebrew (macOS, Linux) | `brew install --cask mumcord/tap/mumcord` (macOS), `brew install mumcord/tap/mumcord` (Linux), see [Homebrew](#homebrew) |
 
 Each release also has a `SHA256SUMS` file and, per package type, a software bill of materials (`mumcord-<version>-<platform>.cdx.json`, CycloneDX format). To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created.
 
@@ -64,6 +65,31 @@ Watch party video uses the GStreamer plugins on your system. The `.deb`, `.rpm` 
 - openSUSE: `sudo zypper install gstreamer-plugins-good gstreamer-plugins-bad gstreamer-plugins-libav`
 
 Logs are in `~/.local/share/app.mumcord.client/logs/` (see [Troubleshooting](Troubleshooting#logs)).
+
+## Homebrew
+
+The tap [Mumcord/homebrew-tap](https://github.com/Mumcord/homebrew-tap) installs the latest release and follows new releases by itself (a scheduled check there updates the version and checksums from the release's `SHA256SUMS`).
+
+**macOS:**
+
+```sh
+brew install --cask mumcord/tap/mumcord
+```
+
+This installs the same signed and notarized app as the `.dmg`. Mumcord updates itself, so `brew upgrade` leaves it alone unless you add `--greedy`. `brew uninstall --cask --zap mumcord` also removes settings, logs and caches.
+
+**Linux** (x86_64 and ARM64):
+
+```sh
+brew install mumcord/tap/mumcord
+```
+
+This installs the AppImage as `mumcord`. Homebrew cannot install system packages, so two things come from your distribution (`brew info mumcord/tap/mumcord` lists them):
+
+- **FUSE 2** to start the AppImage (Debian/Ubuntu `libfuse2`, Ubuntu 24.04+ `libfuse2t64`, Fedora `fuse-libs`, Arch `fuse2`). Without it, start it with `mumcord --appimage-extract-and-run`.
+- **gst-libav** for H.264 videos (see [GStreamer and H.264](#gstreamer-and-h264-watch-party)). Homebrew's own GStreamer does not help: the AppImage brings its own GStreamer, which only loads plugins built for its version.
+
+For a regular system install with everything included, use the `.deb` or `.rpm` instead.
 
 ## Windows
 
