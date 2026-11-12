@@ -23,9 +23,18 @@ Since 0.5.0 Mumcord can update itself. It never restarts on its own: you decide 
 - **Notify only**: tells you, downloads nothing.
 - **Off**: Mumcord contacts nothing.
 
-You can also set the check interval, see the last check with **Check now**, and stop skipping a version.
+You can also set the check interval, see the last check with **Check now**, and stop skipping a version. Since 0.8.0 there is also an **Update channel**, see below.
 
 ![Updates settings](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/updater-settings-dark.png)
+
+## Update channel
+
+Since 0.8.0 **Settings > Updates** has an **Update channel**:
+
+- **Stable** (default): final releases only.
+- **Release candidates**: early builds of the next version, published as pre-releases (for example "Mumcord 0.8.0 RC 1") on the Releases page.
+
+With release candidates chosen, the update notice and the "ready to restart" note show a **Release candidate** badge, and the notice warns that it is a pre-release build. A release candidate is offered the next release candidate and then the final release, and the final release installs over it. People on the Stable channel are never offered a release candidate. Homebrew, the AUR and the one-line installer only follow final releases.
 
 ## Which install types update themselves
 
@@ -34,5 +43,6 @@ You can also set the check interval, see the last check with **Check now**, and 
 | AppImage, Windows installer, macOS app | Updates itself |
 | `.deb`, `.rpm`, AUR | Shows the package-manager command |
 | Portable Windows zip, read-only AppImage | Links to the release page |
+| FreeBSD `.pkg` (0.8.0) | Never updates itself: use `pkg upgrade` |
 
-Only the stable channel is offered for now. For manual downloads see [Installation](Installation).
+For manual downloads see [Installation](Installation).

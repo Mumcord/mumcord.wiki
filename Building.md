@@ -25,6 +25,15 @@ Visual Studio Build Tools with the "Desktop development with C++" workload (MSVC
 
 Xcode command line tools: `xcode-select --install`.
 
+### FreeBSD
+
+Mumcord 0.8.0 builds for FreeBSD 15.x (amd64) from the same sources and the same `Cargo.lock` as the other platforms. Where a tool the build downloads has no FreeBSD build, the build uses the system one: `protoc` from the `protobuf` package, and `libvpx`, `SVT-AV1` and `dav1d` through `pkg-config`. Build the interface, then the app:
+
+    npm run build
+    CARGO_BUILD_JOBS=2 cargo build --release -p mumcord
+
+`CARGO_BUILD_JOBS=2` is the stable setting on a machine with 4 virtual CPUs. To make the `.pkg`, run `scripts/build-freebsd-pkg.sh [--no-build] [--no-strip] [output-dir]` in the repository. By default it builds the app first; `--no-build` packages an existing release binary. The package's dependencies are read from the linked libraries, plus the GStreamer decoders (`gstreamer1-libav`, `gstreamer1-plugins-vpx`, `gstreamer1-plugins-opus`) that WebKitGTK loads at run time. The package is for installing; see [Installation](Installation#freebsd) for what is not available on FreeBSD.
+
 ## Get the code and run
 
     git clone https://github.com/Mumcord/mumcord.git mumcord && cd mumcord
@@ -44,6 +53,8 @@ Bundles land in `target/release/bundle/`:
 | Linux | `appimage/*.AppImage` |
 | Windows | `nsis/*-setup.exe` |
 | macOS | `dmg/*.dmg` and `macos/*.app` |
+
+Since 0.8.0 the macOS releases are two downloads, `Mumcord_<version>_aarch64.dmg` for Apple Silicon and `Mumcord_<version>_x64.dmg` for Intel, each built on a Mac of its own architecture.
 
 Each OS builds only its own formats. To build a single format pass `-- --bundles appimage` (or `nsis`, `dmg`), for example `npm run tauri build -- --bundles appimage`. Release builds are signed and notarized on macOS; the others are unsigned. The version shown in the app comes from git at build time: `dev~YYYYMMDD` for a local build (plus `-dirty` with uncommitted changes), `dev~<short commit>` for CI builds and the plain version for a release tag. Set `MUMCORD_VERSION` to override it.
 
