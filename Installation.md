@@ -4,20 +4,26 @@ Mumcord is in early development. macOS builds are signed and notarized since 0.4
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. The newest release is always at <https://github.com/Mumcord/mumcord/releases/latest>. 0.6.0 brought [plugins](Plugins); 0.6.1 fixes them on macOS and is the first release with a signed Windows installer. Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. The newest release is always at <https://github.com/Mumcord/mumcord/releases/latest>. 0.6.0 brought [plugins](Plugins); 0.6.1 fixes them on macOS and is the first release with a signed Windows installer. 0.8.0 adds FreeBSD 15.x (amd64) as a platform and splits the macOS download into one file for Apple Silicon and one for Intel. Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|
 | Linux | `*.deb`, `*.rpm`, `*.AppImage` (x86_64 and ARM64), AUR `mumcord-bin` |
 | Windows | `*.exe` (installer), `Mumcord_<version>_x64-portable.zip` (portable); code-signed from 0.6.1 on |
-| macOS | `*.dmg`, universal (Apple Silicon and Intel) |
+| macOS (Apple Silicon) | `Mumcord_<version>_aarch64.dmg` (M1 and newer) |
+| macOS (Intel) | `Mumcord_<version>_x64.dmg` |
+| FreeBSD 15.x (amd64) | `mumcord-<version>.pkg`, see [FreeBSD](#freebsd) |
 | Homebrew (macOS, Linux) | `brew install --cask mumcord/tap/mumcord` (macOS), `brew install mumcord/tap/mumcord` (Linux), see [Homebrew](#homebrew) |
 
-Each release also has a `SHA256SUMS` file and, per package type, a software bill of materials (`mumcord-<version>-<platform>.cdx.json`, CycloneDX format). To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created.
+Each release also has a `SHA256SUMS` file and, per package type, a software bill of materials (`mumcord-<version>-<platform>.cdx.json`, CycloneDX format). To verify a download, run `sha256sum -c SHA256SUMS --ignore-missing` (Linux), or compare the hash of the file with the matching line. Every build is installed on a fresh machine and smoke-tested against a local Mumble server before the draft is created. Since 0.8.0 each release also carries its signed build provenance as `mumcord-<version>.intoto.jsonl`, so you can check a download offline with `gh attestation verify <file> --repo Mumcord/mumcord --bundle mumcord-<version>.intoto.jsonl`.
+
+### Release candidates
+
+Coming versions can be tried early as pre-releases on the Releases page (for example "Mumcord 0.8.0 RC 1"), with every package. A release candidate never becomes the newest release, so the link above, the one-line installer, Homebrew and the AUR keep giving you final releases only. The final release installs over a release candidate. To get release candidates through the in-app updater, see [Updates](Updates#update-channel).
 
 ### Updates
 
-From 0.5.0 Mumcord checks for updates itself and can install them (AppImage, Windows installer and macOS app). See [Updates](Updates).
+From 0.5.0 Mumcord checks for updates itself and can install them (AppImage, Windows installer and macOS app). On FreeBSD the app never updates itself: use `pkg upgrade`. See [Updates](Updates).
 
 ### Test builds from branches
 
@@ -99,7 +105,7 @@ Run the `*-setup.exe`. It needs the WebView2 runtime (preinstalled on Windows 11
 
 ## macOS
 
-Open the universal `.dmg` (one file for Apple Silicon and Intel) and drag Mumcord into Applications. Push-to-talk with a mouse button asks for the Accessibility permission.
+Since 0.8.0 there are two downloads: `Mumcord_<version>_aarch64.dmg` for Apple Silicon (M1 and newer) and `Mumcord_<version>_x64.dmg` for Intel. Each is built natively, signed, notarized and smoke-tested on its own architecture, and the download and the installed app are about half the size of the former universal app. Open the `.dmg` for your Mac and drag Mumcord into Applications. Push-to-talk with a mouse button asks for the Accessibility permission. An installed universal app (0.7.x and older) updates to the build for its own Mac.
 
 - **Local Network:** macOS asks whether Mumcord may find devices on your local network. Allow it, otherwise local servers and direct connections (screen sharing, full-size images) cannot work. You can change it later under System Settings, Privacy & Security, Local Network.
 - **Keychain and microphone:** the keychain asks once per session for each saved secret (identity, server passwords); choose "Always Allow" to stop the prompts. The microphone permission is asked once, when the microphone is first used, not when you only list devices in the setup wizard or settings.
@@ -107,6 +113,21 @@ Open the universal `.dmg` (one file for Apple Silicon and Intel) and drag Mumcor
 - **Logs:** `~/Library/Logs/app.mumcord.client/`. If a connection fails, the app and the log give the reason (for example "No route to host" points to the Local Network setting).
 - **Signing:** macOS builds from 0.4.1 on are signed and notarized, so Gatekeeper no longer warns (see [Privacy and code signing](Privacy-and-Code-Signing)).
 - **Plugins:** Mumcord 0.6.0 on macOS closes as soon as a plugin starts. Update to 0.6.1 or newer.
+
+## FreeBSD
+
+Since 0.8.0 Mumcord runs on FreeBSD 15.x (amd64). Download `mumcord-<version>.pkg` from the Releases page and install it:
+
+    sudo pkg add ./mumcord-0.8.0.pkg
+
+The package brings what it needs, including the media decoders for video. Remove it with `pkg delete mumcord`. The one-line installer under Linux does not install on FreeBSD; use the `.pkg`.
+
+- **Updates:** come with `pkg upgrade`. The app never updates itself there.
+- **What works:** voice, chat, file sharing, watch party, Wasm plugins, hotkeys and push-to-talk, tray and notifications, positional audio, and screen sharing of the whole X11 screen. Direct Mumcord-to-Mumcord connections work as on Linux. Opening a `mumble://` link hands it to the window that is already running.
+- **Not available:** camera and AI backgrounds, the in-game overlay, screen-share sound and the window picker. Settings, About says so. Protected (DRM) video opens in the browser, and a missing media decoder is named with the `pkg install` line that fixes it.
+- **Intel graphics** need the `drm-66-kmod` driver, and **real-time audio** needs the `realtime` group. `pkg info -D mumcord` repeats both.
+
+See also [Building](Building#freebsd).
 
 ## Camera permission (0.7.0)
 
