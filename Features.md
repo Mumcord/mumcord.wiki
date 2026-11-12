@@ -2,9 +2,38 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 adds cameras and the plugin platform 1.1) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD) and what is planned. Features marked Beta depend on the game and may change.
 
-## New in 0.7.0 (coming)
+## New in 0.8.0
+
+- **[FreeBSD 15.x (amd64)](Installation#freebsd):** a `.pkg` that installs with `pkg add` and updates with `pkg upgrade`. Camera, the in-game overlay, screen-share sound and the window picker are not available there.
+- **macOS in two downloads:** one for Apple Silicon and one for Intel, each about half the size of the former universal app. See [Installation](Installation#macos).
+- **[Server administration](Server-Administration):** registered users, admin commands in the chat box (`/kick`, `/ban`, `/move` and more), a clearer Permissions tab and drag and drop of channels in the channel tree. This completes Epic 4, which began in 0.7.0.
+- **Drag channels:** drop a channel onto another one to move it there with all its sub-channels and the people in them, or between two channels to change the order. Works with every standard Mumble server.
+- **Update channel:** Settings > Updates can offer release candidates, early builds of the next version. See [Updates](Updates#update-channel).
+- **Notifications per kind:** new messages and each kind of activity (screen share, watch party, plugin activity, plugin events, people connecting, leaving or moving) have their own choice of Off, In-app, System or Both, in Settings > Notifications and in a new step of the setup wizard. Existing profiles keep how they were notified so far. See [Notifications and Do Not Disturb](Notifications-and-Do-Not-Disturb).
+- **Activity history only when you want it:** the switch **Keep activity history after a restart** (Settings > Activity history, and the wizard's Features step) is off by default; turning it off deletes what was saved.
+- **Rich text editor** for your profile comment and channel descriptions: bold, italic, underline, strikethrough, text colour, links, images, lists and a Source view. A meter shows how much room is left under the server's limit. Other Mumble clients see the same formatting.
+- **Channel mentions:** typing `#` suggests the server's channels, and `#Channel` in a message becomes a link that offers Join channel, Show in channel list and Copy name. Other Mumble clients see the plain text.
+- **Plugin links in chat:** a `mumcord://plugins/<id>` link to an official plugin shows a card with its icon, name and description, and buttons to install, open or see details. The install prompt has an **Allow all** button for the optional permissions. See [Plugins](Plugins).
+- **Aaron, the axolotl guide:** a short tour of the main window right after the setup wizard (Back, Next and Skip tour), and tips in the wizard. Settings > About > Tips shows the tour again.
+- **Screen share:** the live bar names the shared window, for example "Window · VS Code", on Windows and macOS 15.2 and newer. The title stays on your device.
+- **Now playing on macOS:** Mumcord reads the track from the same place as Control Center, so Music, Spotify, browsers and other players work. Covers are not shared on macOS.
+- **H.264 videos and AAC sound on every Linux distribution:** the AppImage, the .deb and the .rpm bring their own decoders, so Fedora no longer needs RPM Fusion.
+- **Homebrew:** `brew install --cask mumcord/tap/mumcord` on macOS and `brew install mumcord/tap/mumcord` on Linux. See [Installation](Installation#homebrew).
+- **Better file sharing format, finding Mumcord users and more stable noise suppression:** file data travels as Bovnar documents (sending to and from 0.7.x keeps working), Mumcord asks a user who has not said hello up to three times, and Advanced (AI) noise suppression switches to Standard by itself when the computer cannot keep up.
+- **Translations** reviewed in all 23 languages, with the informal "you" everywhere.
+- The members column now opens on the **Activity** tab.
+- **Security fixes:** the server dialog's Test no longer sends a saved password to a server whose certificate differs from the trusted one, a malicious server can no longer crash Mumcord with a crafted voice packet or a looping channel list, and saving or attaching files only works with files you picked.
+
+## New in 0.7.1 and 0.7.2
+
+- **0.7.2, admin and moderation:** moving people, server mute and deafen, priority speaker, channel management and channel permissions. See [Server administration](Server-Administration).
+- **0.7.2, default shortcuts** in Settings > Hotkeys: Mute / unmute microphone Ctrl+Shift+M, Deafen / undeafen Ctrl+Shift+D, Turn camera on / off Ctrl+Shift+C, Show / hide member column Ctrl+Shift+U and Open quick settings Ctrl+, (Cmd instead of Ctrl on macOS), active while the Mumcord window is in front. See [Hotkeys and whisper](Hotkeys-and-Whisper).
+- **0.7.2, activity feed** with an icon per kind of event, notifications for screen shares, watch parties and plugin activity, and a notice when a server's relay changes (with "Trust new relay" and "Details").
+- **0.7.1, crash reports and diagnostics:** when Mumcord closes unexpectedly it saves a report on your computer; nothing is sent unless you press Send. Settings > Advanced & Developer lists the reports and has Diagnostics.
+
+## New in 0.7.0
 
 - **[Cameras](Cameras):** share your camera with your voice channel through the community relay, end-to-end encrypted. A camera room above the chat shows up to 9 cameras (Grid or Speaker), with a preview before going live, blur (Light or Strong), 18 built-in backgrounds or your own images, and a "Camera stopped" notice when something ends it.
 - **Plugin platform, API 1.1:** plugins can show a stage in the media area, Apps menu items, a side panel and web dialogs, play short sounds and send game data through the relay. See [Plugins](Plugins).
@@ -199,7 +228,7 @@ See [Watch party and screen sharing](Watch-Party-and-Screen-Share) and, for came
 
 ## Platforms
 
-Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). macOS builds are signed and notarized since 0.4.1; Windows builds are code-signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer, a portable Windows zip and a universal DMG (Apple Silicon and Intel). Mumcord can [update itself](Updates). See [Installation](Installation).
+Linux (X11 and Wayland; KDE and GNOME tested), Windows 10/11, macOS (current and previous major version). macOS builds are signed and notarized since 0.4.1; Windows builds are code-signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)): AppImage, Windows installer, a portable Windows zip and, since 0.8.0, two DMGs (one for Apple Silicon, one for Intel). FreeBSD 15.x (amd64) is supported since 0.8.0 with a `.pkg`. Mumcord can [update itself](Updates) (not on FreeBSD, where `pkg upgrade` does it). See [Installation](Installation).
 
 ## Status and what comes next
 
@@ -208,8 +237,9 @@ Full details on the [Roadmap](Roadmap) page.
 - **Epic 2** (multi-server, themes, watch party, screen sharing) shipped in 0.4.0 to 0.4.4. See [Epic 2](Epic-2-Multi-Server-and-Themes).
 - **Epic 3** (comfort and polish) shipped in 0.5.0. See [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish).
 - **Epic 3.1** (plugin system) shipped in 0.6.0. See [Plugins](Plugins).
-- **Epic 4.1** (camera sharing) and the plugin platform 1.1 come with 0.7.0. See [Cameras](Cameras) and [Plugins](Plugins).
-- **Later (Epics 4 to 6 and Epic future):** see the table below.
+- **Epic 4.1** (camera sharing) and the plugin platform 1.1 shipped in 0.7.0. See [Cameras](Cameras) and [Plugins](Plugins).
+- **Epic 4** (admin features) shipped in 0.7.0 to 0.8.0. See [Server administration](Server-Administration).
+- **Later (Epics 5, 6 and Epic future):** see the table below.
 
 | Status | When | What |
 |---|---|---|
@@ -217,8 +247,8 @@ Full details on the [Roadmap](Roadmap) page.
 | Built | Epic 2 (0.4.0 to 0.4.4) | Multi-server, shareable themes, watch party and screen sharing: see [Epic 2](Epic-2-Multi-Server-and-Themes) |
 | Built | Epic 3 (0.5.0) | Comfort and polish: see [Epic 3](Epic-3-Comfort-and-Polish) |
 | Built | Epic 3.1 (0.6.0, fixes in 0.6.1) | Plugin system and the official plugins: see [Plugins](Plugins) |
-| Built | Epic 4.1 and plugin platform 1.1 (0.7.0, coming) | Cameras, screen sharing upgrade, plugin API 1.1 and the plugin security score: see [Cameras](Cameras) and [Plugins](Plugins) |
-| Later | Epic 4 | Admin features: permission-aware admin actions, channel management, ACL and group editor, kick and ban with ban list, registered users, server-side mute/deafen ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
+| Built | Epic 4.1 and plugin platform 1.1 (0.7.0) | Cameras, screen sharing upgrade, plugin API 1.1 and the plugin security score: see [Cameras](Cameras) and [Plugins](Plugins) |
+| Built | Epic 4 (0.7.0 to 0.8.0) | Admin features: permission-aware admin actions, channel management, permissions and groups, kick and ban with ban list, registered users, admin chat commands, server-side mute/deafen: see [Server administration](Server-Administration) ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
 | Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
 | Later | Epic 6 | Release and distribution (signed macOS and Windows builds are done): opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |
 | Later | Epic future | GIF search and other later ideas |
