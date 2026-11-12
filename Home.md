@@ -12,7 +12,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 
 - **A pure client.** It works with unmodified, standard Mumble servers (murmur / mumble-server). Nothing needs to be installed or changed on the server.
 - **Server versions:** Mumble 1.4 and newer are fully supported. Older servers connect on a best-effort basis; features they lack (for example following channels) are hidden.
-- **Platforms:** Linux (X11 and Wayland), Windows 10/11 and macOS.
+- **Platforms:** Linux (X11 and Wayland), Windows 10/11, macOS (Apple Silicon and Intel) and, since 0.8.0, FreeBSD 15.x (amd64).
 
 ## Highlights
 
@@ -25,14 +25,15 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 - All 24 official EU languages; light and dark themes.
 - In-game overlay on Linux (including Steam/Proton), window overlay and "Now gaming" status. The Windows in-game overlay comes later; there is no overlay on macOS.
 - Friends, full profiles with a private note, chat history sync between Mumcord clients and full-size images.
-- **Cameras (0.7.0, coming):** share your camera in the voice channel through the relay, with blur and background images. See [Cameras](Cameras).
+- **Cameras (since 0.7.0):** share your camera in the voice channel through the relay, with blur and background images. See [Cameras](Cameras).
 - [Plugins](Plugins): polls, dice, a pet, a music-bot remote and EVE Online fits, from a signed registry.
+- [Server administration](Server-Administration): channels, permissions and groups, bans, registered users and admin chat commands, shown only where your rights allow it (Epic 4, completed in 0.8.0).
 - Beta: positional audio, game plugins and full-size images.
 - Built with accessibility in mind (WCAG 2.2 AA is the target).
 
 ## Status
 
-**Early development (alpha).** Expect rough edges. The current release is **0.6.0**, which delivers Epic 3.1: [plugins](Plugins) with five official plugins (Poll, Dice roller, Echolings, Mumbot Music, EVE Fit) and sound themes. **0.6.1** follows with fixes: plugins on macOS, a separate screen share volume, solid menus (the setting is now **Film grain**), Classic sounds by default and code-signed Windows builds. **0.7.0** (coming) adds [camera sharing](Cameras) (Epic 4.1), a [plugin platform](Plugins) with API 1.1, a security score for unofficial plugins and a screen sharing upgrade. Earlier: Epic 1 (v0.1.0 to v0.3.1), Epic 2 (0.4.0 to 0.4.4: multi-server, themes, message cards, packet inspector) and Epic 3 (0.5.0: server browser, notifications, hotkeys, community relay, in-app updates and more). macOS builds are signed and notarized since 0.4.1; Windows builds are signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)). See [Roadmap](Roadmap) and [Features](Features).
+**Early development (alpha).** Expect rough edges. The current release is **0.8.0**, which completes Epic 4 ([server administration](Server-Administration)) and adds FreeBSD 15.x, two macOS downloads (Apple Silicon and Intel), an update channel for release candidates and more: see [Features](Features#new-in-080). Earlier, **0.6.0** delivered Epic 3.1: [plugins](Plugins) with five official plugins (Poll, Dice roller, Echolings, Mumbot Music, EVE Fit) and sound themes. **0.6.1** follows with fixes: plugins on macOS, a separate screen share volume, solid menus (the setting is now **Film grain**), Classic sounds by default and code-signed Windows builds. **0.7.0** added [camera sharing](Cameras) (Epic 4.1), a [plugin platform](Plugins) with API 1.1, a security score for unofficial plugins and a screen sharing upgrade. Earlier: Epic 1 (v0.1.0 to v0.3.1), Epic 2 (0.4.0 to 0.4.4: multi-server, themes, message cards, packet inspector) and Epic 3 (0.5.0: server browser, notifications, hotkeys, community relay, in-app updates and more). macOS builds are signed and notarized since 0.4.1; Windows builds are signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)). See [Roadmap](Roadmap) and [Features](Features).
 
 ## Where to go next
 
@@ -54,6 +55,7 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | Use settings, the wizard, import from Mumble | [Settings and setup wizard](Settings-and-Setup-Wizard) |
 | Watch videos together or share my screen | [Watch party and screen sharing](Watch-Party-and-Screen-Share) |
 | Share my camera, use a blurred or custom background | [Cameras](Cameras) |
+| Manage channels, permissions, bans and registered users on a server | [Server administration](Server-Administration) |
 | Post status messages as cards | [Message cards](Message-Cards) |
 | Install Mumcord | [Installation](Installation) |
 | Fix a problem (push-to-talk, overlay, dropping images, keyring, certificates, plugins) | [Troubleshooting](Troubleshooting) |

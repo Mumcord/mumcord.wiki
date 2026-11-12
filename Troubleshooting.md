@@ -105,7 +105,7 @@ Windows builds are signed from 0.6.1 on and macOS builds since 0.4.1. Older Wind
 
 ## Camera
 
-Cameras are new in 0.7.0. See [Cameras](Cameras).
+Cameras are new in 0.7.0. See [Cameras](Cameras). There is no camera on FreeBSD.
 
 - **"No camera found. Connect a camera and it appears here."** Plug the camera in; the list updates by itself. Check that no other app blocks it.
 - **"Camera access was denied" / permission denied.** The system blocks Mumcord. Windows: "Windows blocks camera access for desktop apps" and the button **Open camera settings**. macOS: "macOS blocks camera access for Mumcord" and **Open Privacy settings**. Linux: allow the camera in the desktop's permission dialog and press **Try again**.
@@ -116,13 +116,23 @@ Cameras are new in 0.7.0. See [Cameras](Cameras).
 - **Camera button disabled or greyed out.** The tooltip says why: the server has no relay, the relay is too old or does not allow cameras, peer-to-peer needs the relay (Settings > Privacy & Connections), you have no client certificate, or you are not in a voice channel.
 - **"The camera room is full (9 of 9 cameras)"**, **"this server's relay is full right now"** or **"too many attempts. Try again in a minute."** Wait and try again.
 
+## FreeBSD
+
+- **Intel graphics** need the `drm-66-kmod` driver. `pkg info -D mumcord` repeats this.
+- **Real-time audio is off:** it needs the `realtime` group (`pkg info -D mumcord`).
+- **A video or sound in the watch party or in chat does not play:** Mumcord names the package that is missing, with its `pkg install` line; install it and restart Mumcord. Protected (DRM) video cannot play in the app and opens in the browser.
+- **No camera, overlay, screen-share sound or window picker:** these are not available on FreeBSD. Settings, About says so. Screen sharing captures the whole X11 screen.
+- **Updates:** Mumcord never updates itself there; use `pkg upgrade`.
+
+More in [Installation](Installation#freebsd).
+
 ## Disk space and cache
 
 Settings, Privacy shows how much space the caches use. **Clear cache** removes the link preview and image cache, the temporary files and (at the next start) the web engine cache. Tick only the categories you want. Chat history, settings, servers, certificates, friends and notes are never deleted. Clearing the cache also helps when a GIF or preview looks wrong.
 
 ## Crackling or dropouts in voice
 
-Open the connection info. It lists audio dropouts, late audio frames, concealed frames, the jitter-buffer delay, the processing time and whether real-time audio is on. Dropouts with real-time audio **off** usually mean the system did not grant real-time priority: on Linux make sure rtkit is installed and running (most desktops have it). Many late or concealed frames with a high jitter delay point to the network rather than the computer. To report an audio problem, use **Save diagnostic file** in Settings, which includes the same counters, and attach it to the issue. A collapsible overview with an overall rating is planned ([#152](https://github.com/Mumcord/mumcord/issues/152)).
+Open the connection info. It lists audio dropouts, late audio frames, concealed frames, the jitter-buffer delay, the processing time and whether real-time audio is on. Dropouts with real-time audio **off** usually mean the system did not grant real-time priority: on Linux make sure rtkit is installed and running (most desktops have it). Many late or concealed frames with a high jitter delay point to the network rather than the computer. To report an audio problem, use **Save diagnostic file** in Settings, which includes the same counters, and attach it to the issue. Since 0.8.0, when Advanced (AI) noise suppression needs too long per frame (for example on an older processor under high load), Mumcord switches to the Standard model by itself, tries your choice again after 30 seconds and says so in a notice at the bottom right. On FreeBSD, real-time audio needs the `realtime` group. A collapsible overview with an overall rating is planned ([#152](https://github.com/Mumcord/mumcord/issues/152)).
 
 ## Known issues
 

@@ -19,6 +19,7 @@
 - [Community relay](Community-Relay)
 - [Watch party and screen sharing](Watch-Party-and-Screen-Share)
 - [Cameras](Cameras)
+- [Server administration](Server-Administration)
 - [Themes](Themes)
 - [Message cards](Message-Cards)
 
@@ -29,6 +30,7 @@
 - [Epic 2: Multi-server and themes (0.4)](Epic-2-Multi-Server-and-Themes)
 - [Epic 3: Comfort and polish (0.5)](Epic-3-Comfort-and-Polish)
 - [Epic 3.1: Plugins (0.6)](Plugins)
+- [Epic 4: Admin features (0.7 to 0.8)](Server-Administration)
 - [Changelog](https://github.com/Mumcord/mumcord/blob/main/CHANGELOG.md)
 
 **Contributing**
