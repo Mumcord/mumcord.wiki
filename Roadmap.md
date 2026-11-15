@@ -109,6 +109,10 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 - **Security:** whispers are bound to the people you chose, not to a name; patched `ammonia` and `rsa` libraries.
 - **Under the hood:** video codecs from the open-source `hwcodec` crate, the protocol library `mumble-client-protocol` on crates.io, Rust 1.97 as the minimum, and engine support for the Android and iOS apps (external audio, whisper to exact people, the "Send to your phone" transfer format, not yet visible in releases).
 
+## Next: 0.9.1
+
+- **Under the hood:** camera background effects (blur and background images) from the open-source `bgmatte` crate, as the video codecs came from `hwcodec` in 0.9.0. No change in behaviour.
+
 ## Not scheduled
 
 Later candidates, not scheduled (Epic future): GIF search and recording. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.

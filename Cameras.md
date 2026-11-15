@@ -40,6 +40,8 @@ In the preview you choose **Background**:
 
 Effects run on your computer (graphics card or CPU); the preview shows the load (low, medium, high). Your own images stay on your device and only the finished picture is sent. If your PC is too busy for an effect, Mumcord says so and you can choose None. Tick **Use this background next time** to keep your choice as default.
 
+The background effects come from the open-source [`bgmatte`](https://github.com/Mumcord/bgmatte) crate, which the Mumcord team maintains in its own repository (from 0.9.1 on; no change in behaviour), just as the video codecs come from [`hwcodec`](https://github.com/Mumcord/hwcodec).
+
 While the camera is on you can change the background on the fly, with **Background** in the room bar or in your own tile's menu, without stopping the camera.
 
 ## Settings

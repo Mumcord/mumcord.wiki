@@ -9,6 +9,7 @@
 | `crates/audio` | Capture/playback (cpal); re-exports the codec |
 | `crates/p2p` | Direct connections between Mumcord users (QUIC, certificate pinning) |
 | `crates/store` | SQLite database, identity certificate, OS secure storage |
+| `crates/effects` | Camera background effects: the effects thread, background settings, finding ONNX Runtime and test hooks, on top of the standalone crate `bgmatte` from crates.io (since 0.9.1; video codecs likewise come from `hwcodec` since 0.9.0) |
 | `crates/engine` | App state, server session, voice, chat, follow, diagnostics. The only thing the app shell talks to |
 | `crates/positional` | Positional audio (Mumble Link) |
 | `crates/plugins` | Plugin host: sandboxed WebAssembly runtime, manifest and package handling |
