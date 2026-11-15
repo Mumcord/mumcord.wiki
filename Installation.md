@@ -118,9 +118,13 @@ Since 0.8.0 there are two downloads: `Mumcord_<version>_aarch64.dmg` for Apple S
 
 Since 0.8.0 Mumcord runs on FreeBSD 15.x (amd64). Download `mumcord-<version>.pkg` from the Releases page and install it:
 
-    sudo pkg add ./mumcord-0.8.0.pkg
+    sudo pkg add ./mumcord-<version>.pkg
 
-The package brings what it needs, including the media decoders for video. Remove it with `pkg delete mumcord`. The one-line installer under Linux does not install on FreeBSD; use the `.pkg`.
+The package brings what it needs, including the media decoders for video. Remove it with `pkg delete mumcord`. Since 0.9.0 there is also a one-line installer for FreeBSD, which downloads the release's `.pkg`, checks it against `SHA256SUMS`, installs the packages it needs and updates when you run it again:
+
+    fetch -qo - https://github.com/Mumcord/mumcord/releases/latest/download/install.sh | sh
+
+The Linux one-liner with `curl` is for Linux only.
 
 - **Updates:** come with `pkg upgrade`. The app never updates itself there.
 - **What works:** voice, chat, file sharing, watch party, Wasm plugins, hotkeys and push-to-talk, tray and notifications, positional audio, and screen sharing of the whole X11 screen. Direct Mumcord-to-Mumcord connections work as on Linux. Opening a `mumble://` link hands it to the window that is already running.

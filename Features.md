@@ -2,7 +2,16 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD; 0.9.0 adds Linux crash and freeze reports and a FreeBSD install script) and what is planned. Features marked Beta depend on the game and may change.
+
+## New in 0.9.0
+
+- **Crash reports on Linux** say what ended Mumcord when it closed without shutting down (`ended by:` line with what the system journal recorded). A frozen window (no answer for about 8 seconds) leaves a "freeze" report with the stacks of all threads, and an audio thread that overruns its real-time budget leaves a report marked as a real-time overrun. They contain code locations and thread names only. See Settings > Crash reports.
+- **FreeBSD install script:** on FreeBSD 15.x (amd64), `fetch -qo - https://github.com/Mumcord/mumcord/releases/latest/download/install.sh | sh` installs the release's `.pkg`, see [Installation](Installation#freebsd).
+- **Whispers reach only the people you chose.** A whisper target is no longer matched by name each time, so someone who took over a name cannot hear a whisper meant for somebody else.
+- **No endless reconnecting** to a server that accepts the login and closes the connection right away (as standard Mumble servers do for a banned certificate): such short connections now count as failed attempts.
+- **Fixes:** a Windows freeze after a camera that delivered no picture; embedded YouTube, Twitch, Spotify and SoundCloud players and the watch party stayed black on Windows since 0.8.0; Linux no longer vanishes without a crash dialog on a very busy computer, and the window no longer freezes when PipeWire stops responding while you hang up.
+- **Under the hood:** screen-share and camera video codecs now come from the open-source `hwcodec` crate (no change in behaviour), the Mumble protocol library is the separate crate `mumble-client-protocol`, and the engine gained groundwork for the Android and iOS apps. "Send to your phone" is built but not shown in releases yet.
 
 ## New in 0.8.0
 

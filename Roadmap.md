@@ -100,6 +100,15 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 
 0.8.0 also adds FreeBSD 15.x (amd64) as a platform with a `.pkg`, two macOS downloads (Apple Silicon and Intel), an update channel for release candidates, notification choices per kind of activity, a rich text editor for profile comments and channel descriptions, channel mentions with `#`, and Aaron, a guide who tours new users through the main window. See [Features](Features#new-in-080).
 
+## Built: 0.9.0
+
+0.9.0 (2026-11-15) is the first release of the groundwork for the phone apps (Epic 5) and of better diagnostics. See [Features](Features#new-in-090).
+
+- **Diagnostics on Linux:** crash reports say what ended Mumcord, frozen windows and real-time audio overruns leave reports.
+- **FreeBSD:** an install script next to the `.pkg`.
+- **Security:** whispers are bound to the people you chose, not to a name; patched `ammonia` and `rsa` libraries.
+- **Under the hood:** video codecs from the open-source `hwcodec` crate, the protocol library `mumble-client-protocol` on crates.io, Rust 1.97 as the minimum, and engine support for the Android and iOS apps (external audio, whisper to exact people, the "Send to your phone" transfer format, not yet visible in releases).
+
 ## Not scheduled
 
 Later candidates, not scheduled (Epic future): GIF search and recording. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.

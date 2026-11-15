@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Rust**, stable toolchain 1.90 or newer (via `rustup`), with the `rustfmt` and `clippy` components.
+- **Rust**, stable toolchain 1.97 or newer (via `rustup`), with the `rustfmt` and `clippy` components.
 - **Node.js 24** (the version CI uses) and npm.
 - No `protoc` is needed: the protobuf compiler is vendored (`protoc-bin-vendored`).
 

@@ -4,7 +4,7 @@
 
 | Path | What it is |
 |---|---|
-| `crates/protocol` | Mumble protocol: TLS control channel, protobuf messages, UDP voice crypto |
+| `crates/protocol` | Mumble protocol: TLS control channel, protobuf messages, UDP voice crypto (until 0.8.x; since 0.9.0 the separate crate `mumble-client-protocol` from crates.io) |
 | `crates/codec` | Opus, processing chain, jitter buffer, mixer, bitrate controller; no audio devices |
 | `crates/audio` | Capture/playback (cpal); re-exports the codec |
 | `crates/p2p` | Direct connections between Mumcord users (QUIC, certificate pinning) |
