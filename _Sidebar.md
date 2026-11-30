@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Installation](Installation)
+- [Package repository](Package-Repository)
 - [Updates](Updates)
 - [Troubleshooting](Troubleshooting)
 - [Privacy and code signing](Privacy-and-Code-Signing)

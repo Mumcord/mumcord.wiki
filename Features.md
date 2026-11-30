@@ -2,7 +2,26 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD; 0.9.0 adds Linux crash and freeze reports and a FreeBSD install script) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD; 0.9.0 adds Linux crash and freeze reports and a FreeBSD install script; 0.10.0 adds the package repository, the Always on talk mode, access tokens and Simplified Chinese) and what is planned. Features marked Beta depend on the game and may change.
+
+## New in 0.10.0
+
+- **[Package repository](Package-Repository) for Linux and FreeBSD:** Debian, Ubuntu and Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) and FreeBSD 15.x (`pkg`) can add `packages.mumcord.app` once and then get every stable release with their normal updates. Packages and repository metadata are signed with a dedicated Mumcord key.
+- **Install script asks how to install:** from the package repository (the default where supported), as a downloaded package, or as an AppImage; `--method repo|package|appimage` chooses without asking, and `--uninstall` also removes the repository setup. See [Installation](Installation#one-line-installer).
+- **Update dialog with the right command:** installed from the repository, the [update dialog](Updates) shows the package-manager command (for example `sudo apt update && sudo apt install --only-upgrade mumcord`) instead of pointing to the release page.
+- **"Always on" talk mode:** next to voice activation and push-to-talk, Settings > Voice & Audio and the quick settings offer a mode that sends your microphone all the time, like Mumble's "Continuous". Muting or deafening yourself still stops sending, and importing from Mumble keeps a "Continuous" setting.
+- **Back to previous channel:** a hotkey and an entry in each server's menu take you back to the channel you were in before, even if someone moved you. See [Hotkeys](Hotkeys-and-Whisper).
+- **Access tokens:** the server dialog's **Passwords & tokens** tab stores the tokens a server owner gives you (for a role or a private channel) in your system's secure storage. See [Settings](Settings-and-Setup-Wizard#servers-and-identity).
+- **DNS SRV records:** a server that publishes `_mumble._tcp.<domain>` can be joined with just the domain, like in the official Mumble client.
+- **Simplified Chinese (简体中文):** the UI now comes in 25 languages. It is picked automatically on Chinese (China, Singapore or Simplified script) systems. Thanks to [zenggetothere](https://github.com/zenggetothere) for the translation.
+- **Forget local mutes on start:** an optional switch in Settings > Chat & Notifications clears your local mutes each time Mumcord starts; off by default.
+- **Kicks and bans in the activity log:** "{name} was kicked by {name}" or "was banned by {name}" instead of a plain "disconnected".
+- **Send to your phone…:** Settings > Account & Identity can hand identities and, optionally, your server list to the Mumcord Android app through QR codes and an 8-digit code, without any network transfer. The Android app will be released later.
+- **Slimmer scrollbars** in the theme's colours, beside the content instead of on top of menus, popovers and dialogs; they show while you scroll or point at them.
+- **Raspberry Pi 4:** the window no longer renders as horizontal stripes on Raspberry Pi OS with WebKitGTK 2.54. See [Installation](Installation#raspberry-pi-4).
+- **Screen sharing** holds its frame rate better: less CPU on Wayland and for large desktops on every platform, more frames per second on FreeBSD, and FreeBSD no longer runs out of memory while watching a share. A likely cause of Windows screen-share crashes is fixed.
+- **Italian translation** reviewed by a native speaker.
+- **Under the hood:** camera background effects now come from the open-source `bgmatte` crate (no change in behaviour), and security updates for the noise suppression model loader and several libraries.
 
 ## New in 0.9.0
 
@@ -145,7 +164,7 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **History sync** between Mumcord clients (channel messages only, at most 7 days / 500 messages, marked "from X's history"; on by default, switchable in the wizard and settings).
 - **Full-size images** on demand: thumbnails in chat, the original loads when you open it. (Beta; sending and receiving can be switched off separately in Settings, Chat.)
 - **Positional audio** (Beta, off by default): voices of people sharing game positions are placed in 3D around you, via Mumble Link and the official **game plugins**. People currently sending positions show a small "3D" icon.
-- **24 EU languages**, picked in their own names; defaults to your OS language.
+- **24 EU languages**, picked in their own names; defaults to your OS language (Simplified Chinese followed in 0.10.0).
 - **Privacy step** in the first-start wizard: a short summary of every network connection, with a link to the privacy statement.
 - **Mumcord badge**, double-click for a private chat, several images by drop or paste, @mention chips, a pinned person card and design polish.
 - **Beta:** positional audio, game plugins and full-size images are marked "Beta" because results depend on the game.
@@ -166,7 +185,7 @@ Tested with 1000 people in 305 channels:
 
 ## Voice and audio
 
-- Voice activation (default) or push-to-talk.
+- Voice activation (default), push-to-talk or, since 0.10.0, **Always on** (sends all the time, like Mumble's "Continuous"; muting or deafening still stops sending).
 - Noise suppression in four levels (Light, Standard, Advanced AI, Off), echo cancellation and automatic input gain; each can be switched off in settings.
 - Device selection without reconnecting, live level meter and a microphone test that plays your own voice back.
 - Automatic audio quality: the highest bitrate the server allows, lowered when packet loss rises and raised again when it recovers. Adaptive jitter buffer for low delay on stable connections.
@@ -221,7 +240,7 @@ Since 0.6.0 there are two **sound themes**: **Classic**, short synthesized tones
 
 - Themes follow the system setting; dark is the default design and light is fully supported, with a manual override.
 - Design refreshed after mumcord.app: indigo, cream and violet, gradient only on highlights.
-- Languages: all 24 official EU languages, shown in their own names in the picker. Defaults to your OS language and switches without a restart. Corrections are welcome via issues.
+- Languages: 25, all 24 official EU languages and, since 0.10.0, Simplified Chinese (简体中文), shown in their own names in the picker and the tray menu. Defaults to your OS language and switches without a restart. Corrections are welcome via issues.
 - Accessibility target is WCAG 2.2 AA: keyboard operation, screen-reader labels, system theme and scaling respected.
 
 ## Diagnostics and privacy

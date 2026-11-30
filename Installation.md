@@ -4,10 +4,11 @@ Mumcord is in early development. macOS builds are signed and notarized since 0.4
 
 ## Download a release
 
-Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. The newest release is always at <https://github.com/Mumcord/mumcord/releases/latest>. 0.6.0 brought [plugins](Plugins); 0.6.1 fixes them on macOS and is the first release with a signed Windows installer. 0.8.0 adds FreeBSD 15.x (amd64) as a platform and splits the macOS download into one file for Apple Silicon and one for Intel. Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
+Releases are built from version tags (see Releasing in [Development](Development#releasing)). Each release is first created as a draft and becomes public when the maintainer publishes it. Open the **Releases** page: <https://github.com/Mumcord/mumcord/releases>. The newest release is always at <https://github.com/Mumcord/mumcord/releases/latest>. 0.6.0 brought [plugins](Plugins); 0.6.1 fixes them on macOS and is the first release with a signed Windows installer. 0.8.0 adds FreeBSD 15.x (amd64) as a platform and splits the macOS download into one file for Apple Silicon and one for Intel. 0.10.0 adds a signed [package repository](Package-Repository) for Linux and FreeBSD. Mumcord is licensed under AGPL-3.0; versions up to 0.1.1 were MIT.
 
 | System | File |
 |---|---|
+| Linux and FreeBSD repository | [packages.mumcord.app](Package-Repository) for APT, DNF, zypper, pacman and FreeBSD `pkg`; updates come with your system's updates |
 | Linux | `*.deb`, `*.rpm`, `*.AppImage` (x86_64 and ARM64), AUR `mumcord-bin` |
 | Windows | `*.exe` (installer), `Mumcord_<version>_x64-portable.zip` (portable); code-signed from 0.6.1 on |
 | macOS (Apple Silicon) | `Mumcord_<version>_aarch64.dmg` (M1 and newer) |
@@ -23,7 +24,7 @@ Coming versions can be tried early as pre-releases on the Releases page (for exa
 
 ### Updates
 
-From 0.5.0 Mumcord checks for updates itself and can install them (AppImage, Windows installer and macOS app). On FreeBSD the app never updates itself: use `pkg upgrade`. See [Updates](Updates).
+From 0.5.0 Mumcord checks for updates itself and can install them (AppImage, Windows installer and macOS app). On FreeBSD the app never updates itself: use `pkg upgrade`. Installed from the [package repository](Package-Repository), Mumcord updates with your package manager, and the update dialog shows the command. See [Updates](Updates).
 
 ### Test builds from branches
 
@@ -41,11 +42,15 @@ Mumcord updates itself from 0.5.0 on; see [Updates](Updates).
 
 ## Linux
 
+### Package repository (recommended)
+
+On Debian, Ubuntu, Linux Mint, Fedora, openSUSE and Arch, the easiest way to stay up to date is Mumcord's signed package repository: add it once and Mumcord updates with `apt upgrade`, `dnf upgrade`, `zypper update` or `pacman -Syu`. The one-line installer below sets it up for you; the manual steps and the key fingerprint are on [Package repository](Package-Repository).
+
 ### One-line installer
 
     curl -fsSL https://github.com/Mumcord/mumcord/releases/latest/download/install.sh | sh
 
-It installs the package for your distribution (`.deb`, `.rpm`, or the AUR package `mumcord-bin` on Arch when `paru` or `yay` is installed and the AUR has it). Anywhere else, or if the AUR package is not available, it falls back to the AppImage. Whenever the AppImage is installed, it checks for H.264 video support (see below). Since 0.4.3 the installer has a new look (a Mumcord banner, numbered steps with a download spinner, success and warning marks and a summary at the end; plain text in logs, pipes, with `NO_COLOR` or `TERM=dumb`). It no longer asks about gst-libav when it is already installed, and when it is missing it asks whether to install it right away. To remove Mumcord, add `-s -- --uninstall` after `sh`.
+Since 0.10.0 it asks how to install Mumcord: from the [package repository](Package-Repository) (the default where your distribution supports it), as a downloaded package (`.deb`, `.rpm`, or the AUR package `mumcord-bin` on Arch when `paru` or `yay` is installed and the AUR has it), or as the AppImage. On other distributions it installs the AppImage. To choose without being asked, add `-s -- --method repo` (or `package`, `appimage`) after `sh`; the environment variable `MUMCORD_INSTALL_METHOD` does the same. Whenever the AppImage is installed, it checks for H.264 video support (see below). Since 0.4.3 the installer has a new look (a Mumcord banner, numbered steps with a download spinner, success and warning marks and a summary at the end; plain text in logs, pipes, with `NO_COLOR` or `TERM=dumb`). It no longer asks about gst-libav when it is already installed, and when it is missing it asks whether to install it right away. To remove Mumcord, add `-s -- --uninstall` after `sh`; since 0.10.0 this also removes the package repository setup. Settings and your certificate stay.
 
 ### AppImage
 
@@ -116,11 +121,13 @@ Since 0.8.0 there are two downloads: `Mumcord_<version>_aarch64.dmg` for Apple S
 
 ## FreeBSD
 
-Since 0.8.0 Mumcord runs on FreeBSD 15.x (amd64). Download `mumcord-<version>.pkg` from the Releases page and install it:
+Since 0.8.0 Mumcord runs on FreeBSD 15.x (amd64). Since 0.10.0 the easiest way is the [package repository](Package-Repository): set it up with the one-line installer below (it is the default choice there) or by hand, then `pkg install mumcord` and `pkg upgrade` work like for any other package.
+
+Or download `mumcord-<version>.pkg` from the Releases page and install it:
 
     sudo pkg add ./mumcord-<version>.pkg
 
-The package brings what it needs, including the media decoders for video. Remove it with `pkg delete mumcord`. Since 0.9.0 there is also a one-line installer for FreeBSD, which downloads the release's `.pkg`, checks it against `SHA256SUMS`, installs the packages it needs and updates when you run it again:
+The package brings what it needs, including the media decoders for video. Remove it with `pkg delete mumcord`. Since 0.9.0 there is also a one-line installer for FreeBSD. Since 0.10.0 it asks whether to set up the package repository (the default) or to download the release's `.pkg`, check it against `SHA256SUMS` and install it; it installs the packages Mumcord needs, and with the downloaded `.pkg` you update by running it again (`-s -- --method repo` or `package` chooses without asking):
 
     fetch -qo - https://github.com/Mumcord/mumcord/releases/latest/download/install.sh | sh
 
@@ -132,6 +139,16 @@ The Linux one-liner with `curl` is for Linux only.
 - **Intel graphics** need the `drm-66-kmod` driver, and **real-time audio** needs the `realtime` group. `pkg info -D mumcord` repeats both.
 
 See also [Building](Building#freebsd).
+
+## Raspberry Pi 4
+
+Mumcord runs on a Raspberry Pi 4 with 64-bit Raspberry Pi OS (`uname -m` says `aarch64`), using the normal Linux ARM64 packages or the package repository.
+
+- **Display:** since 0.10.0 the window no longer shows as corrupted horizontal stripes with WebKitGTK 2.54. Mumcord turns off WebKit's DMA-BUF renderer on that board only; a `WEBKIT_DISABLE_DMABUF_RENDERER` you set yourself is never overwritten.
+- **Push-to-talk:** the stock labwc desktop offers no global-shortcuts portal, so keyboard push-to-talk is shown as unavailable. Use voice activation, Always on, or the compatibility mode (X11).
+- **Identity:** the first identity needs an unlocked default keyring. An auto-login desktop may have a keyring service running but no default keyring: create and unlock a password-protected one with the desktop's keyring manager.
+
+Building and testing on the Pi: [docs/raspberry-pi.md](https://github.com/Mumcord/mumcord/blob/main/docs/raspberry-pi.md).
 
 ## Camera permission (0.7.0)
 

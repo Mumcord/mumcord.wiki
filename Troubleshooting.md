@@ -5,7 +5,7 @@
 Wayland does not let apps read keys globally. Mumcord uses the desktop's global-shortcuts portal for keyboard push-to-talk.
 
 - **KDE shows a dialog:** this is the portal asking you to confirm the shortcut. Accept it. Mumcord registers itself with the portal before binding shortcuts. Make sure you installed the app in a way that provides its desktop entry (the AppImage and packages do).
-- **"Push to talk isn't available":** your desktop offers no global-shortcuts portal. Voice activation works without a key. Alternatively, use Compatibility mode (below).
+- **"Push to talk isn't available":** your desktop offers no global-shortcuts portal. Voice activation and Always on work without a key. Alternatively, use Compatibility mode (below).
 - **Mouse buttons do not work:** the portal cannot capture mouse buttons. Turn on Settings, Voice, "Allow mouse buttons (requires input group)", then add yourself to the `input` group and log out and in again:
 
       sudo usermod -aG input $USER
@@ -116,13 +116,18 @@ Cameras are new in 0.7.0. See [Cameras](Cameras). There is no camera on FreeBSD.
 - **Camera button disabled or greyed out.** The tooltip says why: the server has no relay, the relay is too old or does not allow cameras, peer-to-peer needs the relay (Settings > Privacy & Connections), you have no client certificate, or you are not in a voice channel.
 - **"The camera room is full (9 of 9 cameras)"**, **"this server's relay is full right now"** or **"too many attempts. Try again in a minute."** Wait and try again.
 
+## Raspberry Pi 4
+
+- **Window shows horizontal stripes:** fixed in 0.10.0 for Raspberry Pi OS with WebKitGTK 2.54. If you set `WEBKIT_DISABLE_DMABUF_RENDERER=0` yourself, remove it.
+- **Push-to-talk unavailable on labwc** and **identity cannot be saved**: see [Installation](Installation#raspberry-pi-4).
+
 ## FreeBSD
 
 - **Intel graphics** need the `drm-66-kmod` driver. `pkg info -D mumcord` repeats this.
 - **Real-time audio is off:** it needs the `realtime` group (`pkg info -D mumcord`).
 - **A video or sound in the watch party or in chat does not play:** Mumcord names the package that is missing, with its `pkg install` line; install it and restart Mumcord. Protected (DRM) video cannot play in the app and opens in the browser.
 - **No camera, overlay, screen-share sound or window picker:** these are not available on FreeBSD. Settings, About says so. Screen sharing captures the whole X11 screen.
-- **Updates:** Mumcord never updates itself there; use `pkg upgrade`.
+- **Updates:** Mumcord never updates itself there; use `pkg upgrade`. With the [package repository](Package-Repository) every new release arrives that way.
 
 More in [Installation](Installation#freebsd).
 

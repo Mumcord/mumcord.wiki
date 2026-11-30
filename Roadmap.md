@@ -109,9 +109,15 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 - **Security:** whispers are bound to the people you chose, not to a name; patched `ammonia` and `rsa` libraries.
 - **Under the hood:** video codecs from the open-source `hwcodec` crate, the protocol library `mumble-client-protocol` on crates.io, Rust 1.97 as the minimum, and engine support for the Android and iOS apps (external audio, whisper to exact people, the "Send to your phone" transfer format, not yet visible in releases).
 
-## Next: 0.9.1
+## Built: 0.10.0
 
-- **Under the hood:** camera background effects (blur and background images) from the open-source `bgmatte` crate, as the video codecs came from `hwcodec` in 0.9.0. No change in behaviour.
+0.10.0 makes Mumcord easier to install and keep up to date on Linux and FreeBSD and adds several everyday features. See [Features](Features#new-in-0100).
+
+- **Distribution:** a signed [package repository](Package-Repository) for APT, DNF, zypper, pacman and FreeBSD `pkg`; the install script asks how to install, and the update dialog shows the package-manager command.
+- **Voice and servers:** the Always on talk mode, Back to previous channel, access tokens, DNS SRV records and an option to forget local mutes at start.
+- **Languages:** Simplified Chinese, for 25 UI languages; the Italian translation reviewed by a native speaker.
+- **Phone apps groundwork:** "Send to your phone…" hands identities and servers to the Mumcord Android app, which will be released later.
+- **Under the hood:** camera background effects from the open-source `bgmatte` crate (planned as 0.9.1, shipped in 0.10.0), faster screen sharing and a Raspberry Pi 4 display fix.
 
 ## Not scheduled
 

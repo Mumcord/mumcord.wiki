@@ -41,8 +41,9 @@ With release candidates chosen, the update notice and the "ready to restart" not
 | Install type | Behaviour |
 |---|---|
 | AppImage, Windows installer, macOS app | Updates itself |
+| [Package repository](Package-Repository) (APT, DNF, zypper, pacman; 0.10.0) | Shows the package-manager command, for example `sudo apt update && sudo apt install --only-upgrade mumcord` |
 | `.deb`, `.rpm`, AUR | Shows the package-manager command |
 | Portable Windows zip, read-only AppImage | Links to the release page |
-| FreeBSD `.pkg` (0.8.0) | Never updates itself: use `pkg upgrade` |
+| FreeBSD `.pkg` or package repository | Never updates itself: use `pkg upgrade` |
 
 For manual downloads see [Installation](Installation).

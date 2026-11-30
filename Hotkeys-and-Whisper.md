@@ -4,6 +4,8 @@
 
 **Settings > Hotkeys** has keys beyond push-to-talk: mute microphone, deafen, Do Not Disturb, join / leave voice, switch voice server, switch to a channel (also on another connected server), back to previous channel, show / hide the member column, open quick settings and open Mumcord. Nothing is set by default, and keys apply on every server.
 
+**Back to previous channel** (0.10.0) takes you back to the channel you were in before the current one, whether you moved yourself or someone moved you. It works on the server you are in voice on, otherwise on the one shown, and is also an entry in each server's menu. Mumcord remembers the previous channel per server until you disconnect. When there is none yet, it was deleted, or you may no longer enter it, a notice says so.
+
 ![Hotkeys settings](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/settings-hotkeys-dark.png)
 
 - Click a key field and press the combination. **Esc** cancels, **Backspace** clears.

@@ -22,7 +22,7 @@ Server mute, server deafen, priority speaker and un-suppress act at once and sho
 
 ## Kick and ban
 
-Kick opens a dialog with an optional reason that is shown to the person; they can reconnect right away. The ban dialog asks for the reason, the length (1 hour, 1 day, 7 days, 30 days, permanent or a custom date), what to ban (the certificate and the IP address with its mask) and whether to remove the person from the server now. A server that will not show its ban list only allows its own default ban length, and the dialog says so.
+Kick opens a dialog with an optional reason that is shown to the person; they can reconnect right away. Since 0.10.0 everyone's activity log says "{name} was kicked by {name}" or "was banned by {name}" instead of a plain "disconnected", using the information in the standard Mumble message. The ban dialog asks for the reason, the length (1 hour, 1 day, 7 days, 30 days, permanent or a custom date), what to ban (the certificate and the IP address with its mask) and whether to remove the person from the server now. A server that will not show its ban list only allows its own default ban length, and the dialog says so.
 
 The **Ban list** shows the server's bans with name, certificate fingerprint, IP address or range, reason, since and end. You can search, filter by All, Active or Expired, and sort by column. Edit an entry in place (reason and end), unban it, or add a ban for someone who is not online. Changes are collected and saved together after Mumcord reads the server's list again, so a change someone else made meanwhile is not lost. Fingerprints are shortened and addresses masked by default, and nothing of the list is written to disk.
 
