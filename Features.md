@@ -2,7 +2,25 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD; 0.9.0 adds Linux crash and freeze reports and a FreeBSD install script; 0.10.0 adds the package repository, the Always on talk mode, access tokens and Simplified Chinese) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD; 0.9.0 adds Linux crash and freeze reports and a FreeBSD install script; 0.10.0 adds the package repository, the Always on talk mode, access tokens and Simplified Chinese; 0.11.0 adds read aloud, call recording, listening to other channels, history sync with search, editing and deleting messages, Mumble plugins and remote control) and what is planned. Features marked Beta depend on the game and may change.
+
+## New in 0.11.0
+
+- **[Read aloud](Read-Aloud):** Mumcord can read new messages in your own channel and private messages (or only messages that mention you) out loud with a voice already installed on your system, and, if you like, events such as people joining or leaving your channel. Off by default; nothing leaves your computer. The hotkey **Stop reading aloud** stops it.
+- **[Call recording](Call-Recording):** record the call you are in on your own computer, into one Opus or WAV file or one file per person. Everyone on the server sees a REC marker next to your name while you record; nothing is ever uploaded.
+- **[Listening to other channels](Listening-to-Channels):** hear another channel's voices without leaving your own, with a volume per listened channel and **Lower while my channel talks**. Works with any Mumble server from 1.4 on.
+- **Positional audio viewer (Beta):** a map and a list show where the people you hear are around you in a game ("ahead left, 12 m"). Open it with **Show viewer** in Settings > Gaming & Overlay > Positional audio or from the Beta group of the quick settings. Two new hotkeys, **Toggle positional audio** and **Open positional audio viewer**, work from inside a game; see [Hotkeys](Hotkeys-and-Whisper).
+- **Keep other apps' sound out of your microphone (Beta):** with **Also remove other apps' sound** (Settings > Voice & Audio, below **Echo cancellation**, off by default), music, videos and games from your speakers are subtracted from your microphone, not only the voices Mumcord plays. In this version it works on Linux with PipeWire; on other systems the switch says why it is not available. It needs echo cancellation, does not work in low-latency mode and is not needed with headphones.
+- **History sync, second version:** **Load earlier messages** pages through a channel's older history instead of stopping after 500 messages. Between two Mumcord 0.11.0 users the messages and pictures travel over the direct or relayed connection that images already use (a page of 500 messages in about a second); otherwise they come the old way. Other people's Mumcord still shares at most its last 7 days; older history comes from a history bot on the server (for example [Mumbot](https://github.com/Mumcord/mumbot)'s history module). A message someone only had from another person's history reads "passed on by ‹name›". See [History sync](Flow-History-Sync).
+- **Search messages:** the magnifier in the chat header searches this device's messages from 3 characters on, in channels and private chats. In a channel, **Also search ‹bot›'s history** asks the server's history bot too, only when you click it or press Enter, because the words then leave your computer (to history bots only, never to other people's Mumcord).
+- **Edit and delete your own messages:** hover or focus your message for **Edit** and **Delete** (also in the right-click menu; the up arrow in an empty message field edits your last message). Editing is possible for 24 hours and shows "(edited)"; deleting leaves "Message deleted". Other Mumcord 0.11.0 users see the change, also after being offline; people on the official Mumble client or an older Mumcord keep the first version. A deleted message never comes back through history sync.
+- **Mumble plugins (Beta):** plugins written for the official Mumble client, installed only from a file you choose, each in its own helper process. They are **not sandboxed**, off by default, and can do more only with their own switches. See [Plugins](Plugins#mumble-plugins-beta).
+- **Game plugins in their own helper process:** a faulty game plugin can no longer close Mumcord. New or changed plugin files ask for your confirmation first; plugins you had turned on keep working.
+- **Server actions and server messages:** entries that a server's script adds to the person, channel and server menus appear under **Server actions**, and messages the server itself sends appear as from "Server", as in the official Mumble client.
+- **For admins:** on Mumble 1.6 servers a ban can cover the certificate and IP address, the IP address only, or the certificate only, and admins see a notice when the server's Mumbot or Mumpeer is outdated. See [Server administration](Server-Administration).
+- **[Remote control](Remote-Control):** `mumcord rpc mute`, `togglemute`, `starttalking` and the other commands of the official Mumble client, plus D-Bus on Linux and FreeBSD, control the running Mumcord from desktop shortcuts, button boxes and scripts. Off by default. This gives Sway, Hyprland and other Wayland desktops without global shortcuts a mute key and push-to-talk.
+- **Changed:** on Intel and AMD processors Mumcord now needs SSE4.2 (Intel Core i from 2008 on, AMD from Bulldozer, 2011, on; see [Troubleshooting](Troubleshooting#illegal-instruction-at-start)). The plugin SDK moves to Bovnar 2.2 without changes for plugins. On Linux the fallback tray icon no longer uses the deprecated AppIndicator library.
+- **Fixes:** a Windows crash a few seconds after a screen share started, messages shown twice by history sync when the other person's clock was off, and folder sharing right after start.
 
 ## New in 0.10.0
 
@@ -161,9 +179,9 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 - **Person menu** (right-click) with icons and **Join channel**, which moves you into that person's channel (also for friends in the Friends list).
 - **Full profile** with a private note about the person; **friends** (added from the card, menu or profile, identified by certificate so renames do not matter) in a collapsible right-hand "Friends" section showing online state and where they are.
 - **Member column:** collapsible "In <channel>" and "In other channels" sections, and a "Server overview" label above the channel tree. Open/closed state is remembered.
-- **History sync** between Mumcord clients (channel messages only, at most 7 days / 500 messages, marked "from X's history"; on by default, switchable in the wizard and settings).
+- **History sync** between Mumcord clients (channel messages only, marked "from X's history"; on by default, switchable in the wizard and settings). Another person's Mumcord shares at most its last 7 days; since 0.11.0 **Load earlier messages** pages further back and a history bot on the server can share older history.
 - **Full-size images** on demand: thumbnails in chat, the original loads when you open it. (Beta; sending and receiving can be switched off separately in Settings, Chat.)
-- **Positional audio** (Beta, off by default): voices of people sharing game positions are placed in 3D around you, via Mumble Link and the official **game plugins**. People currently sending positions show a small "3D" icon.
+- **Positional audio** (Beta, off by default): voices of people sharing game positions are placed in 3D around you, via Mumble Link and the official **game plugins**. People currently sending positions show a small "3D" icon. Since 0.11.0 a viewer shows where they are around you, and hotkeys switch positional audio on or off and open the viewer.
 - **24 EU languages**, picked in their own names; defaults to your OS language (Simplified Chinese followed in 0.10.0).
 - **Privacy step** in the first-start wizard: a short summary of every network connection, with a link to the privacy statement.
 - **Mumcord badge**, double-click for a private chat, several images by drop or paste, @mention chips, a pinned person card and design polish.
@@ -197,7 +215,10 @@ Tested with 1000 people in 305 channels:
 - **Real-time audio scheduling (0.4.4):** capture and playback threads ask for real-time priority (rtkit on Linux, MMCSS on Windows, a time-constraint policy on macOS), so voice crackles less under heavy CPU load. A buffer under- or overrun no longer restarts the audio stream. Connection info shows dropouts, late frames, concealed frames, jitter-buffer delay, processing time and whether real-time audio is on.
 - Audio per channel (Voice, Music and Jam presets), low-latency mode and a voice quality quick panel: [Channel audio profiles](Channel-Audio-Profiles).
 - Whisper and shout: [Hotkeys and whisper](Hotkeys-and-Whisper).
-- Short sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a channel-switch sound, a hang-up sound when you disconnect, a goodbye sound when you quit while in voice), toggled per event in Settings > Voice & Audio > Sounds. No text-to-speech.
+- Listen to other channels without joining them (0.11.0): [Listening to channels](Listening-to-Channels).
+- Record the call you are in (0.11.0): [Call recording](Call-Recording).
+- **Also remove other apps' sound** (0.11.0, Beta, Linux with PipeWire): keeps music, videos and games from your speakers out of your microphone; it sits below **Echo cancellation** in Settings > Voice & Audio.
+- Short sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a channel-switch sound, a hang-up sound when you disconnect, a goodbye sound when you quit while in voice), toggled per event in Settings > Voice & Audio > Sounds. Since 0.11.0 messages and events can also be [read aloud](Read-Aloud).
 
 #### Sounds
 
@@ -240,7 +261,7 @@ Since 0.6.0 there are two **sound themes**: **Classic**, short synthesized tones
 
 - Themes follow the system setting; dark is the default design and light is fully supported, with a manual override.
 - Design refreshed after mumcord.app: indigo, cream and violet, gradient only on highlights.
-- Languages: 25, all 24 official EU languages and, since 0.10.0, Simplified Chinese (简体中文), shown in their own names in the picker and the tray menu. Defaults to your OS language and switches without a restart. Corrections are welcome via issues.
+- Languages: 27, all 24 official EU languages, Simplified Chinese (简体中文, since 0.10.0), Hindi (हिन्दी) and Klingon (tlhIngan Hol, only when you pick it; both since 0.10.1), shown in their own names in the picker and the tray menu. Defaults to your OS language and switches without a restart. Corrections are welcome via issues.
 - Accessibility target is WCAG 2.2 AA: keyboard operation, screen-reader labels, system theme and scaling respected.
 
 ## Diagnostics and privacy
@@ -277,6 +298,7 @@ Full details on the [Roadmap](Roadmap) page.
 | Built | Epic 3.1 (0.6.0, fixes in 0.6.1) | Plugin system and the official plugins: see [Plugins](Plugins) |
 | Built | Epic 4.1 and plugin platform 1.1 (0.7.0) | Cameras, screen sharing upgrade, plugin API 1.1 and the plugin security score: see [Cameras](Cameras) and [Plugins](Plugins) |
 | Built | Epic 4 (0.7.0 to 0.8.0) | Admin features: permission-aware admin actions, channel management, permissions and groups, kick and ban with ban list, registered users, admin chat commands, server-side mute/deafen: see [Server administration](Server-Administration) ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
+| Built | 0.11.0 | Read aloud, call recording, listening to other channels, positional audio viewer, history sync with search, editing and deleting messages, Mumble plugins, server actions and remote control: see [New in 0.11.0](#new-in-0110) |
 | Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
 | Later | Epic 6 | Release and distribution (signed macOS and Windows builds are done): opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |
 | Later | Epic future | GIF search and other later ideas |

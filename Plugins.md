@@ -69,10 +69,27 @@ How the number is calculated, exactly: [Plugin security score](https://github.co
 - Official plugins are signed and checked on install and after every Mumcord update. A kill switch can disable a harmful plugin, with the reason shown.
 - Checking for plugins sends no identifiers and no list of what you have installed. Plugin data stays on your computer. See [Privacy and code signing](Privacy-and-Code-Signing).
 
+## Mumble plugins (Beta)
+
+Since 0.11.0 Mumcord can also run plugins written for the official Mumble client, in the group **Mumble plugins** under Settings > Plugins. They are a separate kind of plugin and work very differently from the Mumcord plugins above:
+
+- **Not sandboxed.** A Mumble plugin is a program with full access to your computer, like any program you install. Mumcord says so before you install one and shows the chip **Native · full access** next to its name. Only install one if you trust its author.
+- **Off by default.** Turn on **Allow Mumble plugins** and confirm the warning. `--no-mumble-plugins` starts Mumcord with all of them stopped.
+- **Installed only from a file you choose:** **Install from file…** or drop a `.mumble_plugin` bundle or a single library (`.so`, `.dll`, `.dylib`) onto the group. Nothing is downloaded. Every install asks for your consent with the file's fingerprint, and a file that changed afterwards needs your consent again.
+- **Own helper process:** a crashing or hanging plugin stops only itself while Mumcord and your call keep running. The plugin never gets your certificate key, passwords, access tokens or chat.
+- **What it may do:** read who is on your servers, channels, comments and who is talking, and receive events. More only with its own switch in the plugin's details, all off after install: **Act for me**, **Plugin messages**, **Positional data** and **Audio access** (hear and change your microphone, the voices and the mix, with a little added delay). The **Keyboard** switch shows "Not available on this system" for now.
+- **Updates:** a plugin that says an update exists shows the address as plain text with "Copy address"; Mumcord never downloads it.
+
+The switches control what a plugin does through Mumcord; they are not a sandbox. Details: [docs/mumble-plugins.md](https://github.com/Mumcord/mumcord/blob/main/docs/mumble-plugins.md).
+
+## Game plugins
+
+The positional audio plugins for games (Settings > Gaming & Overlay > Game plugins, Beta) run in their own helper process since 0.11.0, only while positional audio is on, so a faulty one can no longer close Mumcord. Listing them runs nothing. A new or changed plugin file asks for your confirmation first, with its file, folder, size and fingerprint; in a Mumble installation only an administrator can change, the confirmation follows Mumble's own updates. Plugins you had turned on before keep working without a question. A plugin that crashes or stops answering is turned off and shows why. Game plugins do not need **Allow Mumble plugins**.
+
 ## Plugin problems
 
 - **macOS: Mumcord 0.6.0 closes when a plugin starts** (for example Echolings). 0.6.1 fixes it; update Mumcord.
 - A plugin misbehaves: switch it off in Settings > Plugins > Installed, or turn off all plugins. Its diagnostics are on the same page.
-- Mumcord does not start after installing a plugin: start it once with `--no-plugins`, then remove the plugin.
+- Mumcord does not start after installing a plugin: start it once with `--no-plugins`, then remove the plugin. For a Mumble plugin or game plugin, use `--no-mumble-plugins`.
 
 Settings > Plugins > Installed also lists plugins that were refused when they were loaded, with the reason. The plugin system talks to other Mumcord users over Mumble's standard plugin data channel; see [Plugin data protocol](Plugin-Data-Protocol).

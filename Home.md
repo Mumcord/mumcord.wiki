@@ -22,18 +22,19 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 - AI noise suppression, echo cancellation and automatic gain, on by default.
 - Push-to-talk with keyboard keys and mouse buttons, including on Wayland, voice activation or Always on.
 - Identity (client certificate) kept in your system's secure storage.
-- 25 languages: all 24 official EU languages and Simplified Chinese; light and dark themes.
+- 27 languages: all 24 official EU languages, Simplified Chinese, Hindi and Klingon; light and dark themes.
 - In-game overlay on Linux (including Steam/Proton), window overlay and "Now gaming" status. The Windows in-game overlay comes later; there is no overlay on macOS.
 - Friends, full profiles with a private note, chat history sync between Mumcord clients and full-size images.
+- **Since 0.11.0:** [read aloud](Read-Aloud), [call recording](Call-Recording), [listening to other channels](Listening-to-Channels), message search, editing and deleting your own messages, [Mumble plugins](Plugins#mumble-plugins-beta) and [remote control](Remote-Control) from scripts and desktop shortcuts.
 - **Cameras (since 0.7.0):** share your camera in the voice channel through the relay, with blur and background images. See [Cameras](Cameras).
 - [Plugins](Plugins): polls, dice, a pet, a music-bot remote and EVE Online fits, from a signed registry.
 - [Server administration](Server-Administration): channels, permissions and groups, bans, registered users and admin chat commands, shown only where your rights allow it (Epic 4, completed in 0.8.0).
-- Beta: positional audio, game plugins and full-size images.
+- Beta: positional audio (with its viewer), game plugins, Mumble plugins, keeping other apps' sound out of the microphone, and full-size images.
 - Built with accessibility in mind (WCAG 2.2 AA is the target).
 
 ## Status
 
-**Early development (alpha).** Expect rough edges. The current release is **0.10.0**: a signed [package repository](Package-Repository) for Linux and FreeBSD, an install script that asks how to install, the Always on talk mode, a Back to previous channel hotkey, access tokens, DNS SRV records and Simplified Chinese: see [Features](Features#new-in-0100). **0.9.0** (2026-11-15) brought crash and freeze reports on Linux that show what happened, an install script for FreeBSD, the open-source `hwcodec` video codecs and whispers that reach only the people you chose: see [Features](Features#new-in-090). **0.8.0** completed Epic 4 ([server administration](Server-Administration)) and adds FreeBSD 15.x, two macOS downloads (Apple Silicon and Intel), an update channel for release candidates and more: see [Features](Features#new-in-080). Earlier, **0.6.0** delivered Epic 3.1: [plugins](Plugins) with five official plugins (Poll, Dice roller, Echolings, Mumbot Music, EVE Fit) and sound themes. **0.6.1** follows with fixes: plugins on macOS, a separate screen share volume, solid menus (the setting is now **Film grain**), Classic sounds by default and code-signed Windows builds. **0.7.0** added [camera sharing](Cameras) (Epic 4.1), a [plugin platform](Plugins) with API 1.1, a security score for unofficial plugins and a screen sharing upgrade. Earlier: Epic 1 (v0.1.0 to v0.3.1), Epic 2 (0.4.0 to 0.4.4: multi-server, themes, message cards, packet inspector) and Epic 3 (0.5.0: server browser, notifications, hotkeys, community relay, in-app updates and more). macOS builds are signed and notarized since 0.4.1; Windows builds are signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)). See [Roadmap](Roadmap) and [Features](Features).
+**Early development (alpha).** Expect rough edges. **0.11.0** brings read aloud, call recording, listening to other channels, a positional audio viewer, history sync that reaches further back with message search, editing and deleting your own messages, Mumble plugins, server actions and remote control: see [Features](Features#new-in-0110). **0.10.0**, followed by the fix release 0.10.1, brought a signed [package repository](Package-Repository) for Linux and FreeBSD, an install script that asks how to install, the Always on talk mode, a Back to previous channel hotkey, access tokens, DNS SRV records and Simplified Chinese: see [Features](Features#new-in-0100). **0.9.0** (2026-11-15) brought crash and freeze reports on Linux that show what happened, an install script for FreeBSD, the open-source `hwcodec` video codecs and whispers that reach only the people you chose: see [Features](Features#new-in-090). **0.8.0** completed Epic 4 ([server administration](Server-Administration)) and adds FreeBSD 15.x, two macOS downloads (Apple Silicon and Intel), an update channel for release candidates and more: see [Features](Features#new-in-080). Earlier, **0.6.0** delivered Epic 3.1: [plugins](Plugins) with five official plugins (Poll, Dice roller, Echolings, Mumbot Music, EVE Fit) and sound themes. **0.6.1** follows with fixes: plugins on macOS, a separate screen share volume, solid menus (the setting is now **Film grain**), Classic sounds by default and code-signed Windows builds. **0.7.0** added [camera sharing](Cameras) (Epic 4.1), a [plugin platform](Plugins) with API 1.1, a security score for unofficial plugins and a screen sharing upgrade. Earlier: Epic 1 (v0.1.0 to v0.3.1), Epic 2 (0.4.0 to 0.4.4: multi-server, themes, message cards, packet inspector) and Epic 3 (0.5.0: server browser, notifications, hotkeys, community relay, in-app updates and more). macOS builds are signed and notarized since 0.4.1; Windows builds are signed from 0.6.1 on (see [Privacy and code signing](Privacy-and-Code-Signing)). See [Roadmap](Roadmap) and [Features](Features).
 
 ## Where to go next
 
@@ -44,12 +45,16 @@ Mumcord speaks the Mumble protocol. It is **compatible with Mumble**, but **not 
 | See what Epic 1 (stages 1a to 1d) delivered | [Epic 1: Foundation](Epic-1-Foundation) |
 | See what is in Epic 2 (released as 0.4.0, fixes up to 0.4.4) | [Epic 2: Multi-server and themes](Epic-2-Multi-Server-and-Themes) |
 | See what Epic 3 (comfort and polish, 0.5.0) delivered | [Epic 3: Comfort and polish](Epic-3-Comfort-and-Polish) |
-| Add polls, dice, pets and more | [Plugins](Plugins) |
+| Add polls, dice, pets and more, or run a plugin made for Mumble | [Plugins](Plugins) |
 | Update Mumcord | [Updates](Updates) |
 | Find a server | [Public server browser](Server-Browser) |
 | Handle notifications and Do Not Disturb | [Notifications and Do Not Disturb](Notifications-and-Do-Not-Disturb) |
 | Control who can message me, block people | [Blocking and private messages](Blocking-and-Private-Messages) |
 | Set hotkeys, whisper and shout | [Hotkeys and whisper](Hotkeys-and-Whisper) |
+| Hear another channel without leaving mine | [Listening to channels](Listening-to-Channels) |
+| Have messages read out loud | [Read aloud](Read-Aloud) |
+| Record a call or a podcast | [Call recording](Call-Recording) |
+| Mute or push-to-talk from a script, a button box or a Wayland desktop shortcut | [Remote control](Remote-Control) |
 | Set audio per channel, low latency | [Channel audio profiles](Channel-Audio-Profiles) |
 | Hide my IP address, use a relay | [Community relay](Community-Relay) |
 | Use settings, the wizard, import from Mumble | [Settings and setup wizard](Settings-and-Setup-Wizard) |

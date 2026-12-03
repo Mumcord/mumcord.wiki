@@ -11,6 +11,13 @@ Mumcord has no telemetry and sends no automatic crash reports. Its network conne
 - **Peer-to-peer:** choose direct, relay or off, and hide your IP address with a relay. See [Community relay](Community-Relay).
 - **Plugins** (0.6.0): checking for plugins sends no identifiers and no list of what you have installed; plugin data stays on your computer. See [Plugins](Plugins).
 - History sync, sharing of full-size images and positional audio can each be switched off in settings.
+- **Message search** (0.11.0) searches this device. In a channel, **Also search ‹bot›'s history** sends the search words to the server's history bots only, and only when you click it or press Enter; never to other people's Mumcord, and never logged.
+- **Read aloud** (0.11.0, off by default) hands text only to your system's own speech service; nothing leaves your computer. See [Read aloud](Read-Aloud).
+- **Call recordings** (0.11.0) are saved only on your computer and never uploaded. Everyone on the server sees a REC marker while you record. See [Call recording](Call-Recording).
+- **Also remove other apps' sound** (0.11.0, off by default) uses what your speakers play only to subtract it from your microphone: never sent, recorded, stored or logged.
+- **Mumble plugins** (0.11.0, off by default) are not sandboxed and have the same access to your computer as any program you install. Mumcord never downloads them and sends nothing about them. See [Plugins](Plugins#mumble-plugins-beta).
+- **Companion versions** (0.11.0): on servers you administer that run Mumbot or Mumpeer, Mumcord asks GitHub for their latest release at most once a day, only while update checks are on, without any server or user information.
+- **Remote control** (0.11.0, off by default) accepts commands only from your own user on the same computer, never over the network, and returns no names, chat or other data.
 
 ## Code signing
 

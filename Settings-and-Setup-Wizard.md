@@ -6,7 +6,7 @@ Settings has ten groups with section cards. **Search** finds settings by name, d
 
 ![Settings search](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/settings-search-dark.png)
 
-**Sounds** (Settings > Voice & Audio) has the **Sound theme** switch (Classic or Rich, with a preview; new profiles start with Classic since 0.6.1) and one switch per sound. **Film grain** is in Settings > Appearance; see [Themes](Themes#film-grain). **Plugins** have their own page in Settings; see [Plugins](Plugins).
+**Sounds** (Settings > Voice & Audio) has the **Sound theme** switch (Classic or Rich, with a preview; new profiles start with Classic since 0.6.1) and one switch per sound. **Film grain** is in Settings > Appearance; see [Themes](Themes#film-grain). **Plugins** have their own page in Settings; see [Plugins](Plugins). Since 0.11.0 **Recording** has its own page ([Call recording](Call-Recording)), Settings > Chat & Notifications has the **Read aloud** card ([Read aloud](Read-Aloud)), and Settings > Voice & Audio has the **Remote control** card below Hotkeys ([Remote control](Remote-Control)), **Also remove other apps' sound** below **Echo cancellation** and the **Listened channels** setting ([Listening to channels](Listening-to-Channels)).
 
 Related pages: [Updates](Updates), [Plugins](Plugins), [Hotkeys and whisper](Hotkeys-and-Whisper), [Community relay](Community-Relay), [Blocking and private messages](Blocking-and-Private-Messages).
 

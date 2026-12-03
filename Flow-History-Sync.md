@@ -4,6 +4,8 @@ Part of the [Plugin data protocol](Plugin-Data-Protocol). Packet: [Packet-mumcor
 
 Mumble servers keep no chat history. This flow lets a Mumcord client that joins (or follows) a channel fetch the channel messages it missed from other Mumcord clients. It is the only Mumcord flow that moves more data than fits one plugin data message, so most of this page is about **chunking**: how lists and message bodies are cut into packets of at most 1000 bytes and put back together.
 
+**0.11.0 (history sync v2):** this page describes the original flow, which older clients still use and which stays the fallback. Since 0.11.0 requesters page further back instead of asking for the last 7 days only, two 0.11.0 clients move messages and pictures over the direct or relayed connection (`hist` use), history bots can share older history and answer searches (`mumcord.history2`), and a changes list carries edits and deletions. Those parts are specified in [`docs/history-sync.md`](https://github.com/Mumcord/mumcord/blob/main/docs/history-sync.md).
+
 The code is `crates/engine/src/history_sync/` (`wire.rs` for packets and chunking, `core.rs` for the state machine, `hash.rs` for hashes).
 
 ## Numbers used on this page

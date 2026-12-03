@@ -42,6 +42,8 @@ Mumcord's app id is `app.mumcord.client`. On Wayland, desktops match the window 
 
 The tray needs the `libayatana-appindicator3` library. Current AppImages bundle it, so Mumcord starts even if your system lacks it. Older AppImages crashed without it: update, or install `libayatana-appindicator3-1` (Debian/Ubuntu; `libayatana-appindicator` on Arch). On GNOME the tray icon also needs the AppIndicator extension, otherwise it stays invisible.
 
+Since 0.11.0 the fallback tray icon (used when no system tray is running at start) speaks the StatusNotifierItem protocol instead of going through the deprecated AppIndicator library: it shows up as soon as a system tray starts, and the notice "libayatana-appindicator is deprecated" is gone.
+
 ## What the status icons mean
 
 Hover an icon for its tooltip.
@@ -151,6 +153,39 @@ The "couldn't connect" banner hides by itself after 60 seconds (hovering over it
 ## Debugging plugin data
 
 For problems between Mumcord clients (a screen share or watch party a late joiner does not see, history sync that does not arrive) the hidden [Packet inspector](Packet-Inspector) shows what was sent and received. Check an export before you post it: it can contain names and chat text.
+
+## Illegal instruction at start
+
+From 0.11.0 on, Mumcord needs SSE4.2 (the x86-64-v2 level) on Intel and AMD processors: Intel Core i from 2008 on, AMD from Bulldozer (2011) on. On an Intel Core 2, AMD Phenom II or Athlon II, Mumcord stops at start with "Illegal instruction"; use 0.10.1 there. ARM64 and Apple Silicon are not affected.
+
+## Read aloud is greyed out
+
+[Read aloud](Read-Aloud) uses the system's speech service and one of its voices. On Linux and FreeBSD that is Speech Dispatcher, which Mumcord does not bring along, so the switch is disabled with the reason until it is installed. Install it, then choose **Check again** in the card; no restart is needed:
+
+| System | Command |
+|---|---|
+| Debian, Ubuntu, Mint | `sudo apt install speech-dispatcher espeak-ng` |
+| Fedora | `sudo dnf install speech-dispatcher speech-dispatcher-espeak-ng` |
+| openSUSE | `sudo zypper install speech-dispatcher espeak-ng` |
+| Arch | `sudo pacman -S speech-dispatcher espeak-ng` |
+| FreeBSD | `pkg install speech-dispatcher espeak-ng` |
+
+## Other apps' sound still in the microphone
+
+**Also remove other apps' sound** (Beta) works on Linux with PipeWire only in 0.11.0; elsewhere the switch says why it is not available ("Needs PipeWire" without PipeWire). It needs echo cancellation, does not work in low-latency mode, and only removes sound that plays on the same output device as Mumcord. The line below the switch says whether it is active. Expect "clearly quieter", not "always gone": loud music through small speakers distorts, and distortion cannot be subtracted completely.
+
+## Mumble plugins and game plugins
+
+- **"Cannot be loaded":** the plugin needs a system library that is missing (often a Visual C++ runtime on Windows), is built for another processor, or macOS refuses it. If every plugin shows it, the helper program `mumcord-mumble-plugin-host` is missing: reinstall Mumcord.
+- **"This plugin has no version for this computer":** the bundle has no library for your system and processor; ask the author or install the single library file.
+- **"Changed since you approved it":** the file is no longer the one you approved. Check where the change came from, then confirm it again or remove the plugin.
+- **A plugin causes trouble at start:** start Mumcord with `--no-mumble-plugins`.
+
+More in [docs/mumble-plugins.md](https://github.com/Mumcord/mumcord/blob/main/docs/mumble-plugins.md#troubleshooting).
+
+## Remote control commands fail
+
+Check the exit code: 3 means Mumcord is not running as your user or **Allow remote control** is off, 4 means the command would open the microphone and **Allow remote commands to open the microphone** is off, 5 means you are not in voice, 6 means push-to-talk is not your talk mode. See [Remote control](Remote-Control).
 
 ## Reporting a problem
 

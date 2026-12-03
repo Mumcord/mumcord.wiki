@@ -22,7 +22,7 @@ Server mute, server deafen, priority speaker and un-suppress act at once and sho
 
 ## Kick and ban
 
-Kick opens a dialog with an optional reason that is shown to the person; they can reconnect right away. Since 0.10.0 everyone's activity log says "{name} was kicked by {name}" or "was banned by {name}" instead of a plain "disconnected", using the information in the standard Mumble message. The ban dialog asks for the reason, the length (1 hour, 1 day, 7 days, 30 days, permanent or a custom date), what to ban (the certificate and the IP address with its mask) and whether to remove the person from the server now. A server that will not show its ban list only allows its own default ban length, and the dialog says so.
+Kick opens a dialog with an optional reason that is shown to the person; they can reconnect right away. Since 0.10.0 everyone's activity log says "{name} was kicked by {name}" or "was banned by {name}" instead of a plain "disconnected", using the information in the standard Mumble message. The ban dialog asks for the reason, the length (1 hour, 1 day, 7 days, 30 days, permanent or a custom date), what to ban (the certificate and the IP address with its mask) and whether to remove the person from the server now. A server that will not show its ban list only allows its own default ban length, and the dialog says so. Since 0.11.0, on Mumble 1.6 servers the dialog lets you choose what the ban covers: certificate and IP address (as before), IP address only, or certificate only. "Certificate only" is the server's own ban, so the server sets its length and removes the person right away; it is not offered for a guest without a certificate. On older servers the dialog stays as it was.
 
 The **Ban list** shows the server's bans with name, certificate fingerprint, IP address or range, reason, since and end. You can search, filter by All, Active or Expired, and sort by column. Edit an entry in place (reason and end), unban it, or add a ban for someone who is not online. Changes are collected and saved together after Mumcord reads the server's list again, so a change someone else made meanwhile is not lost. Fingerprints are shortened and addresses masked by default, and nothing of the list is written to disk.
 
@@ -70,9 +70,15 @@ The channel window's **Permissions** tab shows who can do what in the channel an
 
 With the server's Register right, the server menu has **Registered users**, which opens a tab next to Bans in **Server administration**. It lists every account the server knows, with the account id, the last seen and the last channel. You can search, filter by **Online** or **Inactive 90+ days**, rename, unregister, and register someone who is connected right now. Groups that name an account are shown, and one save writes all your changes, with a clear note when the server did not take one. Without the right, the menu item and the tab are not shown.
 
+## Server actions
+
+A Mumble server whose admin runs a script can add its own entries to the person, channel and server menus, for example "Show stats" or "Start trivia round", as the official Mumble client already shows them. Since 0.11.0 Mumcord lists them under a small **Server actions** heading, after its own entries and before **Admin**. Clicking one tells the server and shows "Sent to server"; the server's answer, if any, arrives as a chat message from "Server". The entries are shown as plain text, at most 30 per server, and disappear when you disconnect. Messages from the server itself are kept in your history but never shared through history sync.
+
 ## Server info and the server notice
 
 The server info panel has an **Admin** section for people with an admin right. It shows your rights here, the server's limits and the welcome text (read-only: it can only be changed in the server's settings file, not from any client). The **server notice** is the root channel's description. Where you may edit it, **Edit** opens the rich text editor, and a link opens the ban list and registered users.
+
+**Mumbot and Mumpeer updates (0.11.0):** if you hold the Write permission on the root channel and the server runs the optional companion services [Mumbot](https://github.com/Mumcord/mumbot) or [Mumpeer](https://github.com/Mumcord/mumpeer), a quiet notice says when one is outdated, with the running and the latest version and a link to the release notes, and the server info shows "Update available" on the **Mumbot version** or **Mumpeer version** row. **Dismiss** hides the notice until a newer version is released; a security update is worded as one. Everyone else only sees the plain version rows. The latest versions come from GitHub at most once a day and only while update checks are allowed; nothing about your server or you is sent.
 
 ## Admin commands in the chat box
 

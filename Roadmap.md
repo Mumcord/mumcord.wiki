@@ -119,6 +119,16 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 - **Phone apps groundwork:** "Send to your phone…" hands identities and servers to the Mumcord Android app, which will be released later.
 - **Under the hood:** camera background effects from the open-source `bgmatte` crate (planned as 0.9.1, shipped in 0.10.0), faster screen sharing and a Raspberry Pi 4 display fix.
 
+## Built: 0.11.0
+
+0.11.0 adds listening, reading and recording features and opens Mumcord to scripts and Mumble plugins. See [Features](Features#new-in-0110).
+
+- **Voice:** [listening to other channels](Listening-to-Channels) with a volume each and automatic lowering, [call recording](Call-Recording), a positional audio viewer and hotkeys (Beta), and keeping other apps' sound out of the microphone on Linux with PipeWire (Beta).
+- **Chat:** history sync that pages further back, travels over direct connections and works with history bots; message search; editing and deleting your own messages; [read aloud](Read-Aloud).
+- **Servers and admins:** menu entries and messages from server scripts, the Mumble 1.6 ban choice and a notice for outdated Mumbot or Mumpeer.
+- **Integration:** [remote control](Remote-Control) with `mumcord rpc` and D-Bus, [Mumble plugins](Plugins#mumble-plugins-beta) (Beta) and game plugins in their own helper process.
+- **Changed:** Intel and AMD processors need SSE4.2; the plugin SDK uses Bovnar 2.2.
+
 ## Not scheduled
 
-Later candidates, not scheduled (Epic future): GIF search and recording. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.
+Later candidates, not scheduled (Epic future): GIF search. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.
