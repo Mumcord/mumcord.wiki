@@ -6,6 +6,8 @@ What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 wit
 
 ## New in 0.11.0
 
+Released as [0.11.0](https://github.com/Mumcord/mumcord/releases/tag/v0.11.0).
+
 - **[Read aloud](Read-Aloud):** Mumcord can read new messages in your own channel and private messages (or only messages that mention you) out loud with a voice already installed on your system, and, if you like, events such as people joining or leaving your channel. Off by default; nothing leaves your computer. The hotkey **Stop reading aloud** stops it.
 - **[Call recording](Call-Recording):** record the call you are in on your own computer, into one Opus or WAV file or one file per person. Everyone on the server sees a REC marker next to your name while you record; nothing is ever uploaded.
 - **[Listening to other channels](Listening-to-Channels):** hear another channel's voices without leaving your own, with a volume per listened channel and **Lower while my channel talks**. Works with any Mumble server from 1.4 on.

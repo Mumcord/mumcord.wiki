@@ -121,7 +121,7 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 
 ## Built: 0.11.0
 
-0.11.0 adds listening, reading and recording features and opens Mumcord to scripts and Mumble plugins. See [Features](Features#new-in-0110).
+0.11.0 adds listening, reading and recording features and opens Mumcord to scripts and Mumble plugins. Released as [0.11.0](https://github.com/Mumcord/mumcord/releases/tag/v0.11.0); see [Features](Features#new-in-0110).
 
 - **Voice:** [listening to other channels](Listening-to-Channels) with a volume each and automatic lowering, [call recording](Call-Recording), a positional audio viewer and hotkeys (Beta), and keeping other apps' sound out of the microphone on Linux with PipeWire (Beta).
 - **Chat:** history sync that pages further back, travels over direct connections and works with history bots; message search; editing and deleting your own messages; [read aloud](Read-Aloud).
