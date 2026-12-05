@@ -9,6 +9,10 @@ A bell with an unread badge in the chat header (or **Ctrl+Shift+N**, **Cmd+Shift
 
 Your own messages never play a mention sound or show a notification.
 
+## Clicking a notification
+
+Since 0.12.0, clicking a system notification for a new message opens that message. Mumcord comes to the front, also when it is minimised, in the tray or behind other windows, and shows the channel chat the message was written in, or the private chat with that person, scrolled to the message and highlighted. If the message was deleted in the meantime, the chat opens without the jump; if the channel no longer exists, Mumcord only comes to the front. This works on Linux, Windows and macOS.
+
 ## Do Not Disturb
 
 One switch silences notification sounds (message, mention, watch party and screen share) and in-app or system notifications on **all servers at once**. Voice keeps working, and your own join, leave and mute sounds still play. You find the switch in quick settings, in **Settings > Chat & Notifications** and in the tray menu. While the desktop's own Do Not Disturb is on, Mumcord shows "Do Not Disturb (system)".
