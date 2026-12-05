@@ -129,6 +129,16 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 - **Integration:** [remote control](Remote-Control) with `mumcord rpc` and D-Bus, [Mumble plugins](Plugins#mumble-plugins-beta) (Beta) and game plugins in their own helper process.
 - **Changed:** Intel and AMD processors need SSE4.2; the plugin SDK uses Bovnar 2.2.
 
+## Built: 0.12.0
+
+0.12.0 makes everyday voice and chat more comfortable. Released as [0.12.0](https://github.com/Mumcord/mumcord/releases/tag/v0.12.0); see [Features](Features#new-in-0120).
+
+- **Voice:** [lowering other apps while people talk](Lowering-Other-Apps) on Linux and Windows, [keeping other apps' sound out of the microphone](Other-Apps-Sound-in-Microphone) now also on Windows and macOS (Beta), and voice marked as real-time traffic so it stays smooth during big downloads.
+- **Chat:** an [emoji picker and reactions](Emoji-and-Reactions); clicking a notification opens the message.
+- **Languages:** ten new UI languages, for 37 in total.
+- **Integration:** Mumble plugins can receive key presses made in the Mumcord window.
+- **Security:** wasmtime 51.0.1 for the plugin sandbox.
+
 ## Not scheduled
 
 Later candidates, not scheduled (Epic future): GIF search. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.

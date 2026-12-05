@@ -2,7 +2,21 @@
 
 ![Mumcord main window, dark theme](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/main-dark.png)
 
-What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD; 0.9.0 adds Linux crash and freeze reports and a FreeBSD install script; 0.10.0 adds the package repository, the Always on talk mode, access tokens and Simplified Chinese; 0.11.0 adds read aloud, call recording, listening to other channels, history sync with search, editing and deleting messages, Mumble plugins and remote control) and what is planned. Features marked Beta depend on the game and may change.
+What Mumcord can do today (Epic 1, stage 1a released as v0.1.0 alpha, v0.1.1 with the music quality switch, stage 1b chat features as v0.2.0, and stages 1c and 1d as v0.3.0; Epic 2 followed in 0.4.0, 0.5.0 added Epic 3, comfort and polish, and 0.6.0 Epic 3.1, plugins; 0.6.1 is a fix release; 0.7.0 added cameras and the plugin platform 1.1; 0.7.1 and 0.7.2 followed with fixes, admin tools and the activity feed; 0.8.0 completes Epic 4, server administration, and adds FreeBSD; 0.9.0 adds Linux crash and freeze reports and a FreeBSD install script; 0.10.0 adds the package repository, the Always on talk mode, access tokens and Simplified Chinese; 0.11.0 adds read aloud, call recording, listening to other channels, history sync with search, editing and deleting messages, Mumble plugins and remote control; 0.12.0 adds lowering other apps while people talk, emoji and reactions, and ten new languages) and what is planned. Features marked Beta depend on the game and may change.
+
+## New in 0.12.0
+
+Released as [0.12.0](https://github.com/Mumcord/mumcord/releases/tag/v0.12.0).
+
+- **[Lower other apps while people talk](Lowering-Other-Apps):** music, games and browsers get quieter while someone in your voice channel talks and come back smoothly afterwards, like "attenuate other applications" in the official Mumble client. Settings > Voice & Audio > **Other applications**, off by default, with the lowered volume, **Also lower them while I talk** and **Never lower these apps**. Works on Linux (PipeWire or PulseAudio) and Windows; macOS does not allow it.
+- **[Keep other apps' sound out of your microphone](Other-Apps-Sound-in-Microphone) on Windows and macOS (Beta):** **Also remove other apps' sound** now also works on Windows 10 and 11 and on macOS 14.2 and newer, where macOS asks once for permission to record system audio.
+- **[Emoji and reactions](Emoji-and-Reactions):** an emoji picker in the message field with search in your language, recently used emoji and a skin tone; `:thu` suggests 👍. Emoji look the same on every system. React to chat messages in channels and private chats; other Mumcord users see reactions within a second, and reactions never notify anyone.
+- **Ten new languages:** Bosnian (Bosanski), Icelandic (Íslenska), Japanese (日本語), Korean (한국어), Norwegian Bokmål (Norsk bokmål), Serbian (Српски, in the Cyrillic script), Traditional Chinese for Hong Kong (繁體中文（香港）), Traditional Chinese for Taiwan (繁體中文（台灣）), Turkish (Türkçe) and Ukrainian (Українська). Mumcord now speaks 37 languages and picks each of them automatically from your system language. The ten are machine translations that still await a review by native speakers.
+- **Mumble plugins receive key presses:** with a plugin's **Keyboard** switch on, it is told about keys you press while the Mumcord window is in front, never while you type in a text field. A keyboard chip in the user panel shows which plugins receive keys. See [Plugins](Plugins#mumble-plugins-beta).
+- **Clicking a notification opens the message:** Mumcord comes to the front and shows the chat with the message highlighted, now also on Windows and macOS. See [Notifications](Notifications-and-Do-Not-Disturb#clicking-a-notification).
+- **Smoother voice during big downloads:** Mumcord marks its voice as real-time traffic, like the official Mumble client, so your computer and router can send it ahead of large downloads. See [Troubleshooting](Troubleshooting#voice-lags-while-steam-or-a-big-download-runs).
+- **Security:** the plugin sandbox runs on wasmtime 51.0.1, which fixes 13 security problems.
+- **Fixes:** a camera that stayed black after being turned off and on quickly, messages shown twice by history sync (cleaned up once after the update), small screen shares now fill the viewer in Fit mode, and a readable "Stop watching" button in light themes.
 
 ## New in 0.11.0
 
@@ -219,7 +233,8 @@ Tested with 1000 people in 305 channels:
 - Whisper and shout: [Hotkeys and whisper](Hotkeys-and-Whisper).
 - Listen to other channels without joining them (0.11.0): [Listening to channels](Listening-to-Channels).
 - Record the call you are in (0.11.0): [Call recording](Call-Recording).
-- **Also remove other apps' sound** (0.11.0, Beta, Linux with PipeWire): keeps music, videos and games from your speakers out of your microphone; it sits below **Echo cancellation** in Settings > Voice & Audio.
+- **Also remove other apps' sound** (Beta, Linux with PipeWire since 0.11.0, Windows and macOS since 0.12.0): keeps music, videos and games from your speakers out of your microphone. See [Other apps' sound in your microphone](Other-Apps-Sound-in-Microphone).
+- **Lower other apps while people talk** (0.12.0, Linux and Windows): see [Lowering other apps](Lowering-Other-Apps).
 - Short sounds (someone joins/leaves your channel, mute/deafen, new message in a followed channel or private chat, a join sound when you enter a channel, a channel-switch sound, a hang-up sound when you disconnect, a goodbye sound when you quit while in voice), toggled per event in Settings > Voice & Audio > Sounds. Since 0.11.0 messages and events can also be [read aloud](Read-Aloud).
 
 #### Sounds
@@ -263,7 +278,7 @@ Since 0.6.0 there are two **sound themes**: **Classic**, short synthesized tones
 
 - Themes follow the system setting; dark is the default design and light is fully supported, with a manual override.
 - Design refreshed after mumcord.app: indigo, cream and violet, gradient only on highlights.
-- Languages: 27, all 24 official EU languages, Simplified Chinese (简体中文, since 0.10.0), Hindi (हिन्दी) and Klingon (tlhIngan Hol, only when you pick it; both since 0.10.1), shown in their own names in the picker and the tray menu. Defaults to your OS language and switches without a restart. Corrections are welcome via issues.
+- Languages: 37, all 24 official EU languages, Simplified Chinese (简体中文, since 0.10.0), Hindi (हिन्दी) and Klingon (tlhIngan Hol, only when you pick it; both since 0.10.1), and since 0.12.0 Bosnian (Bosanski), Icelandic (Íslenska), Japanese (日本語), Korean (한국어), Norwegian Bokmål (Norsk bokmål), Serbian (Српски, in the Cyrillic script), Traditional Chinese for Hong Kong (繁體中文（香港）), Traditional Chinese for Taiwan (繁體中文（台灣）), Turkish (Türkçe) and Ukrainian (Українська), shown in their own names in the picker and the tray menu. Defaults to your OS language and switches without a restart. Corrections are welcome via issues.
 - Accessibility target is WCAG 2.2 AA: keyboard operation, screen-reader labels, system theme and scaling respected.
 
 ## Diagnostics and privacy
@@ -301,6 +316,7 @@ Full details on the [Roadmap](Roadmap) page.
 | Built | Epic 4.1 and plugin platform 1.1 (0.7.0) | Cameras, screen sharing upgrade, plugin API 1.1 and the plugin security score: see [Cameras](Cameras) and [Plugins](Plugins) |
 | Built | Epic 4 (0.7.0 to 0.8.0) | Admin features: permission-aware admin actions, channel management, permissions and groups, kick and ban with ban list, registered users, admin chat commands, server-side mute/deafen: see [Server administration](Server-Administration) ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
 | Built | 0.11.0 | Read aloud, call recording, listening to other channels, positional audio viewer, history sync with search, editing and deleting messages, Mumble plugins, server actions and remote control: see [New in 0.11.0](#new-in-0110) |
+| Built | 0.12.0 | Lowering other apps while people talk, other apps' sound out of the microphone on Windows and macOS, emoji picker and reactions, ten new languages, Mumble plugin key presses: see [New in 0.12.0](#new-in-0120) |
 | Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
 | Later | Epic 6 | Release and distribution (signed macOS and Windows builds are done): opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |
 | Later | Epic future | GIF search and other later ideas |
