@@ -16,6 +16,7 @@
 - [Notifications and Do Not Disturb](Notifications-and-Do-Not-Disturb)
 - [Blocking and private messages](Blocking-and-Private-Messages)
 - [Hotkeys, whisper and shout](Hotkeys-and-Whisper)
+- [Positional audio](Positional-audio)
 - [Listening to channels](Listening-to-Channels)
 - [Read aloud](Read-Aloud)
 - [Call recording](Call-Recording)
