@@ -172,7 +172,17 @@ From 0.11.0 on, Mumcord needs SSE4.2 (the x86-64-v2 level) on Intel and AMD proc
 
 ## Other apps' sound still in the microphone
 
-**Also remove other apps' sound** (Beta) works on Linux with PipeWire only in 0.11.0; elsewhere the switch says why it is not available ("Needs PipeWire" without PipeWire). It needs echo cancellation, does not work in low-latency mode, and only removes sound that plays on the same output device as Mumcord. The line below the switch says whether it is active. Expect "clearly quieter", not "always gone": loud music through small speakers distorts, and distortion cannot be subtracted completely.
+**Also remove other apps' sound** (Beta) works on Linux with PipeWire, and since 0.12.0 on Windows 10 and 11 and on macOS 14.2 and newer; elsewhere the switch says why it is not available ("Needs PipeWire" without PipeWire, "Needs macOS 14.2 or newer" on older macOS). On macOS it also needs the permission to record system audio: if the line below the switch says macOS has not allowed it yet, click **Open System Settings** and allow it. It needs echo cancellation, does not work in low-latency mode, and only removes sound that plays on the same output device as Mumcord. The line below the switch says whether it is active. Expect "clearly quieter", not "always gone": loud music through small speakers distorts, and distortion cannot be subtracted completely.
+
+See [Keeping other apps' sound out of your microphone](Other-Apps-Sound-in-Microphone).
+
+## Other apps are not lowered while people talk
+
+**Lower other apps while people talk** (Settings > Voice & Audio > Other applications) works on Linux with PipeWire or PulseAudio and on Windows. It is not available on macOS and FreeBSD. Apps in "exclusive mode" on Windows, and apps on Linux that use another sound system, cannot be lowered. If you changed an app's volume yourself while it was lowered, Mumcord leaves that app alone until the next time. Check also that the app is not in **Never lower these apps**. See [Lowering other apps](Lowering-Other-Apps).
+
+## Voice lags while Steam or a big download runs
+
+Since 0.12.0 Mumcord marks its voice as real-time traffic, like the official Mumble client, so your computer, Wi-Fi and router can send it ahead of large downloads (on Windows through the system's built-in quality-of-service service). This cannot help when the internet line itself is full at your provider. Then limit the download speed in Steam or the other app, or turn on QoS in your router (often called SQM or "gaming priority").
 
 ## Mumble plugins and game plugins
 

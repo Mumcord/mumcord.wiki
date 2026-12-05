@@ -14,7 +14,10 @@ Mumcord has no telemetry and sends no automatic crash reports. Its network conne
 - **Message search** (0.11.0) searches this device. In a channel, **Also search ‹bot›'s history** sends the search words to the server's history bots only, and only when you click it or press Enter; never to other people's Mumcord, and never logged.
 - **Read aloud** (0.11.0, off by default) hands text only to your system's own speech service; nothing leaves your computer. See [Read aloud](Read-Aloud).
 - **Call recordings** (0.11.0) are saved only on your computer and never uploaded. Everyone on the server sees a REC marker while you record. See [Call recording](Call-Recording).
-- **Also remove other apps' sound** (0.11.0, off by default) uses what your speakers play only to subtract it from your microphone: never sent, recorded, stored or logged.
+- **Also remove other apps' sound** (0.11.0 on Linux, 0.12.0 on Windows and macOS, off by default) uses what your speakers play only to subtract it from your microphone: never sent, recorded, stored or logged. On macOS it needs the system permission to record system audio.
+- **Lowering other apps** (0.12.0, off by default) only changes other apps' volume in your system's mixer and puts it back afterwards; it does not listen to them.
+- **Mumble plugin key presses** (0.12.0, only with the plugin's **Keyboard** switch) go to that plugin only while the Mumcord window is in front and never while you type in a Mumcord text field. Mumcord does not watch keys in other programs.
+- **Reactions** (0.12.0) are sent to other Mumcord users like chat messages and never trigger a notification.
 - **Mumble plugins** (0.11.0, off by default) are not sandboxed and have the same access to your computer as any program you install. Mumcord never downloads them and sends nothing about them. See [Plugins](Plugins#mumble-plugins-beta).
 - **Companion versions** (0.11.0): on servers you administer that run Mumbot or Mumpeer, Mumcord asks GitHub for their latest release at most once a day, only while update checks are on, without any server or user information.
 - **Remote control** (0.11.0, off by default) accepts commands only from your own user on the same computer, never over the network, and returns no names, chat or other data.
