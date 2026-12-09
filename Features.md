@@ -50,7 +50,7 @@ Released as [0.11.0](https://github.com/Mumcord/mumcord/releases/tag/v0.11.0).
 - **Simplified Chinese (简体中文):** the UI now comes in 25 languages. It is picked automatically on Chinese (China, Singapore or Simplified script) systems. Thanks to [zenggetothere](https://github.com/zenggetothere) for the translation.
 - **Forget local mutes on start:** an optional switch in Settings > Chat & Notifications clears your local mutes each time Mumcord starts; off by default.
 - **Kicks and bans in the activity log:** "{name} was kicked by {name}" or "was banned by {name}" instead of a plain "disconnected".
-- **Send to your phone…:** Settings > Account & Identity can hand identities and, optionally, your server list to the Mumcord Android app through QR codes and an 8-digit code, without any network transfer. The Android app will be released later.
+- **Send to your phone…:** Settings > Account & Identity can hand identities and, optionally, your server list to the Mumcord Android app through QR codes and an 8-digit code, without any network transfer. The app is released as Mumcord Mobile: see [Installation](Installation#phone-app-mumcord-mobile).
 - **Slimmer scrollbars** in the theme's colours, beside the content instead of on top of menus, popovers and dialogs; they show while you scroll or point at them.
 - **Raspberry Pi 4:** the window no longer renders as horizontal stripes on Raspberry Pi OS with WebKitGTK 2.54. See [Installation](Installation#raspberry-pi-4).
 - **Screen sharing** holds its frame rate better: less CPU on Wayland and for large desktops on every platform, more frames per second on FreeBSD, and FreeBSD no longer runs out of memory while watching a share. A likely cause of Windows screen-share crashes is fixed.
@@ -198,7 +198,7 @@ Released as [0.11.0](https://github.com/Mumcord/mumcord/releases/tag/v0.11.0).
 - **History sync** between Mumcord clients (channel messages only, marked "from X's history"; on by default, switchable in the wizard and settings). Another person's Mumcord shares at most its last 7 days; since 0.11.0 **Load earlier messages** pages further back and a history bot on the server can share older history.
 - **Full-size images** on demand: thumbnails in chat, the original loads when you open it. (Beta; sending and receiving can be switched off separately in Settings, Chat.)
 - **Positional audio** (Beta, off by default): voices of people sharing game positions are placed in 3D around you, via Mumble Link and the official **game plugins**. People currently sending positions show a small "3D" icon. Since 0.11.0 a viewer shows where they are around you, and hotkeys switch positional audio on or off and open the viewer.
-- **24 EU languages**, picked in their own names; defaults to your OS language (Simplified Chinese followed in 0.10.0).
+- **24 EU languages**, picked in their own names; defaults to your OS language (13 more followed up to 0.12.0, for 37 in total: see [Look, languages and accessibility](#look-languages-and-accessibility)).
 - **Privacy step** in the first-start wizard: a short summary of every network connection, with a link to the privacy statement.
 - **Mumcord badge**, double-click for a private chat, several images by drop or paste, @mention chips, a pinned person card and design polish.
 - **Beta:** positional audio, game plugins and full-size images are marked "Beta" because results depend on the game.
@@ -317,7 +317,7 @@ Full details on the [Roadmap](Roadmap) page.
 | Built | Epic 4 (0.7.0 to 0.8.0) | Admin features: permission-aware admin actions, channel management, permissions and groups, kick and ban with ban list, registered users, admin chat commands, server-side mute/deafen: see [Server administration](Server-Administration) ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
 | Built | 0.11.0 | Read aloud, call recording, listening to other channels, positional audio viewer, history sync with search, editing and deleting messages, Mumble plugins, server actions and remote control: see [New in 0.11.0](#new-in-0110) |
 | Built | 0.12.0 | Lowering other apps while people talk, other apps' sound out of the microphone on Windows and macOS, emoji picker and reactions, ten new languages, Mumble plugin key presses: see [New in 0.12.0](#new-in-0120) |
-| Later | Epic 5 | Android and iOS app ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
+| Built | Epic 5 | Mumcord Mobile 0.1.0: Android on Google Play and as an APK, iPhone through TestFlight (App Store in review): see [Installation](Installation#phone-app-mumcord-mobile) ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
 | Later | Epic 6 | Release and distribution (signed macOS and Windows builds are done): opt-in crash reports, store/package listings and app store publishing (Flathub [#178](https://github.com/Mumcord/mumcord/issues/178), app stores [#245](https://github.com/Mumcord/mumcord/issues/245)) |
 | Later | Epic future | GIF search and other later ideas |
 

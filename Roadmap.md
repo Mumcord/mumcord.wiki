@@ -57,7 +57,7 @@ Released as 0.4.0, with fix releases 0.4.1 to 0.4.3. 0.4.3 adds message cards, t
 | 3.1 | Plugin system | Built in 0.6.0, see below |
 | 4.1 | Camera sharing and plugin platform 1.1 | Built in 0.7.0, see below |
 | 4 | Admin features | Built in 0.7.0 to 0.8.0, see below ([overview #247](https://github.com/Mumcord/mumcord/issues/247)) |
-| 5 | Android and iOS app | Mumcord on phones and tablets: TestFlight and APK builds first ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
+| 5 | Android and iOS app | Mumcord Mobile 0.1.0 is out: Android on Google Play and as an APK, iPhone through TestFlight; the App Store version is in review ([overview #228](https://github.com/Mumcord/mumcord/issues/228)) |
 | 6 | Release and distribution | Opt-in crash reports, store/package listings and app store publishing: Flathub ([#178](https://github.com/Mumcord/mumcord/issues/178)), Google Play, App Store and F-Droid ([#245](https://github.com/Mumcord/mumcord/issues/245)) |
 | Future | Later ideas | GIF search from the chat input and other ideas without a schedule |
 
@@ -116,7 +116,7 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 - **Distribution:** a signed [package repository](Package-Repository) for APT, DNF, zypper, pacman and FreeBSD `pkg`; the install script asks how to install, and the update dialog shows the package-manager command.
 - **Voice and servers:** the Always on talk mode, Back to previous channel, access tokens, DNS SRV records and an option to forget local mutes at start.
 - **Languages:** Simplified Chinese, for 25 UI languages; the Italian translation reviewed by a native speaker.
-- **Phone apps groundwork:** "Send to your phone…" hands identities and servers to the Mumcord Android app, which will be released later.
+- **Phone apps groundwork:** "Send to your phone…" hands identities and servers to the Mumcord Android app (now released as Mumcord Mobile, see [Installation](Installation#phone-app-mumcord-mobile)).
 - **Under the hood:** camera background effects from the open-source `bgmatte` crate (planned as 0.9.1, shipped in 0.10.0), faster screen sharing and a Raspberry Pi 4 display fix.
 
 ## Built: 0.11.0
@@ -141,4 +141,4 @@ Epic 4, admin features, was delivered step by step: kick and ban with the ban li
 
 ## Not scheduled
 
-Later candidates, not scheduled (Epic future): GIF search. Mobile apps are Epic 5. A web version is not planned. On macOS there is no overlay at all.
+Later candidates, not scheduled (Epic future): GIF search. The phone apps (Epic 5) are out as Mumcord Mobile 0.1.0 and keep growing in their own repository, [mumcord-mobile](https://github.com/Mumcord/mumcord-mobile). A web version is not planned. On macOS there is no overlay at all.
