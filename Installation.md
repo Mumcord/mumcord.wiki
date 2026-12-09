@@ -150,6 +150,16 @@ Mumcord runs on a Raspberry Pi 4 with 64-bit Raspberry Pi OS (`uname -m` says `a
 
 Building and testing on the Pi: [docs/raspberry-pi.md](https://github.com/Mumcord/mumcord/blob/main/docs/raspberry-pi.md).
 
+## Phone app (Mumcord Mobile)
+
+Mumcord Mobile 0.1.0 is the Mumcord app for phones. It is a separate app from the desktop client.
+
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=app.mumcord.mobile), or the APK from the [latest release](https://github.com/Mumcord/mumcord-mobile/releases/latest).
+- **iPhone:** join through [TestFlight](https://testflight.apple.com/join/nXS15tyr). The App Store version is in review.
+- More at [mumcord.app/mobile](https://mumcord.app/mobile).
+
+To move your identity and server list from the desktop app, use **Send to your phone…** in Settings > Account & Identity (see [Settings and setup wizard](Settings-and-Setup-Wizard)). Updates for the phone app come through Google Play or TestFlight; with the APK, install the next one from the releases page.
+
 ## Camera permission (0.7.0)
 
 Cameras ([Cameras](Cameras)) need your system's permission to use the camera:

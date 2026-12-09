@@ -4,6 +4,8 @@ Since 0.5.0 Mumcord can update itself. It never restarts on its own: you decide 
 
 ![Update available dialog](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/updater-available-dark.png)
 
+This page is about the desktop app. Mumcord Mobile updates through Google Play or TestFlight (see [Installation](Installation#phone-app-mumcord-mobile)).
+
 ## How it works
 
 - Mumcord checks for a new version when it starts and then every 12 hours (you can change the interval).

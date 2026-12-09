@@ -32,7 +32,7 @@ If the official Mumble client (1.4 or 1.5) is installed, the wizard starts with 
 - **Settings > Identity** manages several client certificates: create, import (PKCS#12), rename, export, details and delete.
 - Saved channel passwords show which channel they belong to; they are listed as their own group below the access tokens.
 - **Local mutes (0.10.0):** Settings > Chat & Notifications > Local mutes has **Forget local mutes when Mumcord starts**. With it on, every local mute on all your servers is cleared once at each start; volumes, screen-share sound volumes, blocked people and friends stay. It is off by default, takes effect at the next start, and reconnecting never clears a mute.
-- **Send to your phone… (0.10.0):** Settings > Account & Identity shows the identities you pick, and optionally your server list, as a loop of QR codes with an 8-digit code to type on the phone, valid for 2 minutes. It is meant for the Mumcord Android app, which will be released later. Nothing is sent over a network, and saved server passwords and channel access tokens are never included.
+- **Send to your phone… (0.10.0):** Settings > Account & Identity shows the identities you pick, and optionally your server list, as a loop of QR codes with an 8-digit code to type on the phone, valid for 2 minutes. It is meant for the Mumcord Mobile app (see [Installation](Installation#phone-app-mumcord-mobile)). Nothing is sent over a network, and saved server passwords and channel access tokens are never included.
 - The server info panel (server header menu > Server info) shows version, limits, your permissions and the TLS certificate.
 
 ![Server dialog](https://raw.githubusercontent.com/Mumcord/mumcord/main/docs/images/screenshots/server-dialog-connection-dark.png)
