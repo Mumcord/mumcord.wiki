@@ -2,7 +2,7 @@
 
 Mumcord (0.14.0 and newer) can play its notification sounds from a **sound pack**: one file that holds new sounds for joins, leaves, messages, mentions and the other events in **Settings > Notifications**. You can make your own pack, try it in Mumcord and share it with friends. If you only want to change one or two sounds, you don't need a pack at all: see [Replacing a single sound](#replacing-a-single-sound).
 
-Mumcord comes with two packs, **Retro Arcade** and **Calm**, next to the built-in sound themes **Rich** and **Classic**. They are good examples of what a pack can look like; see [The bundled packs](#the-bundled-packs-retro-arcade-and-calm).
+Mumcord comes with three packs, **Lo-fi**, **Retro Arcade** and **Calm**, next to the built-in sound themes **Rich** and **Classic**. New installs start with Lo-fi; profiles from before 0.14.0 keep the theme they had. The bundled packs are good examples of what a pack can look like; see [The bundled packs](#the-bundled-packs-lo-fi-retro-arcade-and-calm).
 
 ## What a sound pack is
 
@@ -153,7 +153,7 @@ zip -j my-pack.mcsounds manifest.json *.ogg
 
 ## Testing your pack
 
-1. Open **Settings > Notifications**. The **Sounds** card shows the sound sources as cards: Rich, Classic, Retro Arcade, Calm and your imported packs.
+1. Open **Settings > Notifications**. The **Sounds** card shows the sound sources as cards: Lo-fi, Rich, Classic, Retro Arcade, Calm and your imported packs.
 2. Click **Import sound pack** and pick your `.mcsounds` or `.zip` file.
 3. Read the import dialog. It lists the sounds in the pack with their length and a ▶ preview, the sounds that will come from the fallback theme, and notes for sounds that were left out, made quieter or skipped. For an invalid pack it lists the reasons and says that nothing was installed.
 4. Choose your pack in the Sounds card. While a pack is chosen, pick where the missing sounds come from: "Sounds that *your pack* doesn't have come from **Rich** or **Classic**".
@@ -161,7 +161,7 @@ zip -j my-pack.mcsounds manifest.json *.ogg
 
 To try a change, edit your files, build the zip again and import it again. Because the pack's `name` is the same, the new version replaces the old one.
 
-**Manage packs** lists your imported packs (preview, use, remove) and the built-in sources. Retro Arcade and Calm are built in and cannot be removed. If you remove the pack you are using, Mumcord switches back to its fallback theme.
+**Manage packs** lists your imported packs (preview, use, remove) and the built-in sources. Lo-fi, Retro Arcade and Calm are built in and cannot be removed. If you remove the pack you are using, Mumcord switches back to its fallback theme.
 
 Mumcord keeps its own copy of every imported pack, so you can move or delete the original file afterwards.
 
@@ -187,11 +187,11 @@ Before you share:
 - **Say how others may use your sounds.** For example, put the licence in the `description` ("CC0, free to use") or in the text you post with the pack. If you use sounds from others, follow their licence and credit them where it asks you to.
 - Give the pack a clear `name` and raise the `version` when you publish an update.
 
-## The bundled packs: Retro Arcade and Calm
+## The bundled packs: Lo-fi, Retro Arcade and Calm
 
-Mumcord's own packs are made the same way as yours: each is a `.mcsounds` file with a `manifest.json` and one sound per name, for all 29 sounds. Unlike the Rich theme they use no recorded or third-party audio. A small Python script, [`assets/sounds/packs/generate.py`](https://github.com/Mumcord/mumcord/blob/main/assets/sounds/packs/generate.py), computes every sound from plain waveforms, so there is nothing to credit. Both packs are dedicated to the public domain (CC0 1.0), like the Classic sounds. Running `python3 generate.py` writes both packs again, byte for byte the same.
+Mumcord's own packs are made the same way as yours: each is a `.mcsounds` file with a `manifest.json` and one sound per name, for all 29 sounds. Unlike the Rich theme they use no recorded or third-party audio. A small Python script, [`assets/sounds/packs/generate.py`](https://github.com/Mumcord/mumcord/blob/main/assets/sounds/packs/generate.py), computes every sound from plain waveforms, so there is nothing to credit. All three packs are dedicated to the public domain (CC0 1.0), like the Classic sounds. Running `python3 generate.py` writes them again, byte for byte the same.
 
-Both packs follow the same design rules:
+All three follow the same design rules:
 
 - **Arrivals rise, departures fall:** joins and starts go up in pitch, leaves and stops go down. Mute and deafen step down, unmute and undeafen step up.
 - **The important ones stand out:** the mention and the moderation sounds (kicked, banned) are clearly different from everything else.
@@ -201,10 +201,13 @@ Both packs follow the same design rules:
 
 **Calm** is made for long sessions: soft sine, bell and marimba-like tones. Each tone is built from a few sine waves whose higher parts fade faster, like a struck bar or bell. Every note starts with a slow, rounded 25 ms attack, so there are no sharp clicks. It uses the same rising and falling logic as Retro Arcade, only gentler.
 
+**Lo-fi**, the default for new installs, is in the style of lo-fi hip-hop: a warm electric piano for people and your voice, a soft muted guitar for mute, deafen and cameras, and a vibraphone for messages and watch parties. Short jazzy chords (sevenths and ninths) play as quick arpeggios through a gentle low-pass filter, with a little tape wobble and a very faint vinyl crackle far below the notes. Kicked and banned add a soft kick drum under a dark falling line; banned is longer and lower.
+
 | Pack | Loudest 100 ms (median) | Average while audible (median) | Length |
 |---|---|---|---|
 | Retro Arcade | −31.1 to −25.6 dBFS (−27.9) | −32.0 to −26.3 dBFS (−29.1) | 0.14 to 1.04 s |
 | Calm | −28.6 to −26.1 dBFS (−26.8) | −31.5 to −29.1 dBFS (−30.0) | 0.41 to 1.44 s |
+| Lo-fi | −31.1 to −25.4 dBFS (−27.2) | −34.6 to −30.1 dBFS (−31.3) | 0.37 to 1.43 s |
 
 If you make your own pack in a similar way, these numbers are a good target: sounds in this range sit well next to the built-in themes and are never turned down.
 
