@@ -14,6 +14,7 @@
 - [Settings and setup wizard](Settings-and-Setup-Wizard)
 - [Public server browser](Server-Browser)
 - [Notifications and Do Not Disturb](Notifications-and-Do-Not-Disturb)
+  - [Creating sound packs](Creating-Sound-Packs)
 - [Blocking and private messages](Blocking-and-Private-Messages)
 - [Emoji and reactions](Emoji-and-Reactions)
 - [Hotkeys, whisper and shout](Hotkeys-and-Whisper)

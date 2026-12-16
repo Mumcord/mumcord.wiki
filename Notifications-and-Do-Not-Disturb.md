@@ -30,6 +30,10 @@ The tray menu (menu bar menu on macOS) shows every connected server with its sta
 
 Being kicked or banned plays a sound. Each has its own switch in **Settings > Voice & Audio > Sounds** (both on by default) and follows the chosen sound theme.
 
+## Sound packs
+
+Since 0.14.0 notification sounds can also come from a sound pack, and any single sound can be replaced with your own file, in **Settings > Notifications**. How to make, test and share a pack: [Creating sound packs](Creating-Sound-Packs).
+
 ## Private messages overview
 
 The **Messages** button at the top of the server bar lists every private conversation from every connected server, pinned first, then the newest, with unread counts. See [Blocking and private messages](Blocking-and-Private-Messages).

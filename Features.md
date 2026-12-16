@@ -239,7 +239,7 @@ Tested with 1000 people in 305 channels:
 
 #### Sounds
 
-Since 0.6.0 there are two **sound themes**: **Classic**, short synthesized tones, and **Rich**, fuller sounds. Pick one under **Sound theme** in Settings > Voice & Audio > Sounds and listen with the preview button. From 0.6.1 new profiles start with Classic.
+Since 0.6.0 there are two **sound themes**: **Classic**, short synthesized tones, and **Rich**, fuller sounds. Pick one under **Sound theme** in Settings > Voice & Audio > Sounds and listen with the preview button. From 0.6.1 new profiles start with Classic. Since 0.14.0 you can also import sound packs (Retro Arcade and Calm come built in) or replace single sounds with your own files; see [Creating sound packs](Creating-Sound-Packs).
 
 ### Push-to-talk
 
